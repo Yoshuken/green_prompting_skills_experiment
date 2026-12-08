@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "a457d51b-3c76-5634-b9b2-97eef0e396d9",
+  "task": "main-monthly-change",
+  "input_text": "I'm putting together the monthly commercial update. Which products grew fastest from April to May? We're interested in percentage growth rather than just the biggest increase in units. I've copied the figures for the five products sold in both months.\n\nProduct,April units,May units\nash,40,50\nelm,100,110\noak,20,28\nbirch,200,190\npine,80,92\n\nAlso tell me how many more units we sold in total across these products. This goes into an existing report template, so return JSON with ranking (product names in descending percentage-growth order) and total_unit_increase (net change in units, including declines).\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Data analysis\n\nAnalyze as a data analyst. Answer the requested questions using the supplied data.\n\n## Procedure\n\n- Identify the requested metrics, relevant variables, population, period, filters and units. Inspect data types and quality issues that could affect the results.\n- Preserve source data; use derived data when transformations are required. Disclose material transformations, exclusions and justified assumptions. Never invent observations.\n- Use the simplest sufficient method: totals/means for summaries, grouped aggregation for comparisons, time aggregation for trends. Use advanced statistics only if required. Use available computation tools for reliable calculations; if a method fails, use a simpler valid alternative when possible.\n- Verify denominators, baselines, units, aggregation and the effects of missing or duplicate values against the data. Use precise metric names; define ambiguous terms when needed.\n- Distinguish association from causation. State material limitations. Compare methods only when the task benefits from a choice; present relevant alternatives together.\n\n## Output\n\nFollow the requested format and detail. Otherwise provide a metrics table, followed by up to 3 sentences per material finding; include necessary methods, calculations, assumptions and limitations without repeating the table. Cover every requested question. All values and conclusions must be traceable to the data.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T23:56:26.099975+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T23:56:26.101723+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.6579628339968622,
+      "operational_gwp_kgco2e": {
+        "min": 5.522603065761636e-06,
+        "max": 1.4820661178029207e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.6579628339968622,
+  "output_text": "{\"ranking\": [\"oak\", \"ash\", \"pine\", \"elm\", \"birch\"], \"total_unit_increase\": 30}",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoGcdpmQfa8GTnKZd4AJ",
+  "finish_reason": "end_turn",
+  "input_tokens": 703,
+  "output_tokens": 262,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 703,
+    "output_tokens": 262,
+    "output_tokens_details": {
+      "thinking_tokens": 220
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.4366813386476678e-05,
+        "max": 3.8555310036496374e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 5.790109718589493e-06,
+        "max": 1.5355674483684922e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 1.6399479328438417e-11,
+        "max": 3.3766885542498994e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00014257659510518572,
+        "max": 0.00038030958634088156
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 4.6711769363968896e-05,
+        "max": 0.00015454571351834526
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.4366813386476678e-05,
+          "max": 3.8555310036496374e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.522603065761636e-06,
+          "max": 1.4820661178029207e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.4158494592372767e-12,
+          "max": 3.7996258040967174e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00013919143481354066,
+          "max": 0.00037353926575759143
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 4.6711769363968896e-05,
+          "max": 0.00015454571351834526
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.6750665282785726e-07,
+          "max": 5.350133056557145e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.498362986920114e-11,
+          "max": 2.996725973840228e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 3.3851602916450616e-06,
+          "max": 6.770320583290123e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "a457d51b-3c76-5634-b9b2-97eef0e396d9",
+    "task_id": "main-monthly-change",
+    "model": "claude-haiku-5-5",
+    "skill": "data_analysis",
+    "condition": "green",
+    "pair_id": "main-monthly-change/claude-haiku-5-5/4",
+    "repetition": 4,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.6579628339968622,
+  "operational_gwp_kgco2e": {
+    "min": 5.522603065761636e-06,
+    "max": 1.4820661178029207e-05
+  },
+  "missing_emissions_estimate": false
+}

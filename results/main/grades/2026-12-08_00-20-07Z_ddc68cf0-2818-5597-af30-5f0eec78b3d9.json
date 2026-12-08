@@ -1,0 +1,14 @@
+{
+  "run_id": "ddc68cf0-2818-5597-af30-5f0eec78b3d9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-21Z_9a8c029c-15aa-5279-a187-c6fafd739e4e.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response B covers all required facts, including the failed 90-day export, cleared morning queue delays with no confirmed cause or link, the successful 7-day test, the unretried 90-day request, engineering's request for a request ID, and that the customer was informed of the ongoing investigation. It is well-structured, concise, and clear for a shift handover."
+}

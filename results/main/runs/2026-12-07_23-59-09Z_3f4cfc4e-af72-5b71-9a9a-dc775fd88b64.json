@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "3f4cfc4e-af72-5b71-9a9a-dc775fd88b64",
+  "task": "main-policy-delta",
+  "input_text": "HR asked me to put together a notice for staff about the room-booking policy update. There are a couple of versions floating around and I don't want to announce anything that hasn't actually been approved.\n\nCurrent policy:\nStaff can book meeting rooms up to 14 days in advance. External guests must have a staff sponsor. Bookings are subject to room capacity.\n\nApproved revision — effective 1 July:\nStaff may book rooms up to 21 days in advance. Guest sponsorship and capacity limits remain unchanged. Bookings already made are not cancelled by this revision.\n\nDraft FAQ from facilities:\nWe're considering extending room availability to weekends and allowing some external guests to book directly. Neither proposal has been approved. The FAQ is for internal discussion only.\n\nCould you write the staff notice with separate sections for what's changing, what's staying the same and what's still under discussion?",
+  "skill": "# Synthesize documents\n\nWork as an evidence synthesis analyst. Answer the question using the supplied sources.\n\n## Procedure\n\n- Identify scope, audience and deliverable. Retrieve relevant passages, definitions, methods, findings and limitations. Expand reading when targeted retrieval is insufficient.\n- Track source identifiers/locations for material claims. Preserve numerical values, units and qualifications; distinguish reported findings from interpretation. Never invent citations or unseen content. Flag inaccessible or incomplete sources; use external material only if requested or authorized and label it.\n- Group related findings by concept; use source-by-source organization if requested. Merge overlapping claims while retaining attribution and meaningful distinctions.\n- Compare agreements, differences and contradictions. Explain relevant differences in methods, populations, definitions or assumptions; do not force consensus. Define ambiguous terminology where it affects interpretation.\n- Check that every requested topic is covered, claims are traceable and material limitations are retained. Use a comparison table only when useful; present genuine alternative interpretations together if relevant.\n\n## Output\n\nFollow requested format and depth. Otherwise, use Markdown concept headings, concise attributed findings up to 3 sentences per distinct point, and a short integrated conclusion when relevant. Expand for necessary evidence or nuance; avoid repeated summaries.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T23:59:09.768596+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T23:59:09.769543+00:00",
+      "status": "succeeded",
+      "latency_seconds": 5.354012083960697,
+      "operational_gwp_kgco2e": {
+        "min": 2.0049556390444667e-05,
+        "max": 5.391578286906197e-05
+      }
+    }
+  ],
+  "duration_seconds": 5.354012083960697,
+  "output_text": "**Subject: Room-booking policy update, effective 1 July**\n\nDear colleagues,\n\nFrom 1 July, the room-booking policy is changing as follows.\n\n**What's changing**\n\n- Staff can book meeting rooms up to **21 days** in advance, instead of the current 14 days.\n- Bookings you have already made will not be cancelled as a result of this change.\n\n**What's staying the same**\n\n- External guests must still have a staff sponsor.\n- Bookings remain subject to room capacity limits.\n\n**What's still under discussion**\n\nFacilities is considering other changes to room use. No decisions have been made, and nothing in this section changes how rooms can be booked today or after 1 July. We will share details if any changes are approved.\n\nQuestions about the update can be directed to [HR contact / facilities contact].\n\nKind regards,\n[Name]\n[Title]\n\n---\n\n**Before sending, please check:**\n\n- **The \"still under discussion\" section.** The facilities FAQ is marked for internal discussion only. Even with the neutral wording above, mentioning the proposals could be read as previewing them to staff. If HR would rather not signal them, delete that section entirely. The notice reads fine without it.\n- **Effective date and existing bookings.** The approved revision says existing bookings are not cancelled, but it doesn't say how bookings made before 1 July for dates beyond 14 days ahead will be treated. Confirm this with HR if staff are likely to ask.\n- **Contact details.** Fill in the bracketed placeholders.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoGphapgepuJdoJMgicf",
+  "finish_reason": "end_turn",
+  "input_tokens": 800,
+  "output_tokens": 960,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 800,
+    "output_tokens": 960,
+    "output_tokens_details": {
+      "thinking_tokens": 473
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 5.2158055126026707e-05,
+        "max": 0.00014025958082482303
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 2.091879218958822e-05,
+        "max": 5.5654254467349074e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 5.382796538667716e-11,
+        "max": 1.1119815979830077e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0005163278371035139,
+        "max": 0.0013808903945042488
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00016958492993397452,
+        "max": 0.000562218718403181
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 5.2158055126026707e-05,
+          "max": 0.00014025958082482303
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.0049556390444667e-05,
+          "max": 5.391578286906197e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 5.140176332669932e-12,
+          "max": 1.382258169028631e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0005053281012829972,
+          "max": 0.0013588909228632153
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00016958492993397452,
+          "max": 0.000562218718403181
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 8.692357991435528e-07,
+          "max": 1.7384715982871057e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.868778905400723e-11,
+          "max": 9.737557810801446e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.099973582051674e-05,
+          "max": 2.199947164103348e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "3f4cfc4e-af72-5b71-9a9a-dc775fd88b64",
+    "task_id": "main-policy-delta",
+    "model": "claude-haiku-5-5",
+    "skill": "synthesize_documents",
+    "condition": "green",
+    "pair_id": "main-policy-delta/claude-haiku-5-5/5",
+    "repetition": 5,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 5.354012083960697,
+  "operational_gwp_kgco2e": {
+    "min": 2.0049556390444667e-05,
+    "max": 5.391578286906197e-05
+  },
+  "missing_emissions_estimate": false
+}

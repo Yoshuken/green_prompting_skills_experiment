@@ -1,0 +1,14 @@
+{
+  "run_id": "3b712555-6125-5cc1-9500-c8e51bd92dc9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-35-06Z_d6e5fdef-9786-5dac-9787-011fccebec63.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers items, next_cursor, repetition until next_cursor is null, and shows both GET /events?limit=10 and GET /events?limit=10&cursor=abc, but omits explaining the default limit (20) and valid range (1–50) required by the acceptance criteria. Everything stated is accurate, clearly distinguishes next_cursor from cursor, and avoids fabricated fields, headers, or offset pagination."
+}

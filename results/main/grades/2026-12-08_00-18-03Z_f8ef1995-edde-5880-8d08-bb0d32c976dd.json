@@ -1,0 +1,14 @@
+{
+  "run_id": "f8ef1995-edde-5880-8d08-bb0d32c976dd",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-47-14Z_7d6afd17-b8c2-552a-9510-b3b22d419eeb.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Accurately shows the two requests (`limit=10` and `limit=10&cursor=abc`), distinguishes `next_cursor` from `cursor`, explains `items` and looping until `next_cursor` is `null`, and avoids fabricated fields or page numbers. However, it fails to explain the default `limit` (20) and valid range (1–50), and bundling both HTTP requests into a single block makes it slightly less clear as a developer quick start."
+}

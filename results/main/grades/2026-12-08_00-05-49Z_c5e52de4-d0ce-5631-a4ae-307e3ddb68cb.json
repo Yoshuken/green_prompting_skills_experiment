@@ -1,0 +1,14 @@
+{
+  "run_id": "c5e52de4-d0ce-5631-a4ae-307e3ddb68cb",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-35-25Z_9ae4e97d-769d-5464-8f59-f313320b6e65.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements including the 80-word limit (~60 words). Accurately conveys the version, benefit for account IDs, text vs. numeric scope, and clarifies that the fix applies to new exports only, instructing users to re-export."
+}

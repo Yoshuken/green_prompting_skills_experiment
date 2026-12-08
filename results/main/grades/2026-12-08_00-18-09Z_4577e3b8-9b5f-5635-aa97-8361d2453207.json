@@ -1,0 +1,14 @@
+{
+  "run_id": "4577e3b8-9b5f-5635-aa97-8361d2453207",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-47-22Z_3bc06408-ec21-54ef-aff2-a8157c5b98de.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all acceptance criteria and is immediately pasteable into a meeting brief without conversational filler. Accurately synthesizes the three updates by decision relevance while keeping training readiness, pending QA sign-off, Ivo's unverified Tuesday demonstration, and the unvoted expansion request clearly distinct."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "f1731a6e-6113-5934-a44b-51e1569d267f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-50-54Z_cb890825-ca1b-54c8-aaeb-e0d1b9aa050b.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Shows the two example requests with limit=10 and cursor=abc, explains repeating until next_cursor is null, and avoids fabricated fields or page numbers. However, it omits the default (20) and valid range (1-50) for limit, and does not explicitly explain the cursor query parameter name in the prose."
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "3574c423-0c10-5cee-92b6-fe4acc0a0555",
+  "task": "main-export-endpoint",
+  "input_text": "I'm adding an entry to our developer docs for the new export endpoint. Could you draft it from the API team's notes? A few developers assumed the response meant the file was already generated, so please make that part clear.\n\nAPI team notes:\nPOST /exports\nJSON request: range_days is an integer from 1 to 30, inclusive.\nSuccess: HTTP 202 with a JSON object containing job_id (string). The export is queued for processing.\nInvalid range: HTTP 422.\nThe polling endpoint isn't documented yet.\n\nWe just need a short reference entry with an example request body that developers can use.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T22:22:16.446434+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T22:22:16.631413+00:00",
+      "status": "succeeded",
+      "latency_seconds": 3.9072596669429913,
+      "operational_gwp_kgco2e": {
+        "min": 1.2465907386310002e-05,
+        "max": 1.343795669366839e-05
+      }
+    }
+  ],
+  "duration_seconds": 3.9072596669429913,
+  "output_text": "## Create an export\n\n`POST /exports` queues an export for processing. A successful response means the job was accepted—not that the file has already been generated.\n\n**Request body (JSON):**\n\n```json\n{\n  \"range_days\": 7\n}\n```\n\n`range_days` must be an integer from `1` to `30`, inclusive.\n\n**Responses:**\n\n- `202 Accepted` — The export is queued. The JSON response contains a `job_id` string.\n- `422 Unprocessable Content` — `range_days` is outside the allowed range.\n\nThe polling endpoint is not yet documented.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EsbO6dIQoqBnvp1eppJUvH021fVx6",
+  "finish_reason": "stop",
+  "input_tokens": 423,
+  "output_tokens": 257,
+  "usage": {
+    "completion_tokens": 257,
+    "prompt_tokens": 423,
+    "total_tokens": 680,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 123,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.242951973545786e-05,
+        "max": 3.495826403139539e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.3735999861585914e-05,
+        "max": 1.4708049168944302e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 7.433657314276583e-11,
+        "max": 7.458578089313047e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0003302625316677861,
+        "max": 0.00035476201790454726
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.0001169494960379905,
+        "max": 0.0001260688223009535
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.242951973545786e-05,
+          "max": 3.495826403139539e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.2465907386310002e-05,
+          "max": 1.343795669366839e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.1959291699293724e-12,
+          "max": 3.4451369202940163e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00031419015900500995,
+          "max": 0.00033868964524177113
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.0001169494960379905,
+          "max": 0.0001260688223009535
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.2700924752759117e-06,
+          "max": 1.2700924752759117e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.114064397283646e-11,
+          "max": 7.114064397283646e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.6072372662776148e-05,
+          "max": 1.6072372662776148e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "3574c423-0c10-5cee-92b6-fe4acc0a0555",
+    "task_id": "main-export-endpoint",
+    "model": "gpt-6-luna",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-export-endpoint/gpt-6-luna/1",
+    "repetition": 1,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 3.9072596669429913,
+  "operational_gwp_kgco2e": {
+    "min": 1.2465907386310002e-05,
+    "max": 1.343795669366839e-05
+  },
+  "missing_emissions_estimate": false
+}

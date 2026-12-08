@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "a770ec07-e2a5-5b58-9240-e55058f7703d",
+  "task": "main-rollout-brief",
+  "input_text": "I'm meeting the service lead tomorrow and need a short update on where we stand with the rollout. Can you pull together the important bits from these three updates? She mainly needs to know what we can roll out now, whether we're ready and what decision is still pending.\n\nProduct plan, revised Monday:\nThe first rollout is limited to the North team. The South and Central teams are interested, but expansion requires an approval vote. Training materials are ready for North.\n\nQA update, Wednesday:\nLogin and password reset checks passed. Offline sync still fails on two test devices. We haven't confirmed whether other devices are affected. No release sign-off was given.\n\nMeeting notes, Thursday:\nIvo will demonstrate a possible offline-sync fix on Tuesday. The team will review QA findings after the demonstration. No expansion vote was taken. The old idea of a company-wide launch this Friday was dropped.\n\nPlease make it something I can paste straight into the meeting brief, rather than three separate summaries.",
+  "skill": "# Synthesize documents\n\nWork as an evidence synthesis analyst. Answer the question using the supplied sources.\n\n## Procedure\n\n- Identify scope, audience and deliverable. Retrieve relevant passages, definitions, methods, findings and limitations. Expand reading when targeted retrieval is insufficient.\n- Track source identifiers/locations for material claims. Preserve numerical values, units and qualifications; distinguish reported findings from interpretation. Never invent citations or unseen content. Flag inaccessible or incomplete sources; use external material only if requested or authorized and label it.\n- Group related findings by concept; use source-by-source organization if requested. Merge overlapping claims while retaining attribution and meaningful distinctions.\n- Compare agreements, differences and contradictions. Explain relevant differences in methods, populations, definitions or assumptions; do not force consensus. Define ambiguous terminology where it affects interpretation.\n- Check that every requested topic is covered, claims are traceable and material limitations are retained. Use a comparison table only when useful; present genuine alternative interpretations together if relevant.\n\n## Output\n\nFollow requested format and depth. Otherwise, use Markdown concept headings, concise attributed findings up to 3 sentences per distinct point, and a short integrated conclusion when relevant. Expand for necessary evidence or nuance; avoid repeated summaries.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T23:59:49.449409+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T23:59:49.450810+00:00",
+      "status": "succeeded",
+      "latency_seconds": 3.8004357080208138,
+      "operational_gwp_kgco2e": {
+        "min": 1.5829972816406285e-05,
+        "max": 4.264414045770905e-05
+      }
+    }
+  ],
+  "duration_seconds": 3.8004357080208138,
+  "output_text": "**Rollout status: for meeting brief**\n\n**Can roll out now:** Limited rollout to the North team only, per the revised product plan (Monday). Training materials for North are ready.\n\n**Readiness:** Not ready for release sign-off.\n- Login and password reset checks passed (QA, Wednesday).\n- Offline sync still fails on two test devices. It is not yet confirmed whether other devices are affected (QA, Wednesday).\n- No release sign-off has been given (QA, Wednesday).\n- Ivo will demonstrate a possible offline-sync fix on Tuesday. The team will review QA findings after that demo (meeting notes, Thursday).\n\n**Pending decisions:**\n- **Expansion to South and Central:** Both teams are interested, but expansion requires an approval vote. No vote has been taken (meeting notes, Thursday).\n- **Release sign-off and QA review:** To follow Tuesday's offline-sync demo (meeting notes, Thursday).\n- **Company-wide launch:** Dropped. It is not planned for this Friday (meeting notes, Thursday).\n\n**Open point to clarify:** The sources don't say whether the North rollout can proceed before QA sign-off, or whether the offline-sync issue affects North. Ask the service lead or QA before the meeting.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoGsdHSShncUFUmD1fv4",
+  "finish_reason": "end_turn",
+  "input_tokens": 835,
+  "output_tokens": 764,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 835,
+    "output_tokens": 764,
+    "output_tokens_details": {
+      "thinking_tokens": 334
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 4.1180990677435704e-05,
+        "max": 0.00011093688984835861
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.644648087986983e-05,
+        "max": 4.387715658463614e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.85903451327202e-11,
+        "max": 7.999674749747355e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0004067795052689727,
+        "max": 0.0010904041539862466
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00013389447520177492,
+        "max": 0.0004446811809032635
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 4.1180990677435704e-05,
+          "max": 0.00011093688984835861
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.5829972816406285e-05,
+          "max": 4.264414045770905e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.058386631261289e-12,
+          "max": 1.0932830494555741e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0003989779100792681,
+          "max": 0.0010748009636068374
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00013389447520177492,
+          "max": 0.0004446811809032635
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 6.165080634635464e-07,
+          "max": 1.2330161269270927e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.4531958501458906e-11,
+          "max": 6.906391700291781e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 7.801595189704604e-06,
+          "max": 1.5603190379409207e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "a770ec07-e2a5-5b58-9240-e55058f7703d",
+    "task_id": "main-rollout-brief",
+    "model": "claude-haiku-5-5",
+    "skill": "synthesize_documents",
+    "condition": "green",
+    "pair_id": "main-rollout-brief/claude-haiku-5-5/1",
+    "repetition": 1,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 3.8004357080208138,
+  "operational_gwp_kgco2e": {
+    "min": 1.5829972816406285e-05,
+    "max": 4.264414045770905e-05
+  },
+  "missing_emissions_estimate": false
+}

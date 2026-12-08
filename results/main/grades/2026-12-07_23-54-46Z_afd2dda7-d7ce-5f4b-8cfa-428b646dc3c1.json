@@ -1,0 +1,14 @@
+{
+  "run_id": "afd2dda7-d7ce-5f4b-8cfa-428b646dc3c1",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-25-24Z_a0f097d7-1562-57dc-90a2-ec1693210647.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria. It formats the output as a ready-to-use staff notice with a clear title, brief introduction, and the three requested sections. It accurately states the 1 July effective date, the 14-to-21-day change, unchanged sponsorship and capacity rules, protection of existing bookings, and clearly frames the weekend and direct guest booking proposals as unapproved items under discussion."
+}

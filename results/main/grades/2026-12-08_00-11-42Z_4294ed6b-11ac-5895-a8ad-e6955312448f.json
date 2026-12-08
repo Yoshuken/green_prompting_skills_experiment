@@ -1,0 +1,14 @@
+{
+  "run_id": "4294ed6b-11ac-5895-a8ad-e6955312448f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-40-55Z_6d375ea1-31a4-5e47-a9fd-c8cff9af19dc.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 2,
+  "correctness": 1,
+  "quality": 1,
+  "reason": "Response A fulfills all prompt requirements, explaining the limit defaults/range, items vs. next_cursor, the two example requests, and looping until null. However, it contains a syntax error in the JavaScript example (`async functionfetchAllEvents()`), includes an undocumented `Host` header, and introduces unverified speculation about SQL `OFFSET` and database indexing despite the prompt and rubric advising against offset pagination details and extra headers."
+}

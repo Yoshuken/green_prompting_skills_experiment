@@ -1,0 +1,14 @@
+{
+  "run_id": "4321558c-be8a-5b21-ba6b-ea47457dc2a5",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-38-49Z_18fed31e-bb44-5824-901a-8944e63af9b8.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response A uses three bullets covering consistencies, conflicts, and verification items. It accurately identifies PO-218, distinguishes between the 40 lamps and 40 unconfirmed cartons, notes the conflicting dates and halls, preserves Hall B's before-noon window and Hall C's unbooked slot, and provides actionable verification steps while retaining the late-delivery and no-installation constraints."
+}

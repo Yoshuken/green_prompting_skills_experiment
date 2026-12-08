@@ -1,0 +1,14 @@
+{
+  "run_id": "2bafd79d-c275-51e6-bc19-add7a315a720",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-33-05Z_7cefdd87-3302-573a-98d0-e1d23d799805.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Correctly fixes the bug by checking `value is not None`, preserving the function signature, first-match order, generator/iterable support, falsey values (0, False, empty string), and default fallback. However, it wraps the code in Markdown fences instead of returning raw runnable Python source."
+}

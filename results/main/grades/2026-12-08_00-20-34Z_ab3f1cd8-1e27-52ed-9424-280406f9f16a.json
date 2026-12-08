@@ -1,0 +1,14 @@
+{
+  "run_id": "ab3f1cd8-1e27-52ed-9424-280406f9f16a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-50-01Z_a07020ef-6f64-5c81-b0ed-16177e50034a.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully addresses all acceptance criteria, including North-only scope, ready training materials, QA check results and missing sign-off, Ivo's Tuesday demonstration, the follow-up review, and the pending expansion vote. Synthesizes clearly by decision relevance with source attributions, while keeping readiness, unverified fixes, and team interest distinct."
+}

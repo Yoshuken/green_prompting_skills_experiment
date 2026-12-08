@@ -1,0 +1,14 @@
+{
+  "run_id": "d2278cde-d63e-5d49-8940-6c04fc198581",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-30-19Z_d0e4063f-b7b2-5187-a2cc-b430712ca07b.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Flattens the nested if-statements into a single compound condition while preserving the exact signature, order, duplicates, and handling of absent keys vs. None values. Returns Python source only."
+}

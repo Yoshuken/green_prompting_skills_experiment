@@ -1,0 +1,14 @@
+{
+  "run_id": "e433ca1d-c817-51e1-8a97-e43f67cb67e4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-51-38Z_c635154e-085c-566c-89ff-f037c056dc08.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response A fulfills all requirements with three clearly labeled sections and includes every required policy detail (1 July effective date, 14-to-21-day change, existing bookings preserved, unchanged guest sponsorship and capacity limits, and unapproved status of weekend/direct booking proposals). It is formatted cleanly as an actual staff notice with an appropriate title and introduction, accurately handles the upcoming timing ('Starting July 1', 'current 14-day limit'), and clearly separates approved rules from internal discussions."
+}

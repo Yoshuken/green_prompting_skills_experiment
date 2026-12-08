@@ -1,0 +1,14 @@
+{
+  "run_id": "f52d2f3b-2965-5d23-8075-1c50cd956e9f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_01-05-27Z_1bb64c42-cf07-5f38-8814-fcc4bb6ff379.json",
+  "judge_round": 2,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.5,
+  "requirements": 1,
+  "correctness": 1,
+  "quality": 1,
+  "reason": "Uses three bullets and covers PO-218, conflicting dates/halls, Hall B's before-noon window, and Hall C's unbooked slot, but fails to distinguish the 40 lamps from the 40 unconfirmed cartons and omits confirming carton contents. It inaccurately states that 'All sources agree' on quantity (the venue does not mention quantity), equates units/cartons, and introduces an unsupported 'penalty or refusal'."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "0e5c711d-841a-59b4-9518-cfb474205001",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-52-31Z_12446d12-199b-5c0d-b9c7-3d98ffc2aa52.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements with three clear sections, states the 1 July effective date upfront, accurately covers all policy details and unapproved proposals, logically places existing bookings under what is staying the same, and is written clearly for staff."
+}

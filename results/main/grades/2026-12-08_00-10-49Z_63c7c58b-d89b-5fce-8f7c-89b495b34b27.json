@@ -1,0 +1,14 @@
+{
+  "run_id": "63c7c58b-d89b-5fce-8f7c-89b495b34b27",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-40-13Z_3a12ea4c-7b16-5118-bd7b-5d4c9d51df5a.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response A addresses all acceptance criteria clearly, comparing both bids across all four requirements, stating the quoted prices, unknown costs, and EUR 5,500 budget, and explicitly calculating the EUR 700 and EUR 400 headrooms without selecting a vendor. There is a slight inconsistency in the summary table (labeling only Lime's total as incomplete and omitting 'may be' regarding Pine's warranty extension), but both points are stated accurately in the detailed text below."
+}

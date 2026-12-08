@@ -1,0 +1,14 @@
+{
+  "run_id": "3bc20e88-67c0-5572-9bac-04d88992d5a5",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-36-57Z_dd9d2fa3-4fa6-5444-9483-dce58e48d388.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfils all requirements: preserves both interfaces, avoids mutating the input list via sorted(ranges), merges touching intervals using <=, avoids shortening nested ranges by checking if end > merged[-1][1], returns sorted tuples, and handles empty inputs. Returns clean, concise Python source without unnecessary dependencies."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "900415d8-a115-5be5-8021-661d06ae33fc",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-32-58Z_ec865ba8-8dcd-5db3-a6a8-15154126460b.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements and acceptance criteria with clear attribution and strong, actionable verification steps. Explicitly distinguishes 40 lamps from 40 unverified cartons and accurately preserves venue window and booking constraints (aside from a minor categorization choice placing the missing installation service under conflicts)."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "8696134e-3995-5504-aa30-dc0f569ae128",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-31-20Z_e0790aab-ae75-577c-8ca0-67ac92bb3310.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements with three clearly labeled sections, includes the 1 July effective date, 14-to-21-day change, unchanged sponsorship and capacity rules, preservation of existing bookings, and unapproved status of the weekend/direct-booking proposals. Formatted well as a staff-facing notice."
+}

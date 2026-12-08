@@ -1,0 +1,14 @@
+{
+  "run_id": "bbf082e8-8b18-59fa-b7f7-32ecfc6970cb",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-34-16Z_d8f0f3e6-3122-50bb-8194-aaaa9bacf54c.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria: covers the limit defaults and bounds (20, 1-50), distinguishes next_cursor from the cursor query parameter, clearly demonstrates the first two requests with limit=10 and cursor=abc, and includes a clean Python loop that stops when next_cursor is null without inventing undocumented headers or fields."
+}

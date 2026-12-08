@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "1b7c1f8c-dc64-566a-8376-2a162c09bd26",
+  "task": "main-release-note",
+  "input_text": "We're putting together the customer-facing release notes for version 2.4. One fix is particularly relevant to analysts who use account IDs: CSV exports were dropping leading zeros in text columns, which made some identifiers unusable.\n\nFrom the release ticket:\n- Version 2.4 preserves leading zeros in text columns during CSV export.\n- Numeric columns are unchanged.\n- Previously exported files are not updated automatically.\n- Users who need corrected files must export the data again.\n\nCan you turn that into a short release note that makes the improvement and any action customers need to take clear? It's going in a small changelog entry, so keep it under 80 words.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:06:14.921693+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:06:14.922815+00:00",
+      "status": "succeeded",
+      "latency_seconds": 2.6152505830395967,
+      "operational_gwp_kgco2e": {
+        "min": 1.2369512356809375e-05,
+        "max": 3.3384583266759094e-05
+      }
+    }
+  ],
+  "duration_seconds": 2.6152505830395967,
+  "output_text": "**Fixed: Leading zeros in CSV exports**\n\nCSV exports now preserve leading zeros in text columns, so account IDs and other identifiers keep their original values. Numeric columns are unchanged.\n\n**Action required:** Files exported before version 2.4 are not updated automatically. If you need corrected identifiers, export the data again.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoHN3LaXiJQExS8r3GYa",
+  "finish_reason": "end_turn",
+  "input_tokens": 741,
+  "output_tokens": 602,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 741,
+    "output_tokens": 602,
+    "output_tokens_details": {
+      "thinking_tokens": 490
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.2178752228952585e-05,
+        "max": 8.684855168251585e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.2793335354863292e-05,
+        "max": 3.423222926286693e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.6910464629399415e-11,
+        "max": 5.603742196278421e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00031712388703078367,
+        "max": 0.0008521500359924854
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.0001046249026909481,
+        "max": 0.00034812510585711785
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.2178752228952585e-05,
+          "max": 8.684855168251585e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.2369512356809375e-05,
+          "max": 3.3384583266759094e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.1712160321632775e-12,
+          "max": 8.558924768311937e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0003117606230949842,
+          "max": 0.0008414235081208865
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.0001046249026909481,
+          "max": 0.00034812510585711785
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 4.238229980539169e-07,
+          "max": 8.476459961078338e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.3739248597236137e-11,
+          "max": 4.7478497194472274e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 5.363263935799491e-06,
+          "max": 1.0726527871598982e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "1b7c1f8c-dc64-566a-8376-2a162c09bd26",
+    "task_id": "main-release-note",
+    "model": "claude-haiku-5-5",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-release-note/claude-haiku-5-5/4",
+    "repetition": 4,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 2.6152505830395967,
+  "operational_gwp_kgco2e": {
+    "min": 1.2369512356809375e-05,
+    "max": 3.3384583266759094e-05
+  },
+  "missing_emissions_estimate": false
+}

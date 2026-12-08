@@ -1,0 +1,14 @@
+{
+  "run_id": "2534924c-cbd1-58d9-a452-ebcdf085e236",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-33-33Z_bffc64eb-1ed2-5a0e-afbe-04bf8f602a6c.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Provides the exact same correct fix using `ledger=None` and `if ledger is None:`, preserving all required behaviors and signatures. Slightly penalized in quality for wrapping the output in Markdown code fences rather than returning raw Python source only."
+}

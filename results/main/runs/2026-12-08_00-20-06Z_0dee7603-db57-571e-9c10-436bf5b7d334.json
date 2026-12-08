@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "0dee7603-db57-571e-9c10-436bf5b7d334",
+  "task": "main-support-handoff",
+  "input_text": "I'm about to finish my support shift. Can you put together a handover for the next person from the notes below? I'd rather they have the important facts and know what to check next than have to read the whole thread.\n\nTicket INC-172, 08:15:\nCustomer reports that a CSV export covering 90 days times out. They tried twice. The account itself is accessible.\n\nMonitoring, 08:10–08:25:\nExport queue delays were elevated. The alerts cleared at 08:25, but engineering hasn't established a cause. No evidence yet that the queue delay explains this ticket.\n\nMy update, 08:40:\nTested a seven-day export successfully using the same account. Haven't retried the 90-day request. Customer has been told that investigation is ongoing.\n\nEngineering chat, 09:00:\nNo deployment or configuration change was made this morning. They asked us to capture the request ID if the long export fails again.\n\nKeep the handover short enough for someone taking over a busy queue.",
+  "skill": "# Synthesize documents\n\nWork as an evidence synthesis analyst. Answer the question using the supplied sources.\n\n## Procedure\n\n- Identify scope, audience and deliverable. Retrieve relevant passages, definitions, methods, findings and limitations. Expand reading when targeted retrieval is insufficient.\n- Track source identifiers/locations for material claims. Preserve numerical values, units and qualifications; distinguish reported findings from interpretation. Never invent citations or unseen content. Flag inaccessible or incomplete sources; use external material only if requested or authorized and label it.\n- Group related findings by concept; use source-by-source organization if requested. Merge overlapping claims while retaining attribution and meaningful distinctions.\n- Compare agreements, differences and contradictions. Explain relevant differences in methods, populations, definitions or assumptions; do not force consensus. Define ambiguous terminology where it affects interpretation.\n- Check that every requested topic is covered, claims are traceable and material limitations are retained. Use a comparison table only when useful; present genuine alternative interpretations together if relevant.\n\n## Output\n\nFollow requested format and depth. Otherwise, use Markdown concept headings, concise attributed findings up to 3 sentences per distinct point, and a short integrated conclusion when relevant. Expand for necessary evidence or nuance; avoid repeated summaries.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:20:06.584478+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:20:06.585810+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.143562791054137,
+      "operational_gwp_kgco2e": {
+        "min": 5.859059750754289e-06,
+        "max": 3.989840673396374e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.143562791054137,
+  "output_text": "### Current Status: INC-172\n\n* **Initial Report (08:15):** Customer reports that 90-day CSV exports time out (tried twice); the account remains accessible.\n* **Testing (08:40):** A 7-day export was successfully tested on the same account; the 90-day export has not been retried yet.\n* **Infrastructure / Monitoring (08:10–08:25):** Export queue delays were elevated and alerts cleared at 08:25, but engineering has not found a cause or confirmed if it caused the timeout. \n* **Engineering Guidance (09:00):** No morning deployments or config changes were made; engineering requests the request ID if a long export fails again.\n\n### Next Steps to Check\n\n* Retry the 90-day CSV export to see if it still times out.\n* Capture the request ID if the failure reproduces, and provide it to engineering.\n* Update the customer once the retry result and request ID (if applicable) are obtained.",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "Nk0Xa4fmLNCd28oPn4rFoAY",
+  "finish_reason": "STOP",
+  "input_tokens": 522,
+  "output_tokens": 230,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 230,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 522,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 522
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 752,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.5242090922877963e-05,
+        "max": 0.00010379398213830317
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 6.042279524684721e-06,
+        "max": 4.0631285829685466e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 1.1764646387146573e-11,
+        "max": 5.127905024651758e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00014999002651373692,
+        "max": 0.0010148718278148404
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 6.170933906390853e-05,
+        "max": 0.0004202217444426865
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.5242090922877963e-05,
+          "max": 0.00010379398213830317
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.859059750754289e-06,
+          "max": 3.989840673396374e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.5021080604496233e-12,
+          "max": 1.0228896939729778e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00014767147369721087,
+          "max": 0.0010055976165487363
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 6.170933906390853e-05,
+          "max": 0.0004202217444426865
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.83219773930432e-07,
+          "max": 7.32879095721728e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.026253832669695e-11,
+          "max": 4.10501533067878e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 2.318552816526045e-06,
+          "max": 9.27421126610418e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "0dee7603-db57-571e-9c10-436bf5b7d334",
+    "task_id": "main-support-handoff",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "synthesize_documents",
+    "condition": "green",
+    "pair_id": "main-support-handoff/gemini-3.5-flash-lite/2",
+    "repetition": 2,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.143562791054137,
+  "operational_gwp_kgco2e": {
+    "min": 5.859059750754289e-06,
+    "max": 3.989840673396374e-05
+  },
+  "missing_emissions_estimate": false
+}

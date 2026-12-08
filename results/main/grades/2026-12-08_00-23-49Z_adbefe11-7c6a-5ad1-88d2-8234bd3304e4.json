@@ -1,0 +1,14 @@
+{
+  "run_id": "adbefe11-7c6a-5ad1-88d2-8234bd3304e4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-52-56Z_1d814dc5-1747-52f2-a230-e6ed1013a7a4.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all acceptance criteria and synthesizes the updates cleanly around the service lead's key questions (scope, readiness, and pending decisions). Accurately conveys the QA blockers, lack of release sign-off, Tuesday demonstration, and pending approval vote without conflating readiness or authorization."
+}

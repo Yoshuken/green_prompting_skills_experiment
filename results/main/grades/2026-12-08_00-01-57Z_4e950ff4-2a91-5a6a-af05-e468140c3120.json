@@ -1,0 +1,14 @@
+{
+  "run_id": "4e950ff4-2a91-5a6a-af05-e468140c3120",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-31-35Z_0a57dda6-195a-5dbc-aec9-d52c405ec9e6.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Replaces the mutable default argument with None and checks 'if ledger is None', ensuring omitted calls start fresh while empty or populated supplied dictionaries are updated in place and retain identity. Returns only the Python source for both functions as requested."
+}

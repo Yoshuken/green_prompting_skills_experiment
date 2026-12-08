@@ -1,0 +1,14 @@
+{
+  "run_id": "3719277a-06a1-53d0-9fc5-f737f6405a9f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-44-35Z_9c26df91-657a-5ae0-9106-65bc66443260.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Follows a numbered procedure using all four documented commands in dependency order, enforces stopping and re-validating if `vault check` errors, and uses the snapshot ID from `vault save` to verify files with `vault show`. Avoids unsupported flags and clearly separates validation before saving from verification afterward."
+}

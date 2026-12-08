@@ -1,0 +1,14 @@
+{
+  "run_id": "ae1531c3-62c2-54f7-8791-4a07f98c7e8c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-50-19Z_0711e77d-2bb8-5047-82ff-cabaff5226ca.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfilled all requirements cleanly: documents POST /exports, range_days as an integer from 1 to 30 inclusive, a valid JSON request example, 202 response with string job_id, and 422 for invalid range. Clearly emphasizes that the export is queued rather than completed, without inventing polling or authentication details. Includes a brief note of open items for the API team at the end."
+}

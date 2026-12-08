@@ -1,0 +1,14 @@
+{
+  "run_id": "0bd115df-6100-51a7-a966-bfafe8f8a738",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-50-19Z_0711e77d-2bb8-5047-82ff-cabaff5226ca.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfilled all requirements cleanly: documents POST /exports, range_days as an integer from 1 to 30 inclusive, a valid JSON request example, 202 response with string job_id, and 422 for invalid range. Repeatedly clarifies that 202 means queued/accepted rather than completed and notes that the polling endpoint is not yet documented without inventing details. Formatted as a compact, ready-to-publish reference entry."
+}

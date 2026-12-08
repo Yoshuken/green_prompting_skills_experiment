@@ -1,0 +1,14 @@
+{
+  "run_id": "38659e2d-95e2-5c16-9287-48246092e0f3",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-36-44Z_98aafad1-18c4-53ac-a360-e454c718885c.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all functional and formatting requirements. Replaces the quadratic scan with a single-pass O(n) aggregation using a standard dict, preserving first-seen key order, negative values, zero totals, input immutability, signatures, and reconcile behavior, while returning raw Python source only."
+}

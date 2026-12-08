@@ -1,0 +1,14 @@
+{
+  "run_id": "fc0d2307-aafb-5cb7-b83e-5c6834a814aa",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-48-20Z_2fa97e16-0679-5051-829b-ba40a62c0730.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Correctly fixes the check to `value is not None`, preserves the signature, handles generators and empty iterables with defaults, and omits conversational prose. However, wrapping the code in Markdown fences makes it not immediately executable as raw Python source."
+}

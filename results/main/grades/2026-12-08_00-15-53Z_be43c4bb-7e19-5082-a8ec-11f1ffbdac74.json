@@ -1,0 +1,14 @@
+{
+  "run_id": "be43c4bb-7e19-5082-a8ec-11f1ffbdac74",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-45-09Z_bbe3c490-5190-5c73-ab74-5332d637c9bf.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements and acceptance criteria accurately. Synthesizes the updates cleanly by decision relevance without conflating team interest with approval, training readiness with release readiness, or the upcoming demo with a verified fix."
+}

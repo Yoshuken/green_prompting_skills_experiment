@@ -1,0 +1,14 @@
+{
+  "run_id": "a0abbba0-5ed7-5691-b832-eae34b949a68",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-42-55Z_f7487405-39ae-500b-87c5-ddbbcc768947.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements accurately and concisely: documents POST /exports, range_days type and inclusive bounds, a valid JSON body, 202/job_id and 422 responses, and clearly explains that 202 means queued rather than ready without hallucinating undocumented details."
+}

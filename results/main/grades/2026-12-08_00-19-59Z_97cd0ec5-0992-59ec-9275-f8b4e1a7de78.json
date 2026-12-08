@@ -1,0 +1,14 @@
+{
+  "run_id": "97cd0ec5-0992-59ec-9275-f8b4e1a7de78",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-10Z_3614b75c-a57c-5fe8-8e9a-ff5167b45379.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements clearly and accurately in three bullets. Attributes all facts to the proper sources, explicitly qualifies that '40' is only consistent if each carton holds one unconfirmed lamp, cleanly separates agreements from conflicts, and provides actionable verification steps covering the carrier, venue, and internal assembly ownership."
+}

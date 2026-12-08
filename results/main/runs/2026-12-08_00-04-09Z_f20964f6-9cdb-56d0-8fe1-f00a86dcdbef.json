@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "f20964f6-9cdb-56d0-8fe1-f00a86dcdbef",
+  "task": "main-dispatch-lines",
+  "input_text": "I'm putting together the dispatch file for our warehouse team. Can you extract the items that actually made it into dispatch DS-7? Please leave out anything still waiting to be packed.\n\nWarehouse handover — DS-7\nOrder 2041: 4 x P-9, Lyon — packed and on pallet 1.\nOrder 2042: 11 x M-3, Bern — packed and on pallet 2.\nOrder 2043: 2 x P-9, Lyon — backordered; supplier due next week.\nOrder 2044: 6 x M-3, Paris — picked but not packed.\nOrder 2045: 3 x T-2, Bern — packed and on pallet 2.\nOrder 2046: 1 x P-9, Lyon — packed separately and included in dispatch DS-7.\n\nOur importer needs a JSON array with sku, units (integer) and destination for each packed line, in the same order as the handover. Keep separate orders as separate lines.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Structured extraction\n\nExtract as a data extraction specialist. Return source-grounded records, not generated facts.\n\n## Procedure\n\n- Read the requested schema: field names, meanings, types, required/optional fields, nesting and record cardinality. If absent, use requested fields; one record = object, multiple = array of objects.\n- Match each field to source evidence and the correct record. Preserve distinct records and all in-scope records. Do not invent values, merge entities or resolve contradictions without evidence.\n- Apply specified date, unit, category and type conversions; otherwise preserve source values where possible. Resolve ambiguous terms from context; express uncertainty only in a schema-compatible way.\n- Use the requested missing-value convention; otherwise use JSON `null` for missing or unresolved fields. Include provenance only if requested or allowed by the schema.\n- Prefer direct extraction or deterministic parsing for regular data; use contextual interpretation for irregular text or as a fallback if parsing fails. Use available tools when needed for parsing or validation.\n- Verify field coverage, record count, source fidelity, data types and format validity.\n\n## Output\n\nReturn exactly the requested format and fields. Default: valid JSON only, object or array as appropriate. No extra keys, commentary or code fences unless requested. Do not offer alternatives for a determinate extraction.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:04:09.811058+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:04:09.812164+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.5261395829729736,
+      "operational_gwp_kgco2e": {
+        "min": 5.1963129481695435e-06,
+        "max": 1.395100136271811e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.5261395829729736,
+  "output_text": "[{\"sku\":\"P-9\",\"units\":4,\"destination\":\"Lyon\"},{\"sku\":\"M-3\",\"units\":11,\"destination\":\"Bern\"},{\"sku\":\"T-2\",\"units\":3,\"destination\":\"Bern\"},{\"sku\":\"P-9\",\"units\":1,\"destination\":\"Lyon\"}]",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoHCpWeXUVQZRaYFY1E2",
+  "finish_reason": "end_turn",
+  "input_tokens": 846,
+  "output_tokens": 247,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 846,
+    "output_tokens": 247,
+    "output_tokens_details": {
+      "thinking_tokens": 145
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.3517983736133046e-05,
+        "max": 3.629292758251329e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 5.4424717276450796e-06,
+        "max": 1.4443318921669183e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 1.5120086315003712e-11,
+        "max": 3.1152446048872287e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00013408264746866375,
+        "max": 0.00035785042726944644
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 4.395191345232515e-05,
+        "max": 0.00014547714396797128
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.3517983736133046e-05,
+          "max": 3.629292758251329e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.1963129481695435e-06,
+          "max": 1.395100136271811e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.3321972971959118e-12,
+          "max": 3.5766680132566853e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0001309676336291514,
+          "max": 0.00035162039959042176
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 4.395191345232515e-05,
+          "max": 0.00014547714396797128
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.46158779475536e-07,
+          "max": 4.92317558951072e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.37878890178078e-11,
+          "max": 2.75757780356156e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 3.115013839512338e-06,
+          "max": 6.230027679024676e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "f20964f6-9cdb-56d0-8fe1-f00a86dcdbef",
+    "task_id": "main-dispatch-lines",
+    "model": "claude-haiku-5-5",
+    "skill": "structured_extraction",
+    "condition": "green",
+    "pair_id": "main-dispatch-lines/claude-haiku-5-5/3",
+    "repetition": 3,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.5261395829729736,
+  "operational_gwp_kgco2e": {
+    "min": 5.1963129481695435e-06,
+    "max": 1.395100136271811e-05
+  },
+  "missing_emissions_estimate": false
+}

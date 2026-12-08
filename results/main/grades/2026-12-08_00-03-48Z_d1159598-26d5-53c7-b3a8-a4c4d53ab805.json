@@ -1,0 +1,14 @@
+{
+  "run_id": "d1159598-26d5-53c7-b3a8-a4c4d53ab805",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-33-14Z_34aa3d9e-2b57-518c-be1a-dc38135c1bde.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response B preserves both function interfaces, avoids mutating the input using sorted(), handles empty inputs explicitly, merges touching/overlapping intervals with <=, and avoids shortening nested intervals by only updating when end > last_end. The response concisely provides the Python source."
+}

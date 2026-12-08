@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "0b7b3a5b-415a-5316-9c2d-1fe525ede14f",
+  "task": "main-credit-note",
+  "input_text": "Can you pull the credit note details out of this email for our accounts import? I already have the original invoice in the system, so I just need the refund entry.\n\nFrom: Accounts\nSubject: RE: INV-45 — damaged item\n\nHi, the original invoice was EUR 180.00. We've issued credit note CN-19 for EUR 12.50 against INV-45 for the damaged item. That leaves EUR 167.50 outstanding. The customer asked about a further EUR 5 refund for delivery, but that hasn't been approved.\n\nThe import expects a JSON object with credit_id, invoice_id, currency and signed_amount_cents. Refunds are negative and amounts must be in whole cents.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Structured extraction\n\nExtract as a data extraction specialist. Return source-grounded records, not generated facts.\n\n## Procedure\n\n- Read the requested schema: field names, meanings, types, required/optional fields, nesting and record cardinality. If absent, use requested fields; one record = object, multiple = array of objects.\n- Match each field to source evidence and the correct record. Preserve distinct records and all in-scope records. Do not invent values, merge entities or resolve contradictions without evidence.\n- Apply specified date, unit, category and type conversions; otherwise preserve source values where possible. Resolve ambiguous terms from context; express uncertainty only in a schema-compatible way.\n- Use the requested missing-value convention; otherwise use JSON `null` for missing or unresolved fields. Include provenance only if requested or allowed by the schema.\n- Prefer direct extraction or deterministic parsing for regular data; use contextual interpretation for irregular text or as a fallback if parsing fails. Use available tools when needed for parsing or validation.\n- Verify field coverage, record count, source fidelity, data types and format validity.\n\n## Output\n\nReturn exactly the requested format and fields. Default: valid JSON only, object or array as appropriate. No extra keys, commentary or code fences unless requested. Do not offer alternatives for a determinate extraction.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T22:23:01.372715+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T22:23:01.374373+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.3379236250184476,
+      "operational_gwp_kgco2e": {
+        "min": 3.0808543983944115e-06,
+        "max": 3.300227393829379e-06
+      }
+    }
+  ],
+  "duration_seconds": 1.3379236250184476,
+  "output_text": "{\"credit_id\":\"CN-19\",\"invoice_id\":\"INV-45\",\"currency\":\"EUR\",\"signed_amount_cents\":-1250}",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EsbOn3YrgUytgfiSo3J8Kh36bo6ez",
+  "finish_reason": "stop",
+  "input_tokens": 471,
+  "output_tokens": 58,
+  "usage": {
+    "completion_tokens": 58,
+    "prompt_tokens": 471,
+    "total_tokens": 529,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 21,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 8.014709673242486e-06,
+        "max": 8.585399047422942e-06
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 3.512487007411578e-06,
+        "max": 3.7318600028465457e-06
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.496653154367359e-11,
+        "max": 2.502277298149907e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 8.31118037787124e-05,
+        "max": 8.864087071152232e-05
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 2.890318033762527e-05,
+        "max": 3.09612384047531e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 8.014709673242486e-06,
+          "max": 8.585399047422942e-06
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.0808543983944115e-06,
+          "max": 3.300227393829379e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.89849638298047e-13,
+          "max": 8.46091076123531e-13
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 7.764971319824249e-05,
+          "max": 8.317878013105243e-05
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 2.890318033762527e-05,
+          "max": 3.09612384047531e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 4.3163260901716665e-07,
+          "max": 4.3163260901716665e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.417668190537554e-11,
+          "max": 2.417668190537554e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 5.462090580469899e-06,
+          "max": 5.462090580469899e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "0b7b3a5b-415a-5316-9c2d-1fe525ede14f",
+    "task_id": "main-credit-note",
+    "model": "gpt-6-luna",
+    "skill": "structured_extraction",
+    "condition": "green",
+    "pair_id": "main-credit-note/gpt-6-luna/1",
+    "repetition": 1,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.3379236250184476,
+  "operational_gwp_kgco2e": {
+    "min": 3.0808543983944115e-06,
+    "max": 3.300227393829379e-06
+  },
+  "missing_emissions_estimate": false
+}

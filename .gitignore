@@ -1,3 +1,6 @@
+# macOS Finder metadata
+.DS_Store
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -148,6 +151,12 @@ activemq-data/
 
 # SageMath parsed files
 *.sage.py
+
+# Local experiment records
+/runs/
+/results/*
+!/results/pilot-v3/
+!/results/main/
 
 # Environments
 .env

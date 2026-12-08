@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "cc073a4c-acea-58ea-b6d1-46b8d821cc42",
+  "task": "main-merge-intervals",
+  "input_text": "I'm investigating a bug in our maintenance-window reporting. We combine intervals before calculating downtime, but nested windows seem to shorten the resulting outage and adjacent windows sometimes get counted separately. I also noticed the function changes the order of the list passed in, which breaks another report that uses the original order.\n\ndef merge_ranges(ranges):\n    ranges.sort()\n    merged = []\n    for start, end in ranges:\n        if merged and start < merged[-1][1]:\n            merged[-1] = (merged[-1][0], end)\n        else:\n            merged.append((start, end))\n    return merged\n\ndef total_downtime(ranges):\n    return sum(end - start for start, end in merge_ranges(ranges))\n\nFor example, a short maintenance window entirely inside a longer outage must not reduce the outage duration. Windows that touch should be treated as one continuous window. Inputs are lists of (start, end) tuples with start <= end; we can assume the endpoints are valid.\n\nCould you fix the merging function and keep total_downtime working? The merged result must be sorted tuples and the original list must remain unchanged. Send both functions as plain Python source for our regression tests.",
+  "skill": "# Maintain Python code\n\n## Purpose\n\nThis skill supports the maintenance of existing Python applications. Maintenance may involve diagnosing a defect, improving the structure of the implementation, or making a requested change. The goal is to deliver code that works as intended and can be understood and maintained by the people who will work on it later.\n\n## Understand the existing implementation\n\nBegin by reviewing the user's request and the relevant code, tests, interfaces, error messages and configuration. Identify the expected behavior and, where applicable, the difference between expected and actual behavior. Take account of the existing project's conventions, supported Python version and dependencies. If information is missing, make only justified assumptions and indicate them when they affect the result.\n\n## Make the change\n\nFor a defect, identify the underlying cause rather than simply suppressing the symptom. For refactoring, consider opportunities to improve naming, clarity, separation of responsibilities and duplication. For a functional change, implement the requested behavior while retaining unrelated behavior. Consider available implementation approaches and choose one appropriate for the existing project. Keep the scope of the change proportionate to the request. Avoid introducing unnecessary dependencies or abstractions, and do not modify unrelated files. Preserve public interfaces, return types, error behavior and existing data semantics unless the requested change requires otherwise. Where alternatives are genuinely useful, discuss their relevant trade-offs.\n\nFor example, a long function might benefit from extracting a coherent responsibility into a helper, but a small defect might only require correcting a condition. New abstractions are useful when they resolve a real maintenance issue rather than merely changing the structure. Use available editing and execution tools where appropriate. If the preferred approach cannot be used, choose another valid approach or explain the limitation.\n\n## Verify and deliver\n\nCheck the change against the expected behavior, including relevant boundary cases, and run applicable existing tests or focused regression tests when execution is available. If tests cannot be run, perform a static review and clearly indicate what remains unverified. Do not claim that a test passed unless it was executed successfully.\n\nFollow the requested deliverable. Otherwise, provide the changed code or patch, explain the important changes and report the validation performed and any material remaining limitations. The solution should be complete enough to use and should not rely on unmentioned changes elsewhere.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:07:28.416642+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:07:28.417615+00:00",
+      "status": "succeeded",
+      "latency_seconds": 6.2506308750016615,
+      "operational_gwp_kgco2e": {
+        "min": 2.773123760860647e-05,
+        "max": 7.477479119955224e-05
+      }
+    }
+  ],
+  "duration_seconds": 6.2506308750016615,
+  "output_text": "The bug has two causes in `merge_ranges`:\n\n1. **Nested windows shorten outages.** When a window lies inside the current merged range, the code sets the end to the new window's `end`, which can be smaller than the current end. The fix is `max(...)`.\n2. **Adjacent windows aren't merged.** The overlap test uses `<`, so a window starting exactly where the previous one ends is treated as separate. Changing it to `<=` merges touching windows.\n\nThe in-place `ranges.sort()` is what changes the caller's list. Using `sorted(ranges)` sorts a copy instead.\n\n```python\ndef merge_ranges(ranges):\n    merged = []\n    for start, end in sorted(ranges):\n        if merged and start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged\n\n\ndef total_downtime(ranges):\n    return sum(end - start for start, end in merge_ranges(ranges))\n```\n\n`total_downtime` is unchanged. It works because `merge_ranges` now returns correct, non-overlapping tuples and doesn't mutate its input.\n\nBehavior after the change, by case:\n\n- `[(0, 10), (2, 4)]` → `[(0, 10)]`. The nested window no longer shortens the outage. Downtime is 10.\n- `[(1, 2), (2, 3)]` → `[(1, 3)]`. Touching windows form one window. Downtime is 2.\n- `[(0, 5), (3, 8)]` → `[(0, 8)]`. Partial overlaps behave as before.\n- `[(5, 6), (0, 1)]` → `[(0, 1), (5, 6)]`. Output is sorted.\n- `[]` → `[]`. Downtime is 0.\n- The input list keeps its original order.\n\nI haven't run these, so the regression tests should confirm them. The cases above are the ones I'd suggest covering, along with a check that the input list is unchanged after the call.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoHTTgBh5mu6QHuwteAU",
+  "finish_reason": "end_turn",
+  "input_tokens": 1150,
+  "output_tokens": 1344,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 1150,
+    "output_tokens": 1344,
+    "output_tokens_details": {
+      "thinking_tokens": 670
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 7.214161708794606e-05,
+        "max": 0.00019452339021735755
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 2.8746410826377324e-05,
+        "max": 7.680513763509396e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 6.397161787690519e-11,
+        "max": 1.328944031316968e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0007117833424355672,
+        "max": 0.0019103134126632682
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.000234558804955865,
+        "max": 0.0007797306287692068
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 7.214161708794606e-05,
+          "max": 0.00019452339021735755
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.773123760860647e-05,
+          "max": 7.477479119955224e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.1095563640170846e-12,
+          "max": 1.9170280105920587e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0006989368429948566,
+          "max": 0.001884620413781847
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.000234558804955865,
+          "max": 0.0007797306287692068
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.0151732177708556e-06,
+          "max": 2.0303464355417113e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 5.686206151288811e-11,
+          "max": 1.1372412302577622e-10
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.2846499440710646e-05,
+          "max": 2.5692998881421293e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "cc073a4c-acea-58ea-b6d1-46b8d821cc42",
+    "task_id": "main-merge-intervals",
+    "model": "claude-haiku-5-5",
+    "skill": "maintain_python_code",
+    "condition": "standard",
+    "pair_id": "main-merge-intervals/claude-haiku-5-5/4",
+    "repetition": 4,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 6.2506308750016615,
+  "operational_gwp_kgco2e": {
+    "min": 2.773123760860647e-05,
+    "max": 7.477479119955224e-05
+  },
+  "missing_emissions_estimate": false
+}

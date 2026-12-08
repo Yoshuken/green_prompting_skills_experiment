@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "5b2e53f2-263a-5210-b3b4-b154c29076ae",
+  "task": "main-merge-intervals",
+  "input_text": "I'm investigating a bug in our maintenance-window reporting. We combine intervals before calculating downtime, but nested windows seem to shorten the resulting outage and adjacent windows sometimes get counted separately. I also noticed the function changes the order of the list passed in, which breaks another report that uses the original order.\n\ndef merge_ranges(ranges):\n    ranges.sort()\n    merged = []\n    for start, end in ranges:\n        if merged and start < merged[-1][1]:\n            merged[-1] = (merged[-1][0], end)\n        else:\n            merged.append((start, end))\n    return merged\n\ndef total_downtime(ranges):\n    return sum(end - start for start, end in merge_ranges(ranges))\n\nFor example, a short maintenance window entirely inside a longer outage must not reduce the outage duration. Windows that touch should be treated as one continuous window. Inputs are lists of (start, end) tuples with start <= end; we can assume the endpoints are valid.\n\nCould you fix the merging function and keep total_downtime working? The merged result must be sorted tuples and the original list must remain unchanged. Send both functions as plain Python source for our regression tests.",
+  "skill": "# Maintain Python code\n\nWork as a Python maintainer. Implement the requested fix, refactor or feature in the existing project.\n\n## Procedure\n\n- Inspect the relevant code, tests, interfaces, errors and configuration. Identify expected versus actual behavior, Python version, dependencies and project conventions.\n- Fix root causes; improve naming, cohesion, separation of responsibilities or duplication only as relevant. For features, implement the requested behavior.\n- Choose the smallest sufficient change: prefer a local fix over a new abstraction when adequate. Avoid unrelated edits and unnecessary dependencies. Preserve public interfaces, return types, error behavior and data semantics unless explicitly changing them is required.\n- Use available editing/execution tools when needed. If the preferred method fails, use a valid simpler method or state the blocker. Compare meaningful alternatives together only when a trade-off matters. State material justified assumptions.\n- Check expected behavior and relevant boundary cases; run applicable tests or focused regression tests if possible. Otherwise review statically and identify unverified behavior. Never report unexecuted tests as passed.\n\n## Output\n\nFollow the requested deliverable. Otherwise return complete changed code or an applicable patch, plus a short change and validation summary up to three bullets. Include material limitations and required assumptions; do not omit necessary code or silently depend on unrelated changes.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:11:19.953934+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:11:19.955518+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.612413915921934,
+      "operational_gwp_kgco2e": {
+        "min": 7.97134418677709e-06,
+        "max": 8.644592345180954e-06
+      }
+    }
+  ],
+  "duration_seconds": 1.612413915921934,
+  "output_text": "def merge_ranges(ranges):\n    merged = []\n\n    for start, end in sorted(ranges):\n        if merged and start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n\n    return merged\n\n\ndef total_downtime(ranges):\n    return sum(end - start for start, end in merge_ranges(ranges))",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-Esd5cefP0P2qz8eZaAd7sHNp3nHV0",
+  "finish_reason": "stop",
+  "input_tokens": 540,
+  "output_tokens": 178,
+  "usage": {
+    "completion_tokens": 178,
+    "prompt_tokens": 540,
+    "total_tokens": 718,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 75,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.0737107665913347e-05,
+        "max": 2.2488533676329225e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 8.491893123307546e-06,
+        "max": 9.16514128171141e-06
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.120072090160325e-11,
+        "max": 3.137332393492973e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00020749667527773197,
+        "max": 0.00022446519103704518
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 7.47835401386611e-05,
+        "max": 8.109964937915688e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.0737107665913347e-05,
+          "max": 2.2488533676329225e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 7.97134418677709e-06,
+          "max": 8.644592345180954e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.0436419604757605e-12,
+          "max": 2.2162449938022454e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00020090939391043485,
+          "max": 0.00021787790966974806
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 7.47835401386611e-05,
+          "max": 8.109964937915688e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.205489365304553e-07,
+          "max": 5.205489365304553e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.915707894112749e-11,
+          "max": 2.915707894112749e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 6.587281367297117e-06,
+          "max": 6.587281367297117e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "5b2e53f2-263a-5210-b3b4-b154c29076ae",
+    "task_id": "main-merge-intervals",
+    "model": "gpt-6-luna",
+    "skill": "maintain_python_code",
+    "condition": "green",
+    "pair_id": "main-merge-intervals/gpt-6-luna/2",
+    "repetition": 2,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.612413915921934,
+  "operational_gwp_kgco2e": {
+    "min": 7.97134418677709e-06,
+    "max": 8.644592345180954e-06
+  },
+  "missing_emissions_estimate": false
+}

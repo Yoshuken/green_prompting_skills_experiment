@@ -1,0 +1,14 @@
+{
+  "run_id": "145af5e5-b676-56ad-8c84-13874e814499",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-45-56Z_fbe0e191-cd15-5987-95e0-65bb0cfeb91b.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all required details accurately in concise, funder-appropriate bullets. Clearly distinguishes completed internal work from pending public release, keeps the two-week estimate conditional, and accurately reflects the September target and extension status."
+}

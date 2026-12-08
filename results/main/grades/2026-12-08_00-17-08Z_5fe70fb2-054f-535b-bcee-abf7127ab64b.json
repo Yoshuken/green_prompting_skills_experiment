@@ -1,0 +1,14 @@
+{
+  "run_id": "5fe70fb2-054f-535b-bcee-abf7127ab64b",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-46-16Z_a46a33b8-dd3a-5172-a8df-146867a8b22c.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria. Accurately explains the trigger, case-sensitivity, allowance of extra columns, and reassures users early and clearly that no partial import or cleanup occurs. Provides a usable corrected CSV example, practical troubleshooting tips, and clear, accessible instructions without inventing unverified UI text."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "0ee77ddb-bd60-59f6-b892-d4be7430341c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-46Z_e9359771-8edf-56d6-a7cf-22b5e768abb5.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Covers all required information accurately in a synthesized format. However, it omits source attribution for the findings, places the crucial caveat that North is not cleared to proceed in a separate meta-note rather than inside the pasteable brief, and lists the dropped company-wide launch under 'Pending decisions'."
+}

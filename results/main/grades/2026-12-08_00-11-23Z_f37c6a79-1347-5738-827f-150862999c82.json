@@ -1,0 +1,14 @@
+{
+  "run_id": "f37c6a79-1347-5738-827f-150862999c82",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-40-38Z_fc9f5922-757c-5507-9f90-92a2e22051dc.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Includes all three requested sections and accurately states the 1 July effective date, 14-to-21-day booking change, unchanged sponsorship and capacity rules, non-cancellation of existing bookings, and the unapproved internal-discussion status of the weekend and direct-booking proposals. Clear, concise, and staff-friendly."
+}

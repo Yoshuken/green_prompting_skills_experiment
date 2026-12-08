@@ -1,0 +1,14 @@
+{
+  "run_id": "f096d5ae-df82-5190-b79f-aa2bf1c078f4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-36-21Z_d05e4e1d-2220-5b59-827f-b17f579b28c7.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully addresses all requirements and acceptance criteria: compares both bids accurately across all requested items, highlights that both quotes have missing costs rather than just one, correctly calculates the EUR 700 and EUR 400 budget headroom without assuming missing values, and provides useful follow-up points without choosing a vendor."
+}

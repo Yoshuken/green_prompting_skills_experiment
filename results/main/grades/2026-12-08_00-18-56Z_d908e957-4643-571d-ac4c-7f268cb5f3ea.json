@@ -1,0 +1,14 @@
+{
+  "run_id": "d908e957-4643-571d-ac4c-7f268cb5f3ea",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-48-20Z_2fa97e16-0679-5051-829b-ba40a62c0730.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Correctly fixes the check to `value is not None`, preserves the signature, handles generators, falsey values, and defaults properly, and returns clean, directly runnable Python source without extra formatting or text."
+}

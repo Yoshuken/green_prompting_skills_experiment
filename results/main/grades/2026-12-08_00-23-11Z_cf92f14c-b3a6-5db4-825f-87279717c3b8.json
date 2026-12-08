@@ -1,0 +1,14 @@
+{
+  "run_id": "cf92f14c-b3a6-5db4-825f-87279717c3b8",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-52-13Z_ebb3969c-db48-5524-9fad-34e845b7099a.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Accurately includes all required facts and clearly separates internal progress from public release. However, it retains internal attribution tags (e.g., '[Lab lead]', '[Finance / project admin]') and includes internal team discussions about extensions, making the bullets less polished and less appropriate for direct communication with a funder."
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "934b3d41-2304-50dc-b2c5-8f1fe8a373aa",
+  "task": "main-export-endpoint",
+  "input_text": "I'm adding an entry to our developer docs for the new export endpoint. Could you draft it from the API team's notes? A few developers assumed the response meant the file was already generated, so please make that part clear.\n\nAPI team notes:\nPOST /exports\nJSON request: range_days is an integer from 1 to 30, inclusive.\nSuccess: HTTP 202 with a JSON object containing job_id (string). The export is queued for processing.\nInvalid range: HTTP 422.\nThe polling endpoint isn't documented yet.\n\nWe just need a short reference entry with an example request body that developers can use.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:14:03.302208+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:14:03.303467+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.454158166074194,
+      "operational_gwp_kgco2e": {
+        "min": 8.116454262269002e-06,
+        "max": 5.53697025877843e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.454158166074194,
+  "output_text": "## POST /exports\n\nQueues a data export job for the specified time range. \n\n> **Important:** A `202 Accepted` response indicates that the export job has been queued for background processing. **It does not mean the file is ready for download.** The response returns a job identifier that you will use to retrieve the file once generation completes.\n\n### Request\n\n* **Method:** `POST`\n* **Path:** `/exports`\n* **Content-Type:** `application/json`\n\n#### Request Body Parameters\n\n| Parameter | Type | Description |\n| :--- | :--- | :--- |\n| `range_days` | Integer | The number of days to export. Must be an integer from `1` to `30`, inclusive. |\n\n#### Example Request\n\n```json\n{\n  \"range_days\": 7\n}\n```\n\n### Responses\n\n* **`202 Accepted`**: The export request was successfully received and queued. The response body contains the `job_id` string for the background task.\n* **`422 Unprocessable Entity`**: The `range_days` value is missing, out of bounds (must be between 1 and 30), or formatted incorrectly.\n\n#### Example Response (`202 Accepted`)\n\n```json\n{\n  \"job_id\": \"exp_9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d\"\n}\n```",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "y0sXa52MIZC1nsEPq6yCiAo",
+  "finish_reason": "STOP",
+  "input_tokens": 444,
+  "output_tokens": 320,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 320,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 444,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 444
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 764,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.111460526084548e-05,
+        "max": 0.00014404189018674376
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 8.35031778765916e-06,
+        "max": 5.6305156689344934e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 1.518004942358238e-11,
+        "max": 6.659214857840783e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00020752616527750683,
+        "max": 0.001407373143558574
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 8.54848814270213e-05,
+        "max": 0.0005831699788378973
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.111460526084548e-05,
+          "max": 0.00014404189018674376
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 8.116454262269002e-06,
+          "max": 5.53697025877843e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.080844348456322e-12,
+          "max": 1.4195328277903598e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00020456674160917535,
+          "max": 0.0013955354488852482
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 8.54848814270213e-05,
+          "max": 0.0005831699788378973
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.3386352539015813e-07,
+          "max": 9.354541015606325e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.3099205075126056e-11,
+          "max": 5.239682030050422e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 2.9594236683314684e-06,
+          "max": 1.1837694673325874e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "934b3d41-2304-50dc-b2c5-8f1fe8a373aa",
+    "task_id": "main-export-endpoint",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-export-endpoint/gemini-3.5-flash-lite/2",
+    "repetition": 2,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.454158166074194,
+  "operational_gwp_kgco2e": {
+    "min": 8.116454262269002e-06,
+    "max": 5.53697025877843e-05
+  },
+  "missing_emissions_estimate": false
+}

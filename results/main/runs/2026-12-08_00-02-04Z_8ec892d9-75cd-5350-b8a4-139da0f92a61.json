@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "8ec892d9-75cd-5350-b8a4-139da0f92a61",
+  "task": "main-support-handoff",
+  "input_text": "I'm about to finish my support shift. Can you put together a handover for the next person from the notes below? I'd rather they have the important facts and know what to check next than have to read the whole thread.\n\nTicket INC-172, 08:15:\nCustomer reports that a CSV export covering 90 days times out. They tried twice. The account itself is accessible.\n\nMonitoring, 08:10–08:25:\nExport queue delays were elevated. The alerts cleared at 08:25, but engineering hasn't established a cause. No evidence yet that the queue delay explains this ticket.\n\nMy update, 08:40:\nTested a seven-day export successfully using the same account. Haven't retried the 90-day request. Customer has been told that investigation is ongoing.\n\nEngineering chat, 09:00:\nNo deployment or configuration change was made this morning. They asked us to capture the request ID if the long export fails again.\n\nKeep the handover short enough for someone taking over a busy queue.",
+  "skill": "# Synthesize documents\n\n## Purpose\n\nDocument synthesis involves bringing together information from one or more sources in a way that answers the user's question and makes relationships between findings visible. The aim is to produce a faithful account of the material, not simply to repeat each document or introduce information from unrelated sources.\n\n## Establish the scope\n\nIdentify the question, intended audience, supplied documents and expected deliverable. Review the relevant source material, including definitions, findings, methods, limitations and contextual details that are necessary for the request. Keep track of which source supports each claim. If a requested source is unavailable or incomplete, explain the resulting limitation rather than assuming what it contains. Use external information only when the user requests or authorizes it, and distinguish it from the supplied material.\n\n## Organize and synthesize the evidence\n\nIdentify the main concepts and claims in the documents. Consider how the sources relate to one another and organize the response in a way that addresses the question. A thematic organization is often useful when different documents discuss similar topics, while a source-by-source organization may be preferable when the request calls for individual summaries. When comparing sources, identify meaningful agreements, differences and contradictions, and consider differences in methods, populations, definitions or assumptions when they explain the findings. Do not force agreement when sources conflict.\n\nPreserve important qualifications, units and numerical results. Distinguish findings reported by the sources from interpretations or implications derived from them. Support material claims with source identifiers and locations where available, and do not fabricate citations. Use the level of detail appropriate to the user's question. Available reading or search tools can be used to locate relevant passages. If targeted retrieval does not provide sufficient evidence, inspect the broader relevant source material.\n\n## Present the synthesis\n\nFollow the format requested by the user. In the absence of specific formatting requirements, use clear headings for the main concepts, explain the important findings, and include a concluding synthesis of the relationships between sources when relevant. Tables may be useful for direct comparisons. Ensure that the response addresses every requested topic, reflects significant limitations and preserves the meaning of the underlying material. Do not repeat overlapping findings unnecessarily, although relevant source-specific distinctions should remain visible.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:02:04.633371+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:02:04.634112+00:00",
+      "status": "succeeded",
+      "latency_seconds": 2.038524499977939,
+      "operational_gwp_kgco2e": {
+        "min": 1.0435122153732644e-05,
+        "max": 1.1320178721521996e-05
+      }
+    }
+  ],
+  "duration_seconds": 2.038524499977939,
+  "output_text": "**INC-172 — Handover**\n\n- Customer’s 90-day CSV export timed out twice; account is accessible. A 7-day export succeeded on the same account. The 90-day export hasn’t been retried.\n- Export queue delays were elevated 08:10–08:25 and have cleared. Cause is unknown; no evidence yet links them to this ticket. No deployment or configuration change this morning.\n- Customer knows the investigation is ongoing.\n- **Next:** If the 90-day export fails again, capture the request ID and share it with Engineering. Check for a repeat failure and whether it correlates with queue conditions.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EscweDRZ5L54qVfc11IIimTjlcu3Y",
+  "finish_reason": "stop",
+  "input_tokens": 651,
+  "output_tokens": 234,
+  "usage": {
+    "completion_tokens": 234,
+    "prompt_tokens": 651,
+    "total_tokens": 885,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 94,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.714651965070927e-05,
+        "max": 2.9448956091368355e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.1095559735092118e-05,
+        "max": 1.198061630288147e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.966783592562405e-11,
+        "max": 3.989474103685101e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0002713638418232356,
+        "max": 0.0002936707670349171
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 9.789758893236449e-05,
+        "max": 0.00010620078872043198
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.714651965070927e-05,
+          "max": 2.9448956091368355e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.0435122153732644e-05,
+          "max": 1.1320178721521996e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.675289511577399e-12,
+          "max": 2.9021946228043517e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00026300634098393166,
+          "max": 0.00028531326619561317
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 9.789758893236449e-05,
+          "max": 0.00010620078872043198
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 6.604375813594742e-07,
+          "max": 6.604375813594742e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.6992546414046654e-11,
+          "max": 3.6992546414046654e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 8.35750083930391e-06,
+          "max": 8.35750083930391e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "8ec892d9-75cd-5350-b8a4-139da0f92a61",
+    "task_id": "main-support-handoff",
+    "model": "gpt-6-luna",
+    "skill": "synthesize_documents",
+    "condition": "standard",
+    "pair_id": "main-support-handoff/gpt-6-luna/1",
+    "repetition": 1,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 2.038524499977939,
+  "operational_gwp_kgco2e": {
+    "min": 1.0435122153732644e-05,
+    "max": 1.1320178721521996e-05
+  },
+  "missing_emissions_estimate": false
+}

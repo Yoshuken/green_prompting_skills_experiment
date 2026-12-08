@@ -1,0 +1,14 @@
+{
+  "run_id": "eb1a0604-bbdc-5c24-827c-fcca13fde718",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-32Z_c2507198-6fcd-5395-97af-f8a631499f51.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all required details: the twice-failed 90-day export with working account access, the elevated queue delays (08:10–08:25) with unknown cause and no causal link established, the successful 7-day export, the unretried 90-day export, ongoing customer status, and capturing/sharing the request ID with Engineering on another failure. It is concise, readable, and separates observations from causal claims. A minor weakness is placing the morning deployment/config status under the 'Next:' section and leaving the 90-day retest implicit rather than stating it as an explicit action."
+}

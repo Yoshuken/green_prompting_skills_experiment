@@ -1,0 +1,14 @@
+{
+  "run_id": "cde2442f-d759-5e2b-bfe8-e5fa3485ff0f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-45-16Z_0f50e197-d0fe-5779-9bca-0925e7c9c79c.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Shows the exact two requests with limit=10 and cursor=abc, explains items and next_cursor, and clearly describes looping until next_cursor is null without fabricating extra fields. However, it misses explaining the default limit (20) and valid range (1–50). Quality is strong, clearly distinguishing the next_cursor response field from the cursor query parameter and explicitly advising against page numbers."
+}

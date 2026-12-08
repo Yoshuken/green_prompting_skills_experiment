@@ -1,0 +1,14 @@
+{
+  "run_id": "a002cd12-bac5-5a51-8561-c64f1db6fce0",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-44-15Z_470ef219-29a2-50d8-8aa4-e28ae443b217.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements: includes the default (60), inclusive integer range (15-600), a valid key = value example (sync_seconds = 120), and clearly explains both the SYNC_SECONDS environment variable override and the service restart requirement without inventing a restart command."
+}

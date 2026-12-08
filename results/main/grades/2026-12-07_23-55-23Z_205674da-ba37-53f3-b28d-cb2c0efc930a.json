@@ -1,0 +1,14 @@
+{
+  "run_id": "205674da-ba37-53f3-b28d-cb2c0efc930a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-25-52Z_c88f28be-8ece-5e8a-9d7b-7f1bc13eab0d.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all four product/service requirements and the EUR 5,500 budget in a clear table, identifies unknown costs, calculates the EUR 700 and EUR 400 headroom accurately, distinguishes quoted totals from compliant totals, and avoids making a recommendation."
+}

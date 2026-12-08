@@ -1,0 +1,14 @@
+{
+  "run_id": "0d2da115-f3ca-583d-aeb4-fb08fddebd7c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-32Z_c2507198-6fcd-5395-97af-f8a631499f51.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Accurately summarizes the failed 90-day export, successful 7-day test, queue delay timing without assuming causation, deployment status, ongoing customer status, and unretried 90-day export. However, it omits Engineering's request/involvement regarding the request ID, which leaves out who requested the ID and who should receive it. It also places the 'Next' item inline as a regular bullet and leaves the 90-day retest implicit."
+}

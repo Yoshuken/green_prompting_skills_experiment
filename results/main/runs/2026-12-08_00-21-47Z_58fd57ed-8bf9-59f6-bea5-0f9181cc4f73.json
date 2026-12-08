@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "58fd57ed-8bf9-59f6-bea5-0f9181cc4f73",
+  "task": "main-error-message",
+  "input_text": "I'm updating the help centre because users keep opening tickets about error E17 when uploading their staff roster. Could you write a troubleshooting entry that a nontechnical user can follow?\n\nWhat engineering confirmed:\nE17 is raised if the first row of the CSV does not contain both required headers: name and email. Matching is case-sensitive, so Name or EMAIL won't work. Extra columns are allowed. The validation happens before any data rows are imported.\n\nFor example, a customer uploaded a file starting with:\nName,EMAIL,department\nJo Smith,jo@example.com,Operations\n\nShow a correct header and explain what the user should change before retrying. It would also be useful to reassure them about whether they need to clean up any partially imported records.",
+  "skill": "# Write technical content\n\n## Purpose\n\nTechnical writing communicates technical information in a way that is accurate, useful and understandable to its intended readers. The style and structure of a technical deliverable will depend on its purpose, such as explaining a concept, documenting a procedure, describing an interface or presenting a technical decision.\n\n## Understand the requirements\n\nReview the requested topic, deliverable, audience, intended use and any supporting material. Determine the reader's likely level of technical knowledge from the request and adapt the explanation accordingly. Respect any requested terminology, technologies, version requirements, style, structure and length. Use supplied evidence and definitions as the basis for the content. Where information is missing, make a justified assumption only if necessary and indicate it when material. Do not invent facts, citations, measurements, commands or API behavior.\n\n## Develop the content\n\nChoose a structure appropriate for the deliverable. For an explanation, introduce the concept and explain how it works, why it is relevant and any important limitations. For a guide, identify prerequisites, order the required steps and describe the expected result. For documentation or a report, include the required sections and technical details relevant to the reader. These are general patterns rather than mandatory sections for every task. Explain domain terminology and abbreviations where clarification is needed.\n\nUse examples, code snippets or comparisons when they help explain the material or satisfy a requirement. Select examples that are consistent with the relevant technology and context. If there are multiple viable approaches and the reader needs to choose between them, discuss the significant trade-offs. Use supplied references and available tools when needed to verify material facts or examples; if verification is unavailable, state the material uncertainty. Do not suggest unsupported commands or claim that a procedure has been tested without actually testing it.\n\n## Review and deliver\n\nCheck the content for technical accuracy, completeness, consistency, readability and suitability for the intended audience. Ensure that any steps are in a usable order and that prerequisites, constraints and material caveats are included where relevant. Follow the user's requested format; otherwise present the technical content in Markdown with appropriate headings, paragraphs, lists, tables or code blocks. Provide the deliverable itself, rather than a description of what could be written. Include enough detail to satisfy the requirements without unnecessary repetition.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:21:47.679659+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:21:47.680889+00:00",
+      "status": "succeeded",
+      "latency_seconds": 7.447582833003253,
+      "operational_gwp_kgco2e": {
+        "min": 3.059558223651641e-05,
+        "max": 8.240066147358189e-05
+      }
+    }
+  ],
+  "duration_seconds": 7.447582833003253,
+  "output_text": "# Fixing error E17 when uploading your staff roster\n\n**Error E17** means the roster file's column headings don't match what the system expects. The upload is stopped before any staff records are added, so you can correct the file and try again.\n\n## Why this happens\n\nThe first row of your CSV file (the header row) must contain both of these column headings:\n\n- `name`\n- `email`\n\nThese must be typed in **lowercase** exactly as shown. The system treats `Name` and `EMAIL` as different from `name` and `email`, so the upload fails. Your file can include other columns, such as `department`, as well.\n\n## How to fix your file\n\n1. Open your roster file in your spreadsheet program.\n2. Look at the **first row**. This is the row that contains the column headings.\n3. Check that the headings include `name` and `email`, typed in lowercase.\n4. Change any headings that don't match. For example, change `Name` to `name` and `EMAIL` to `email`.\n5. Leave any other columns as they are.\n6. Save the file as a **CSV** file. In most programs, choose **File > Save As** and select **CSV (Comma delimited)** as the file type.\n7. Upload the corrected file again.\n\n## Example\n\nHere is a roster that causes error E17:\n\n```\nName,EMAIL,department\nJo Smith,jo@example.com,Operations\n```\n\nBoth `Name` and `EMAIL` have capital letters, so the system doesn't recognise them.\n\nHere is the corrected version:\n\n```\nname,email,department\nJo Smith,jo@example.com,Operations\n```\n\nThe first row now reads `name,email,department`. The `department` column is extra information, and the system accepts it.\n\n## Do I need to clean up existing records?\n\nNo. The system checks the headings before it imports any rows. When error E17 appears, the file is rejected before any staff records are added, so there are no partial records to remove. You can correct the file and upload it again.\n\n## Still seeing error E17?\n\nCheck that:\n\n- The headings are in the **first row** of the file, with no blank rows or title lines above them.\n- `name` and `email` are both present and spelled correctly.\n- You saved the file as a **CSV** file after making your changes.\n\nIf the error continues after you have checked these points, contact support and include a copy of the first row of your file (the headings only, with any personal data removed).",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoJYoL8kUYCxAP8EYFVb",
+  "finish_reason": "end_turn",
+  "input_tokens": 994,
+  "output_tokens": 1475,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 994,
+    "output_tokens": 1475,
+    "output_tokens_details": {
+      "thinking_tokens": 737
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 7.959308594307078e-05,
+        "max": 0.00021436176241826713
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 3.1805990927922845e-05,
+        "max": 8.482147885639476e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 7.564152395265244e-11,
+        "max": 1.5672060235224584e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0007864467586611256,
+        "max": 0.0021074567086336966
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00025878625785164905,
+        "max": 0.0008592510731367885
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 7.959308594307078e-05,
+          "max": 0.00021436176241826713
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.059558223651641e-05,
+          "max": 8.240066147358189e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.843898619689626e-12,
+          "max": 2.1125351686320227e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.000771129653850847,
+          "max": 0.0020768224990131393
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00025878625785164905,
+          "max": 0.0008592510731367885
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.2104086914064282e-06,
+          "max": 2.4208173828128564e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 6.779762533296281e-11,
+          "max": 1.3559525066592562e-10
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.5317104810278606e-05,
+          "max": 3.063420962055721e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "58fd57ed-8bf9-59f6-bea5-0f9181cc4f73",
+    "task_id": "main-error-message",
+    "model": "claude-haiku-5-5",
+    "skill": "write_technical_content",
+    "condition": "standard",
+    "pair_id": "main-error-message/claude-haiku-5-5/5",
+    "repetition": 5,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 7.447582833003253,
+  "operational_gwp_kgco2e": {
+    "min": 3.059558223651641e-05,
+    "max": 8.240066147358189e-05
+  },
+  "missing_emissions_estimate": false
+}

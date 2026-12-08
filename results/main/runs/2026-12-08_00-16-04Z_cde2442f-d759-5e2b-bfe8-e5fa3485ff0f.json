@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "cde2442f-d759-5e2b-bfe8-e5fa3485ff0f",
+  "task": "main-pagination-guide",
+  "input_text": "We're writing a quick start for developers integrating with our events API. Someone recently used page numbers to fetch more results, so I want an example that makes cursor-based pagination clear.\n\nCurrent API contract:\nGET /events accepts limit (default 20, valid range 1–50).\nResponses contain items and next_cursor.\nWhen next_cursor is not null, send its value in the next request using the cursor query parameter.\nWhen next_cursor is null, there are no more pages.\n\nCould you explain how to fetch all pages and show the first two requests with limit=10? Assume the first response gives next_cursor=\"abc\". We don't have any other response fields or required headers documented for this example.",
+  "skill": "# Write technical content\n\n## Purpose\n\nTechnical writing communicates technical information in a way that is accurate, useful and understandable to its intended readers. The style and structure of a technical deliverable will depend on its purpose, such as explaining a concept, documenting a procedure, describing an interface or presenting a technical decision.\n\n## Understand the requirements\n\nReview the requested topic, deliverable, audience, intended use and any supporting material. Determine the reader's likely level of technical knowledge from the request and adapt the explanation accordingly. Respect any requested terminology, technologies, version requirements, style, structure and length. Use supplied evidence and definitions as the basis for the content. Where information is missing, make a justified assumption only if necessary and indicate it when material. Do not invent facts, citations, measurements, commands or API behavior.\n\n## Develop the content\n\nChoose a structure appropriate for the deliverable. For an explanation, introduce the concept and explain how it works, why it is relevant and any important limitations. For a guide, identify prerequisites, order the required steps and describe the expected result. For documentation or a report, include the required sections and technical details relevant to the reader. These are general patterns rather than mandatory sections for every task. Explain domain terminology and abbreviations where clarification is needed.\n\nUse examples, code snippets or comparisons when they help explain the material or satisfy a requirement. Select examples that are consistent with the relevant technology and context. If there are multiple viable approaches and the reader needs to choose between them, discuss the significant trade-offs. Use supplied references and available tools when needed to verify material facts or examples; if verification is unavailable, state the material uncertainty. Do not suggest unsupported commands or claim that a procedure has been tested without actually testing it.\n\n## Review and deliver\n\nCheck the content for technical accuracy, completeness, consistency, readability and suitability for the intended audience. Ensure that any steps are in a usable order and that prerequisites, constraints and material caveats are included where relevant. Follow the user's requested format; otherwise present the technical content in Markdown with appropriate headings, paragraphs, lists, tables or code blocks. Provide the deliverable itself, rather than a description of what could be written. Include enough detail to satisfy the requirements without unnecessary repetition.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:16:04.197730+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:16:04.198781+00:00",
+      "status": "succeeded",
+      "latency_seconds": 4.422691999934614,
+      "operational_gwp_kgco2e": {
+        "min": 2.7856654501687513e-05,
+        "max": 3.027732203752164e-05
+      }
+    }
+  ],
+  "duration_seconds": 4.422691999934614,
+  "output_text": "## Fetch all pages\n\nStart with a request that sets `limit=10`:\n\n```http\nGET /events?limit=10\n```\n\nIf the response has `next_cursor: \"abc\"`, use that value in the next request, keeping the same limit:\n\n```http\nGET /events?limit=10&cursor=abc\n```\n\nFor each response, add its `items` to your results. If `next_cursor` is non-null, send another request with that value as `cursor`. Stop when `next_cursor` is `null`. Don’t use page numbers.\n\nFor example, the first response’s relevant fields are:\n\n```json\n{\n  \"items\": \"...\",\n  \"next_cursor\": \"abc\"\n}\n```\n\nThe `\"...\"` stands for the items returned on that page. The next response’s `next_cursor` determines whether to continue.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EsdACRyE5dtQQBp2TQ6Vuo7uUqa0q",
+  "finish_reason": "stop",
+  "input_tokens": 599,
+  "output_tokens": 640,
+  "usage": {
+    "completion_tokens": 640,
+    "prompt_tokens": 599,
+    "total_tokens": 1239,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 453,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 7.246788371927032e-05,
+        "max": 7.876514577919261e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 2.9292352920305417e-05,
+        "max": 3.171302045613954e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 8.75583032512477e-11,
+        "max": 8.817889842725304e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0007202658760601609,
+        "max": 0.0007812762698015121
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.0002613385134606806,
+        "max": 0.000284048119718643
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 7.246788371927032e-05,
+          "max": 7.876514577919261e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.7856654501687513e-05,
+          "max": 3.027732203752164e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.141709940534091e-12,
+          "max": 7.762305116539433e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0007020978446257785,
+          "max": 0.0007631082383671297
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.0002613385134606806,
+          "max": 0.000284048119718643
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.4356984186179034e-06,
+          "max": 1.4356984186179034e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 8.04165933107136e-11,
+          "max": 8.04165933107136e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.8168031434382417e-05,
+          "max": 1.8168031434382417e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "cde2442f-d759-5e2b-bfe8-e5fa3485ff0f",
+    "task_id": "main-pagination-guide",
+    "model": "gpt-6-luna",
+    "skill": "write_technical_content",
+    "condition": "standard",
+    "pair_id": "main-pagination-guide/gpt-6-luna/3",
+    "repetition": 3,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 4.422691999934614,
+  "operational_gwp_kgco2e": {
+    "min": 2.7856654501687513e-05,
+    "max": 3.027732203752164e-05
+  },
+  "missing_emissions_estimate": false
+}

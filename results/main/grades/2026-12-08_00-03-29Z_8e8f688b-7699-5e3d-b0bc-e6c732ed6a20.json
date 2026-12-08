@@ -1,0 +1,14 @@
+{
+  "run_id": "8e8f688b-7699-5e3d-b0bc-e6c732ed6a20",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-32-58Z_ec865ba8-8dcd-5db3-a6a8-15154126460b.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements with three clear bullets covering agreements, conflicts, and actionable verifications. Correctly attributes facts to the PO, carrier, and venue, avoids equating cartons with lamps, and preserves key constraints such as the Hall B noon cutoff and lack of installation service."
+}

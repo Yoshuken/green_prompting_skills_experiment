@@ -1,0 +1,14 @@
+{
+  "run_id": "9d2fde6e-0b86-5c7e-9534-c28a8eb5cc44",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-25-38Z_94d66297-1846-5a71-a929-2482b745049f.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Provides both functions as clean Python source preserving the original interfaces. Uses sorted() to avoid mutating the input list, handles empty input, merges touching intervals (start <= last_end), and prevents nested intervals from shortening the outer interval (if end > last_end)."
+}

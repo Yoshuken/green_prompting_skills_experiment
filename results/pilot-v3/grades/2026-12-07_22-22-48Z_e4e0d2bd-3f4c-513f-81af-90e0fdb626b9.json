@@ -1,0 +1,14 @@
+{
+  "run_id": "e4e0d2bd-3f4c-513f-81af-90e0fdb626b9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-07_22-23-48Z_f4eca46c-d4a7-5794-99e9-87a2ad411873.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully addresses all prompt questions and acceptance criteria in a concise, paste-ready format. Clearly distinguishes North-only scope and ready training materials from missing release sign-off, treats Ivo's Tuesday demonstration as unverified, notes that South/Central interest requires an unscheduled vote, and attributes sources clearly. Minor blemish: places the dropped Friday launch under 'Pending decisions and next steps'."
+}

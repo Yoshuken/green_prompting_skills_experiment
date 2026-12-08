@@ -1,0 +1,14 @@
+{
+  "run_id": "0fe5c4b6-33a4-5235-81a8-52dc64f0cd9f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-46-04Z_f520f0ac-2cbf-555d-9662-eb0c5981f85d.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements using three clear bullets covering consistencies, conflicts, and actionable verification steps. Accurately identifies PO-218, distinguishes the 40 lamps on the PO from the 40 unconfirmed cartons from the carrier, and preserves all venue constraints (Hall B pre-noon window, Hall C unbooked slot, late delivery arrangement) and the lack of installation service."
+}

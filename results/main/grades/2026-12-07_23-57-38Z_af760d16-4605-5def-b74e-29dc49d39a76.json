@@ -1,0 +1,14 @@
+{
+  "run_id": "af760d16-4605-5def-b74e-29dc49d39a76",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-27-22Z_6f6c6147-ab9c-5c53-9517-b8f967fa9c49.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Accurately and clearly summarizes the technical facts, explicitly notes that the 90-day export has not been retried, distinguishes queue observations from causal explanations, and gives a clear, prioritized next action. However, it omits that the customer has already been informed that the investigation is ongoing, missing part of the customer/investigation status requirement."
+}

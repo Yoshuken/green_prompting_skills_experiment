@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "630961b2-3a10-5e91-bb00-3eed88629d74",
+  "task": "main-policy-delta",
+  "input_text": "HR asked me to put together a notice for staff about the room-booking policy update. There are a couple of versions floating around and I don't want to announce anything that hasn't actually been approved.\n\nCurrent policy:\nStaff can book meeting rooms up to 14 days in advance. External guests must have a staff sponsor. Bookings are subject to room capacity.\n\nApproved revision — effective 1 July:\nStaff may book rooms up to 21 days in advance. Guest sponsorship and capacity limits remain unchanged. Bookings already made are not cancelled by this revision.\n\nDraft FAQ from facilities:\nWe're considering extending room availability to weekends and allowing some external guests to book directly. Neither proposal has been approved. The FAQ is for internal discussion only.\n\nCould you write the staff notice with separate sections for what's changing, what's staying the same and what's still under discussion?",
+  "skill": "# Synthesize documents\n\nWork as an evidence synthesis analyst. Answer the question using the supplied sources.\n\n## Procedure\n\n- Identify scope, audience and deliverable. Retrieve relevant passages, definitions, methods, findings and limitations. Expand reading when targeted retrieval is insufficient.\n- Track source identifiers/locations for material claims. Preserve numerical values, units and qualifications; distinguish reported findings from interpretation. Never invent citations or unseen content. Flag inaccessible or incomplete sources; use external material only if requested or authorized and label it.\n- Group related findings by concept; use source-by-source organization if requested. Merge overlapping claims while retaining attribution and meaningful distinctions.\n- Compare agreements, differences and contradictions. Explain relevant differences in methods, populations, definitions or assumptions; do not force consensus. Define ambiguous terminology where it affects interpretation.\n- Check that every requested topic is covered, claims are traceable and material limitations are retained. Use a comparison table only when useful; present genuine alternative interpretations together if relevant.\n\n## Output\n\nFollow requested format and depth. Otherwise, use Markdown concept headings, concise attributed findings up to 3 sentences per distinct point, and a short integrated conclusion when relevant. Expand for necessary evidence or nuance; avoid repeated summaries.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:22:48.713210+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:22:48.715880+00:00",
+      "status": "succeeded",
+      "latency_seconds": 0.8365581670077518,
+      "operational_gwp_kgco2e": {
+        "min": 4.490776145216186e-06,
+        "max": 3.063181626946277e-05
+      }
+    }
+  ],
+  "duration_seconds": 0.8365581670077518,
+  "output_text": "### What's Changing (Effective 1 July)\n\n- **Advance Booking Window:** Staff may now book meeting rooms up to 21 days in advance, an increase from the previous 14-day limit.\n- **Existing Bookings:** Bookings that have already been made are not cancelled by this revision.\n\n### What's Staying the Same\n\n- **Guest Sponsorship:** External guests must still have a staff sponsor.\n- **Capacity Limits:** All room bookings remain strictly subject to room capacity limits.\n\n### What's Still Under Discussion\n\n- **Weekend Availability:** Facilities is considering extending room availability to weekends, but this proposal has not yet been approved and is for internal discussion only.\n- **Direct External Bookings:** Allowing some external guests to book rooms directly is under consideration, but this proposal is unapproved and currently for internal discussion only.",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "2E0Xa5izNYWNkdUPkMuacQ",
+  "finish_reason": "STOP",
+  "input_tokens": 472,
+  "output_tokens": 177,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 177,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 472,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 472
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 649,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.1682560211280401e-05,
+        "max": 7.968734721504362e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 4.620944792187353e-06,
+        "max": 3.115249085734743e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 8.442345545562815e-12,
+        "max": 3.701730501500707e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.000114832534206248,
+        "max": 0.0007786317661793444
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 4.729817404056705e-05,
+        "max": 0.0003226232905496955
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.1682560211280401e-05,
+          "max": 7.968734721504362e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 4.490776145216186e-06,
+          "max": 3.063181626946277e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.1513163088216836e-12,
+          "max": 7.85318806804255e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00011318531635096904,
+          "max": 0.0007720428947582286
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 4.729817404056705e-05,
+          "max": 0.0003226232905496955
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.301686469711664e-07,
+          "max": 5.206745878846656e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.291029236741131e-12,
+          "max": 2.9164116946964524e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.6472178552789611e-06,
+          "max": 6.588871421115845e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "630961b2-3a10-5e91-bb00-3eed88629d74",
+    "task_id": "main-policy-delta",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "synthesize_documents",
+    "condition": "green",
+    "pair_id": "main-policy-delta/gemini-3.5-flash-lite/2",
+    "repetition": 2,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 0.8365581670077518,
+  "operational_gwp_kgco2e": {
+    "min": 4.490776145216186e-06,
+    "max": 3.063181626946277e-05
+  },
+  "missing_emissions_estimate": false
+}

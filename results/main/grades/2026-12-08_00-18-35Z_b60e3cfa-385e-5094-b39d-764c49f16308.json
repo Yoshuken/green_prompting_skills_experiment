@@ -1,0 +1,14 @@
+{
+  "run_id": "b60e3cfa-385e-5094-b39d-764c49f16308",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-48-00Z_3b56689c-9708-546b-ae18-db10c5f43acf.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Response A accurately compares the bids on quantity, delivery, setup, and warranty without choosing a vendor, and identifies Lime's EUR 400 budget margin. However, it fails to state Pine's EUR 700 headroom (describing it only as 'well within the EUR 5,500 budget') and treats the budget uncertainty asymmetrically by focusing on Lime's missing setup cost exceeding the budget while omitting that Pine's unknown warranty extension cost creates a similar budget risk and is also needed for a final financial comparison."
+}

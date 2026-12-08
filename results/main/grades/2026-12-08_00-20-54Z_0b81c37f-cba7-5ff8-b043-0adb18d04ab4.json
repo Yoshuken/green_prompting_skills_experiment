@@ -1,0 +1,14 @@
+{
+  "run_id": "0b81c37f-cba7-5ff8-b043-0adb18d04ab4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-50-25Z_8a89ad46-bb43-5e5a-845d-251c6147e5b2.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements with three clear sections covering all required details: the 1 July effective date, 14-to-21-day advance booking change, unchanged sponsorship/capacity rules, protection of existing bookings, and the unapproved status of the weekend and direct guest booking proposals. Clear, staff-friendly tone."
+}

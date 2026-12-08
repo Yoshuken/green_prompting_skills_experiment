@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "94aa3c63-673b-5b51-90f3-675b3143df79",
+  "task": "main-pagination-guide",
+  "input_text": "We're writing a quick start for developers integrating with our events API. Someone recently used page numbers to fetch more results, so I want an example that makes cursor-based pagination clear.\n\nCurrent API contract:\nGET /events accepts limit (default 20, valid range 1–50).\nResponses contain items and next_cursor.\nWhen next_cursor is not null, send its value in the next request using the cursor query parameter.\nWhen next_cursor is null, there are no more pages.\n\nCould you explain how to fetch all pages and show the first two requests with limit=10? Assume the first response gives next_cursor=\"abc\". We don't have any other response fields or required headers documented for this example.",
+  "skill": "# Write technical content\n\n## Purpose\n\nTechnical writing communicates technical information in a way that is accurate, useful and understandable to its intended readers. The style and structure of a technical deliverable will depend on its purpose, such as explaining a concept, documenting a procedure, describing an interface or presenting a technical decision.\n\n## Understand the requirements\n\nReview the requested topic, deliverable, audience, intended use and any supporting material. Determine the reader's likely level of technical knowledge from the request and adapt the explanation accordingly. Respect any requested terminology, technologies, version requirements, style, structure and length. Use supplied evidence and definitions as the basis for the content. Where information is missing, make a justified assumption only if necessary and indicate it when material. Do not invent facts, citations, measurements, commands or API behavior.\n\n## Develop the content\n\nChoose a structure appropriate for the deliverable. For an explanation, introduce the concept and explain how it works, why it is relevant and any important limitations. For a guide, identify prerequisites, order the required steps and describe the expected result. For documentation or a report, include the required sections and technical details relevant to the reader. These are general patterns rather than mandatory sections for every task. Explain domain terminology and abbreviations where clarification is needed.\n\nUse examples, code snippets or comparisons when they help explain the material or satisfy a requirement. Select examples that are consistent with the relevant technology and context. If there are multiple viable approaches and the reader needs to choose between them, discuss the significant trade-offs. Use supplied references and available tools when needed to verify material facts or examples; if verification is unavailable, state the material uncertainty. Do not suggest unsupported commands or claim that a procedure has been tested without actually testing it.\n\n## Review and deliver\n\nCheck the content for technical accuracy, completeness, consistency, readability and suitability for the intended audience. Ensure that any steps are in a usable order and that prerequisites, constraints and material caveats are included where relevant. Follow the user's requested format; otherwise present the technical content in Markdown with appropriate headings, paragraphs, lists, tables or code blocks. Provide the deliverable itself, rather than a description of what could be written. Include enough detail to satisfy the requirements without unnecessary repetition.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:17:29.776332+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:17:29.777401+00:00",
+      "status": "succeeded",
+      "latency_seconds": 7.114085207926109,
+      "operational_gwp_kgco2e": {
+        "min": 2.9884395500646034e-05,
+        "max": 8.051379947081134e-05
+      }
+    }
+  ],
+  "duration_seconds": 7.114085207926109,
+  "output_text": "## Paginating with cursors\n\nThe Events API uses cursor-based pagination. Each response includes a `next_cursor` value that points to the next page of results. To get the next page, send that value in the `cursor` query parameter. Do not use page numbers. When `next_cursor` is `null`, you have reached the last page.\n\nTreat the cursor as an opaque string. Don't parse it, construct it, or assume its format.\n\n### Request 1: first page\n\nRequest the first 10 events:\n\n```http\nGET /events?limit=10 HTTP/1.1\nHost: api.example.com\n```\n\nThe response contains `items` and `next_cursor`. Because `next_cursor` is `\"abc\"`, more results are available:\n\n```json\n{\n  \"items\": [\n    { \"...\": \"event fields\" }\n  ],\n  \"next_cursor\": \"abc\"\n}\n```\n\nThe `items` array is abbreviated here. A page returns up to `limit` items.\n\n### Request 2: second page\n\nTake the value of `next_cursor` from the first response and send it as the `cursor` parameter. Keep the same `limit` so each page is the same size:\n\n```http\nGET /events?limit=10&cursor=abc HTTP/1.1\nHost: api.example.com\n```\n\nThe second response has the same structure. Its `next_cursor` value is illustrative only, since the API contract for this example doesn't show that response:\n\n```json\n{\n  \"items\": [\n    { \"...\": \"event fields\" }\n  ],\n  \"next_cursor\": \"def\"\n}\n```\n\nContinue the same way: read `next_cursor` from each response and send it in the next request. Stop when `next_cursor` is `null`.\n\n### Fetching all pages\n\nThe following Python example follows `next_cursor` until it is `null`. It uses only the documented parameters. Add any authentication headers your API requires; none are documented for this example.\n\n```python\nimport requests\n\nBASE_URL = \"https://api.example.com/events\"\nLIMIT = 10  # Valid range: 1–50\n\ndef fetch_all_events():\n    events = []\n    cursor = None\n\n    while True:\n        params = {\"limit\": LIMIT}\n        if cursor is not None:\n            params[\"cursor\"] = cursor\n\n        response = requests.get(BASE_URL, params=params, timeout=10)\n        response.raise_for_status()\n        body = response.json()\n\n        events.extend(body[\"items\"])\n\n        cursor = body[\"next_cursor\"]\n        if cursor is None:\n            break  # No more pages\n\n    return events\n\nall_events = fetch_all_events()\nprint(f\"Fetched {len(all_events)} events\")\n```\n\n`requests` URL-encodes the cursor for you. If you build URLs manually, encode the cursor value as well.\n\n### Things to avoid\n\n- **Don't send `page` or `offset`.** The API uses cursors only.\n- **Don't change the cursor.** Use each `next_cursor` value exactly as returned.\n- **Don't change `limit` between pages** unless you intend to. Keeping it constant makes results predictable.\n- **Don't stop on an empty `items` array alone.** Stop when `next_cursor` is `null`.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoJDneRkp4NneNQQ7idw",
+  "finish_reason": "end_turn",
+  "input_tokens": 963,
+  "output_tokens": 1443,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 963,
+    "output_tokens": 1443,
+    "output_tokens_details": {
+      "thinking_tokens": 448
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 7.774296436172225e-05,
+        "max": 0.00020945317240065383
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 3.104025174252116e-05,
+        "max": 8.282551195456158e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 7.240359303587595e-11,
+        "max": 1.5012565793614087e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0007678317072995068,
+        "max": 0.0020585196582412883
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.0002527708353443446,
+        "max": 0.0008395754034061345
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 7.774296436172225e-05,
+          "max": 0.00020945317240065383
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.9884395500646034e-05,
+          "max": 8.051379947081134e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.661569137847728e-12,
+          "max": 2.0641610140084437e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0007532049359221098,
+          "max": 0.0020292661154864946
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.0002527708353443446,
+          "max": 0.0008395754034061345
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.155856241875123e-06,
+          "max": 2.311712483750246e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 6.474202389802822e-11,
+          "max": 1.2948404779605643e-10
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.4626771377396916e-05,
+          "max": 2.9253542754793833e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "94aa3c63-673b-5b51-90f3-675b3143df79",
+    "task_id": "main-pagination-guide",
+    "model": "claude-haiku-5-5",
+    "skill": "write_technical_content",
+    "condition": "standard",
+    "pair_id": "main-pagination-guide/claude-haiku-5-5/5",
+    "repetition": 5,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 7.114085207926109,
+  "operational_gwp_kgco2e": {
+    "min": 2.9884395500646034e-05,
+    "max": 8.051379947081134e-05
+  },
+  "missing_emissions_estimate": false
+}

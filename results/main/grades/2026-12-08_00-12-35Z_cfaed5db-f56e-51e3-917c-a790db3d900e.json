@@ -1,0 +1,14 @@
+{
+  "run_id": "cfaed5db-f56e-51e3-917c-a790db3d900e",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-41-52Z_8c74e4eb-0b2e-53e6-afd4-a73c1339ab56.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all acceptance criteria in a concise, decision-relevant structure. Clearly attributes sources and distinguishes between training readiness, a potential fix demonstration, and formal sign-off/authorization. Minor note that it includes a brief conversational intro before the paste-ready section and slightly implies the North-only scope is because training is ready."
+}

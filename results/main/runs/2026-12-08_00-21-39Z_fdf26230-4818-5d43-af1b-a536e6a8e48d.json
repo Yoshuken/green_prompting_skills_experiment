@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "fdf26230-4818-5d43-af1b-a536e6a8e48d",
+  "task": "main-subscription-renewal",
+  "input_text": "I need to update the subscription record for Fern. Can you extract what was actually approved from the support ticket below? The original request and the sales quote are still in the thread, so please use the final approval.\n\nCustomer: We'd like to renew for 30 seats, ideally on Plan Plus. Could you waive the setup charge?\nSales: The initial proposal is 30 seats on Plus at USD 12 per seat per month, starting 1 January 2027. Awaiting budget sign-off.\nFinance: We can approve only 24 seats. Please use Plan Core at USD 8 per seat per month.\nAccount manager: Renewal approved for workspace Fern: 24 Core seats at USD 8 per seat per month, effective 1 February 2027. Setup charge waived. The old proposal is cancelled.\nCustomer: Thanks, that works for us.\n\nFor the billing import, return one JSON object with workspace, plan (just the name), approved_seats, unit_price_cents, currency and effective_date. Seats and cents are integers, and the date is YYYY-MM-DD.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Structured extraction\n\n## Purpose\n\nThe objective is to convert information contained in source material into a structured representation. The resulting records should accurately reflect the source and be suitable for the intended downstream use. Extraction is different from generating new information: a value should be based on evidence rather than what might normally be expected in a similar situation.\n\n## Understand the source and schema\n\nReview the provided text, records or documents and identify the fields requested by the user. Pay attention to field definitions, data types, required and optional attributes, nested structures and whether the result represents one record or a collection of records. Use the user's schema and terminology when provided. If no schema is supplied, use the requested field names to determine a suitable structure, using an object for one record or an array of objects for multiple records. If a field definition is materially ambiguous, use the context to resolve it when possible and indicate uncertainty only in a way compatible with the output format.\n\n## Extract and normalize\n\nLocate the evidence for each requested field. Preserve the association between each value and its corresponding record, including repeated entities. Do not add information that is not supported by the source or merge distinct records. Normalize data types, dates, units and categories according to the requested schema or stated conventions. Otherwise preserve source values where possible. For instance, a date can be converted to a specified date format if its components are unambiguous. Do not guess missing information or resolve contradictory values without evidence. Use the missing-value convention requested by the user; when no convention is given, use null for missing or unresolved fields in JSON. Include provenance or evidence only when requested or supported by the schema.\n\nIf tools are available and useful for parsing or validation, use them. A deterministic parser may be appropriate for regular records, while contextual interpretation may be necessary for less structured text. If parsing fails, use another suitable method, preserving source evidence.\n\n## Validate and return\n\nCheck that each requested field is represented according to the schema, all records within the requested scope are included, and data types and values are correct. Verify that the result conforms to the requested output format. When no format is specified, use JSON without additional commentary. Do not add extra fields or prose where the output contract does not allow them.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:21:39.085302+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:21:39.086053+00:00",
+      "status": "succeeded",
+      "latency_seconds": 0.5993613339960575,
+      "operational_gwp_kgco2e": {
+        "min": 1.8740547694937896e-06,
+        "max": 1.257801868187606e-05
+      }
+    }
+  ],
+  "duration_seconds": 0.5993613339960575,
+  "output_text": "{\n  \"workspace\": \"Fern\",\n  \"plan\": \"Core\",\n  \"approved_seats\": 24,\n  \"unit_price_cents\": 800,\n  \"currency\": \"USD\",\n  \"effective_date\": \"2027-02-01\"\n}",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "k00Xa-7ZDO-WvdIPx9uSkQw",
+  "finish_reason": "STOP",
+  "input_tokens": 727,
+  "output_tokens": 71,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 71,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 727,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 727
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 798,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 4.875272553313708e-06,
+        "max": 3.272117242943824e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.969628906864873e-06,
+        "max": 1.2960315231360393e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 5.833773567139507e-12,
+        "max": 2.4637933370962905e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 4.844303258132846e-05,
+        "max": 0.00032185357486858517
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 1.9738095550252575e-05,
+        "max": 0.00013247538898918736
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 4.875272553313708e-06,
+          "max": 3.272117242943824e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.8740547694937896e-06,
+          "max": 1.257801868187606e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.80458110129066e-13,
+          "max": 3.224671542921139e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 4.723359060552453e-05,
+          "max": 0.00031701580696536944
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 1.9738095550252575e-05,
+          "max": 0.00013247538898918736
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 9.557413737108315e-08,
+          "max": 3.822965494843326e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 5.353315457010441e-12,
+          "max": 2.1413261828041765e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.209441975803935e-06,
+          "max": 4.83776790321574e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "fdf26230-4818-5d43-af1b-a536e6a8e48d",
+    "task_id": "main-subscription-renewal",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "structured_extraction",
+    "condition": "standard",
+    "pair_id": "main-subscription-renewal/gemini-3.5-flash-lite/5",
+    "repetition": 5,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 0.5993613339960575,
+  "operational_gwp_kgco2e": {
+    "min": 1.8740547694937896e-06,
+    "max": 1.257801868187606e-05
+  },
+  "missing_emissions_estimate": false
+}

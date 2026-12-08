@@ -1,0 +1,14 @@
+{
+  "run_id": "00ae66a8-6921-591d-8409-21c0ca0674e9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-36-57Z_dd9d2fa3-4fa6-5444-9483-dce58e48d388.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfils all requirements: preserves both interfaces, avoids mutating the input list via sorted(ranges), merges touching intervals using <=, prevents nested intervals from shortening the range via max(), returns sorted tuples, and handles empty inputs. Includes clear explanations of the fixes and relevant test cases."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "a54daee9-389a-52a2-b2a5-2a0ec3a9ea96",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-35-54Z_ff635116-3160-5fed-8d1c-208d627b3761.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all acceptance criteria clearly and concisely: explains the trigger, exact lowercase spelling (`name`, `email`), optional extra columns, provides a clear before/after CSV example with data, explains what to change before retrying, and reassures the user that no cleanup is needed."
+}

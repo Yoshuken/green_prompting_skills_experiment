@@ -1,0 +1,14 @@
+{
+  "run_id": "eaa63020-d9ca-5f8d-a27f-8c3d1070718e",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-43-15Z_b065662a-4fa1-5855-8455-58b10275618d.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response B fulfills all requirements: it explains `limit` (default 20, range 1-50), `items`, and `next_cursor`, distinguishes `next_cursor` from the `cursor` query parameter, provides the two-request sequence (`GET /events?limit=10` followed by `GET /events?limit=10&cursor=abc`), and explains iterating until `next_cursor` is `null` with a Python example. It avoids page numbers, offsets, fabricated totals, and undocumented headers."
+}

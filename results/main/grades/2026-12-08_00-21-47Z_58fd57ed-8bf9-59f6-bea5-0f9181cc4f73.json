@@ -1,0 +1,14 @@
+{
+  "run_id": "58fd57ed-8bf9-59f6-bea5-0f9181cc4f73",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-51-10Z_4aa0b923-8197-5b61-9995-89c937b083d4.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria. Clearly explains the E17 trigger, exact lowercase spelling of 'name' and 'email', optional extra columns, and provides a corrected CSV example and step-by-step fix for nontechnical users. Firmly reassures users that no rows are imported before validation, avoiding any implication that cleanup or deduplication is needed."
+}

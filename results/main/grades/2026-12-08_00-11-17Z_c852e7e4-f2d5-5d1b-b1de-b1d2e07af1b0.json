@@ -1,0 +1,14 @@
+{
+  "run_id": "c852e7e4-f2d5-5d1b-b1de-b1d2e07af1b0",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-40-34Z_0c2cfa7b-4f6b-54d3-a8d2-3a5e61a8fbde.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements: preserves both function interfaces, returns plain Python source, uses sorted(ranges) to avoid mutating the input, merges touching intervals via <=, and handles nested intervals using max(). Clean and readable."
+}

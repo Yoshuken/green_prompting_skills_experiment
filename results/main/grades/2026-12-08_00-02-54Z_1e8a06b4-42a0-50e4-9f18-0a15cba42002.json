@@ -1,0 +1,14 @@
+{
+  "run_id": "1e8a06b4-42a0-50e4-9f18-0a15cba42002",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-32-34Z_dd4447b9-8064-5535-be6a-f91d37e31826.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all acceptance criteria in a compact, developer-ready format. Clearly states the asynchronous nature and that the file is not yet generated, avoids inventing any undocumented details, and thoughtfully flags open questions (such as requiredness and the 422 body) in removable writer's notes."
+}

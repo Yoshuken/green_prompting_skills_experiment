@@ -1,0 +1,14 @@
+{
+  "run_id": "659c9b94-07c0-5e98-aec2-dc7c14f1b47a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-36-40Z_bcf046dd-ba5e-5bc1-9728-60bc69c96104.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fixes the off-by-one boundary by changing len(items) - 1 to len(items), preserves the signature and generator behavior, handles empty lists, single items, exact multiples, final single-item batches, and size=1, and returns only the raw Python source as requested."
+}

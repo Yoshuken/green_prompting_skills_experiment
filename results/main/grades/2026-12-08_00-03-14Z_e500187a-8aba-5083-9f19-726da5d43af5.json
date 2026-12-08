@@ -1,0 +1,14 @@
+{
+  "run_id": "e500187a-8aba-5083-9f19-726da5d43af5",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-32-49Z_b8fd40f5-9841-5712-80ac-2b2d3829f05a.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all acceptance criteria accurately, uses a 'Not yet established' section to cleanly separate observations from unconfirmed causes, prioritizes actionable next steps, and is brief and easy to scan."
+}

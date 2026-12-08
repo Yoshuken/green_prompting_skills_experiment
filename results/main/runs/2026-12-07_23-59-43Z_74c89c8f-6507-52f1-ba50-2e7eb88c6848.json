@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "74c89c8f-6507-52f1-ba50-2e7eb88c6848",
+  "task": "main-weighted-yield",
+  "input_text": "I'm preparing the weekly quality report and need the overall pass rate across these production batches. The batches are different sizes, so I want the rate for all inspected units together, not a typical batch's rate.\n\nbatch,passed,tested\nA,8,10\nB,72,90\nC,15,20\nD,114,120\nE,6,10\nF,0,0\n\nBatch F hasn't been inspected yet; the zeros are from our reporting export.\n\nCould you return the total passed, total tested and overall percentage in JSON? The dashboard fields are passed, tested and pass_pct (one decimal place).\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Data analysis\n\n## Purpose\n\nThis skill provides a general process for analyzing a dataset and communicating the findings. A useful analysis is not just a collection of numbers; it connects the results to the question being investigated and makes clear how the available data supports the conclusions. The approach will depend on the kind of dataset and the requirements of the task.\n\n## Understand the data and the request\n\nRead the question and identify the variables, population, relevant time period, units, filters, and metrics involved. Inspect the available data, paying attention to column names, data types, missing values, duplicates, and unexpected values when they affect the analysis. Work from the supplied data and definitions. If a necessary definition is absent, use a reasonable assumption only when justified and identify it. Do not invent missing observations.\n\n## Perform the analysis\n\nPrepare the data as required for the question. Keep the original data unchanged, and make any transformations or exclusions in the working analysis explicit. Choose an appropriate method, taking into account the nature of the question. For example, totals and averages can be useful for summaries, grouped comparisons for differences between categories, and time-based aggregation for trends. More advanced statistical techniques may be appropriate when the question requires them. Use available computational tools when needed to obtain reliable calculations. If a method is unsuitable or fails, consider another appropriate method. Where alternatives are relevant to the question, explain how they differ.\n\nWhen calculating rates, percentages or changes, make sure that the denominator, units and comparison baseline are appropriate. Check the calculations against the underlying data and ensure that aggregation, missing values and duplicates have not distorted the results. Do not infer causation from a descriptive association. Report limitations that materially affect the interpretation.\n\n## Present the result\n\nFollow any requested format. In the absence of one, present the requested metrics in a suitable table and discuss the main findings, important assumptions and limitations. The explanation should be appropriate for the audience and provide sufficient context to understand the results. Include relevant calculations or methodology where they help the reader interpret or verify the findings. Ensure that each requested question is answered and that all reported numbers are supported by the data.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T23:59:43.226167+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T23:59:43.227896+00:00",
+      "status": "succeeded",
+      "latency_seconds": 0.5857012500055134,
+      "operational_gwp_kgco2e": {
+        "min": 9.978792133817142e-07,
+        "max": 6.496629334323076e-06
+      }
+    }
+  ],
+  "duration_seconds": 0.5857012500055134,
+  "output_text": "{\n  \"passed\": 215,\n  \"tested\": 250,\n  \"pass_pct\": 86.0\n}",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "b0gXa8XEF-qVkdUP_IKusQk",
+  "finish_reason": "STOP",
+  "input_tokens": 606,
+  "output_tokens": 35,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 35,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 606,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 606
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 641,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.5959396810138247e-06,
+        "max": 1.69007006616105e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.0891758645925586e-06,
+        "max": 6.861815939166453e-06
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 5.369554002533588e-12,
+        "max": 2.2120460638080417e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 2.630581457504265e-05,
+        "max": 0.0001683619985679804
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 1.0509957116493132e-05,
+        "max": 6.842440927704572e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.5959396810138247e-06,
+          "max": 1.69007006616105e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 9.978792133817142e-07,
+          "max": 6.496629334323076e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.5582985556391245e-13,
+          "max": 1.6655640502017147e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 2.515050200553434e-05,
+          "max": 0.00016374074828994715
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 1.0509957116493132e-05,
+          "max": 6.842440927704572e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 9.129665121084448e-08,
+          "max": 3.651866048433779e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 5.113724146969676e-12,
+          "max": 2.0454896587878703e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.155312569508312e-06,
+          "max": 4.621250278033248e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "74c89c8f-6507-52f1-ba50-2e7eb88c6848",
+    "task_id": "main-weighted-yield",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "data_analysis",
+    "condition": "standard",
+    "pair_id": "main-weighted-yield/gemini-3.5-flash-lite/4",
+    "repetition": 4,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 0.5857012500055134,
+  "operational_gwp_kgco2e": {
+    "min": 9.978792133817142e-07,
+    "max": 6.496629334323076e-06
+  },
+  "missing_emissions_estimate": false
+}

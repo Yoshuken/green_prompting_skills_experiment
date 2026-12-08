@@ -1,0 +1,14 @@
+{
+  "run_id": "32e88d14-324a-5c03-aa6e-6e92629e9c69",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-41-58Z_980f7cf6-a0b7-5a12-9c0e-139fa39141a0.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all acceptance criteria and addresses what can be rolled out, readiness, and pending decisions in a concise, paste-ready format. Synthesizes across the three updates without conflating training readiness, demo plans, or team interest with release readiness or authorization."
+}

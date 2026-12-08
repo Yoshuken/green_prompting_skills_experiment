@@ -1,0 +1,14 @@
+{
+  "run_id": "bd712733-0039-53d5-b9c0-ec7109c0e823",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-43-22Z_7ae17236-08f6-548d-bbfd-9a4a6805e52e.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements: states the default (60), inclusive whole-number range (15–600), valid key = value example (sync_seconds = 120), environment variable precedence (SYNC_SECONDS), and restart requirement without inventing a restart command."
+}

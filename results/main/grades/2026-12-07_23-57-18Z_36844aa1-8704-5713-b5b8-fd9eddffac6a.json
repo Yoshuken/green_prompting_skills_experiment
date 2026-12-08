@@ -1,0 +1,14 @@
+{
+  "run_id": "36844aa1-8704-5713-b5b8-fd9eddffac6a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-27-00Z_4ccd002a-b361-5cd9-a186-d8fdaec57fcf.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Response B covers the essential requirements accurately, including the method/path, inclusive integer range, example request body, 202 and 422 status codes, and an explicit explanation that the file is not yet generated. However, its execution is slightly weaker because it omits that job_id is a string (and lacks a 202 payload example) and loosely attributes 'malformed' request bodies to 422."
+}

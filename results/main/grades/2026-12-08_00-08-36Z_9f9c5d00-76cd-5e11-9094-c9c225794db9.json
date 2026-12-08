@@ -1,0 +1,14 @@
+{
+  "run_id": "9f9c5d00-76cd-5e11-9094-c9c225794db9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_01-05-39Z_b2b66612-fb7b-5d29-a6e9-66a816c128c0.json",
+  "judge_round": 2,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "The notice uses three sections and accurately includes the 1 July effective date, 14-to-21-day change, unchanged sponsorship and capacity rules, and protection of existing bookings. Like Response A, it withholds the unapproved weekend and direct guest booking proposals from the notice itself (citing them only in the notes to avoid sharing internal-only details). Additionally, the bracketed '[Optional: Under discussion]' section is unpolished for a ready-to-send notice and awkwardly states 'nothing in this section takes effect' despite listing no proposals."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "b9b151a6-a599-556a-ab66-999f2caaeb6f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-42-58Z_5a37f175-1eb9-5d39-bcde-d9162b95b55a.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Correctly fixes the mutable default argument using `ledger=None` and `if ledger is None:` so omitted ledgers are independent while explicit empty or populated dictionaries are updated in place and preserve identity. Preserves parameter names and `build_report` behavior, with no extra prose, though it wraps the code in Markdown fences instead of returning raw Python source only."
+}

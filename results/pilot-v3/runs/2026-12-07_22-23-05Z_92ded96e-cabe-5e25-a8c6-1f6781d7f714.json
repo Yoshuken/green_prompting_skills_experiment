@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "92ded96e-cabe-5e25-a8c6-1f6781d7f714",
+  "task": "main-rollout-brief",
+  "input_text": "I'm meeting the service lead tomorrow and need a short update on where we stand with the rollout. Can you pull together the important bits from these three updates? She mainly needs to know what we can roll out now, whether we're ready and what decision is still pending.\n\nProduct plan, revised Monday:\nThe first rollout is limited to the North team. The South and Central teams are interested, but expansion requires an approval vote. Training materials are ready for North.\n\nQA update, Wednesday:\nLogin and password reset checks passed. Offline sync still fails on two test devices. We haven't confirmed whether other devices are affected. No release sign-off was given.\n\nMeeting notes, Thursday:\nIvo will demonstrate a possible offline-sync fix on Tuesday. The team will review QA findings after the demonstration. No expansion vote was taken. The old idea of a company-wide launch this Friday was dropped.\n\nPlease make it something I can paste straight into the meeting brief, rather than three separate summaries.",
+  "skill": "# Synthesize documents\n\nWork as an evidence synthesis analyst. Answer the question using the supplied sources.\n\n## Procedure\n\n- Identify scope, audience and deliverable. Retrieve relevant passages, definitions, methods, findings and limitations. Expand reading when targeted retrieval is insufficient.\n- Track source identifiers/locations for material claims. Preserve numerical values, units and qualifications; distinguish reported findings from interpretation. Never invent citations or unseen content. Flag inaccessible or incomplete sources; use external material only if requested or authorized and label it.\n- Group related findings by concept; use source-by-source organization if requested. Merge overlapping claims while retaining attribution and meaningful distinctions.\n- Compare agreements, differences and contradictions. Explain relevant differences in methods, populations, definitions or assumptions; do not force consensus. Define ambiguous terminology where it affects interpretation.\n- Check that every requested topic is covered, claims are traceable and material limitations are retained. Use a comparison table only when useful; present genuine alternative interpretations together if relevant.\n\n## Output\n\nFollow requested format and depth. Otherwise, use Markdown concept headings, concise attributed findings up to 3 sentences per distinct point, and a short integrated conclusion when relevant. Expand for necessary evidence or nuance; avoid repeated summaries.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T22:23:05.244167+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T22:23:05.245077+00:00",
+      "status": "succeeded",
+      "latency_seconds": 3.0694797090254724,
+      "operational_gwp_kgco2e": {
+        "min": 1.2663489749411445e-05,
+        "max": 1.3703620331215166e-05
+      }
+    }
+  ],
+  "duration_seconds": 3.0694797090254724,
+  "output_text": "**Rollout update:** The current plan is limited to the North team, and its training materials are ready. However, we are **not ready to launch**: QA found offline sync failing on two test devices, the impact on other devices is unknown, and release sign-off has not been given. Login and password reset checks passed.\n\nIvo is due to demonstrate a possible offline-sync fix on Tuesday; the team will then review the QA findings. **Release readiness and sign-off remain pending.** South and Central expansion also requires an approval vote, which has not yet happened. The previously proposed company-wide launch this Friday has been dropped.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EsbOrCHMun53PEPOPtVU51WrHK1Vp",
+  "finish_reason": "stop",
+  "input_tokens": 476,
+  "output_tokens": 275,
+  "usage": {
+    "completion_tokens": 275,
+    "prompt_tokens": 476,
+    "total_tokens": 751,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 138,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.294352172063331e-05,
+        "max": 3.5649376512006154e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.3656428483454936e-05,
+        "max": 1.4696559065258658e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 5.886324375019624e-11,
+        "max": 5.912990573988603e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00033173514922454233,
+        "max": 0.000357950552785279
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.0001188031242637292,
+        "max": 0.00012856115820269738
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.294352172063331e-05,
+          "max": 3.5649376512006154e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.2663489749411445e-05,
+          "max": 1.3703620331215166e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.2465840655684128e-12,
+          "max": 3.5132460552582066e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00031917001583818376,
+          "max": 0.0003453854193989204
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.0001188031242637292,
+          "max": 0.00012856115820269738
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 9.929387340434915e-07,
+          "max": 9.929387340434915e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 5.561665968462783e-11,
+          "max": 5.561665968462783e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.2565133386358581e-05,
+          "max": 1.2565133386358581e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "92ded96e-cabe-5e25-a8c6-1f6781d7f714",
+    "task_id": "main-rollout-brief",
+    "model": "gpt-6-luna",
+    "skill": "synthesize_documents",
+    "condition": "green",
+    "pair_id": "main-rollout-brief/gpt-6-luna/1",
+    "repetition": 1,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 3.0694797090254724,
+  "operational_gwp_kgco2e": {
+    "min": 1.2663489749411445e-05,
+    "max": 1.3703620331215166e-05
+  },
+  "missing_emissions_estimate": false
+}

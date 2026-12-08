@@ -1,0 +1,14 @@
+{
+  "run_id": "92ded96e-cabe-5e25-a8c6-1f6781d7f714",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-07_22-23-57Z_1fcedcb5-52cf-5435-881b-f5485e724328.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements accurately in a synthesized, paste-ready update. Clearly separates training readiness from launch readiness, attributes QA findings properly without treating the planned demo as a fix, and clearly states the pending sign-off and expansion approval vote."
+}

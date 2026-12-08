@@ -1,0 +1,14 @@
+{
+  "run_id": "b0b8201c-a3c9-5286-b213-720685771c6d",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-38-41Z_d6515783-db5d-5531-a559-4c1570789e39.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements in three bullets, accurately covering PO-218, the 40 lamps vs. 40 unconfirmed cartons distinction, the Hall B/8 May vs. Hall C/9 May conflict, Hall B's before-noon constraint, and Hall C's unbooked slot. Attributes facts to the correct sources, avoids equating cartons with lamps, and gives actionable verification steps (only a minor categorization quirk of listing the single-source installation note under 'Consistent')."
+}

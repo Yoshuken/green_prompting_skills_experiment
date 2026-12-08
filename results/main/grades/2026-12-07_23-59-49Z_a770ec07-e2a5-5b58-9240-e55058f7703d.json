@@ -1,0 +1,14 @@
+{
+  "run_id": "a770ec07-e2a5-5b58-9240-e55058f7703d",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-29-40Z_f7548c8b-1d7c-58ee-baf5-36de0a01a6f8.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Fulfills all prompt requirements and acceptance criteria with clear attributions and no conflation of training, demos, or team interest with release readiness/authorization. Minor execution weaknesses: lists the dropped company-wide launch under 'Pending decisions' even though it is already settled, and includes meta-advice ('Ask the service lead or QA before the meeting') that is not suitable to paste directly into the meeting brief."
+}

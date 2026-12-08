@@ -1,0 +1,14 @@
+{
+  "run_id": "31559f55-e020-5265-af2a-3aa2e2bf0ee9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-29-00Z_b90f3de5-e0dc-56be-9d2f-49204e0ed521.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all essential facts concisely, distinguishes the cleared queue delay from a confirmed root cause, states that the customer knows investigation is ongoing, and gives a clear, prioritized next step (retrying the 90-day export and capturing the request ID for Engineering if it fails)."
+}

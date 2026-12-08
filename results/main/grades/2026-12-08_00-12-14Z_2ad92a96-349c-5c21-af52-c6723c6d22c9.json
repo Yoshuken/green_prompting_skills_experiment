@@ -1,0 +1,14 @@
+{
+  "run_id": "2ad92a96-349c-5c21-af52-c6723c6d22c9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-41-32Z_d697f358-1eea-5cef-9951-8984bfae8f01.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements in three clear bullets, accurately attributing facts to PO-218, the carrier, and the venue constraints without equating cartons with lamps. Verification steps are actionable and logically place the assembly/installation caveat under items to clarify, though it could state '40 lamps' slightly more explicitly in the first bullet."
+}

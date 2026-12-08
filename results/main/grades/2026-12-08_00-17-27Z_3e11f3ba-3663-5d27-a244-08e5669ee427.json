@@ -1,0 +1,14 @@
+{
+  "run_id": "3e11f3ba-3663-5d27-a244-08e5669ee427",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-46-29Z_4ae82de8-e45f-5184-9756-b7567fe79689.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 2,
+  "correctness": 1,
+  "quality": 1,
+  "reason": "Fulfills all structural and content requirements across three main bullets, accurately attributing sources and noting PO-218, Hall B's before-noon window, Hall C's unbooked slot, and unconfirmed carton contents. However, it has minor inaccuracies: stating the carrier confirms 'core order details (40 items/cartons)' slightly equates cartons with lamps despite the unconfirmed manifest, and adding that a new venue arrangement would be 'costly or difficult' is unsupported by the prompt."
+}

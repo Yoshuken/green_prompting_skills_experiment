@@ -1,0 +1,14 @@
+{
+  "run_id": "3e882e0c-175c-5808-a0df-930afda486c3",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-37-29Z_fdbf488d-1367-5fef-a15c-ba89c07d60bc.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "The Python implementation is completely correct and fulfills all functional requirements (O(n) single-pass aggregation, first-seen ordering, negative/zero totals, unchanged input, preserved signatures). However, wrapping the code in Markdown fences slightly detracts from the strict 'Python source only' instruction."
+}

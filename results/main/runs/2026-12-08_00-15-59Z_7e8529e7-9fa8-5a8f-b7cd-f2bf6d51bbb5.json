@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "7e8529e7-9fa8-5a8f-b7cd-f2bf6d51bbb5",
+  "task": "main-error-message",
+  "input_text": "I'm updating the help centre because users keep opening tickets about error E17 when uploading their staff roster. Could you write a troubleshooting entry that a nontechnical user can follow?\n\nWhat engineering confirmed:\nE17 is raised if the first row of the CSV does not contain both required headers: name and email. Matching is case-sensitive, so Name or EMAIL won't work. Extra columns are allowed. The validation happens before any data rows are imported.\n\nFor example, a customer uploaded a file starting with:\nName,EMAIL,department\nJo Smith,jo@example.com,Operations\n\nShow a correct header and explain what the user should change before retrying. It would also be useful to reassure them about whether they need to clean up any partially imported records.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:15:59.014382+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:15:59.015514+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.888979500043206,
+      "operational_gwp_kgco2e": {
+        "min": 9.559535557351757e-06,
+        "max": 1.0368946264646289e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.888979500043206,
+  "output_text": "## Fix error E17 when uploading a staff roster\n\nError E17 means the first row of your CSV file is missing one or both required column headers. The headers must be spelled exactly **`name`** and **`email`**, all lowercase. Other columns are allowed.\n\nFor example, change this file:\n\n```csv\nName,EMAIL,department\nJo Smith,jo@example.com,Operations\n```\n\nto:\n\n```csv\nname,email,department\nJo Smith,jo@example.com,Operations\n```\n\nOpen your CSV file, update the first row, and save it. Then try uploading it again. You don’t need to clean up any partially imported records: the file is checked before any data rows are imported.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EsdA7Ge69kPgDqpziVIarC0wwBBmX",
+  "finish_reason": "stop",
+  "input_tokens": 449,
+  "output_tokens": 214,
+  "usage": {
+    "completion_tokens": 214,
+    "prompt_tokens": 449,
+    "total_tokens": 663,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 58,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.4868718931716327e-05,
+        "max": 2.6974365933002832e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.0172361864636558e-05,
+        "max": 1.098177257193109e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.6776547575044354e-11,
+        "max": 3.6984059087021134e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00024869310094060643,
+        "max": 0.00026909345134787057
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 8.968323212615086e-05,
+        "max": 9.727675671865701e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.4868718931716327e-05,
+          "max": 2.6974365933002832e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 9.559535557351757e-06,
+          "max": 1.0368946264646289e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.450812250720644e-12,
+          "max": 2.6583237626974293e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00024093809649804046,
+          "max": 0.0002613384469053046
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 8.968323212615086e-05,
+          "max": 9.727675671865701e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 6.12826307284801e-07,
+          "max": 6.12826307284801e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.432573532432371e-11,
+          "max": 3.432573532432371e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 7.755004442565959e-06,
+          "max": 7.755004442565959e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "7e8529e7-9fa8-5a8f-b7cd-f2bf6d51bbb5",
+    "task_id": "main-error-message",
+    "model": "gpt-6-luna",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-error-message/gpt-6-luna/1",
+    "repetition": 1,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.888979500043206,
+  "operational_gwp_kgco2e": {
+    "min": 9.559535557351757e-06,
+    "max": 1.0368946264646289e-05
+  },
+  "missing_emissions_estimate": false
+}

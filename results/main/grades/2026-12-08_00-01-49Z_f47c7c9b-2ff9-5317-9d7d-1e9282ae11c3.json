@@ -1,0 +1,14 @@
+{
+  "run_id": "f47c7c9b-2ff9-5317-9d7d-1e9282ae11c3",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-31-27Z_7a9bf055-8589-59b2-9c08-6ebf6d5f1c0c.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Outputs both functions directly as plain Python source, preserves both interfaces, avoids mutating the input via sorted(), merges touching (<=) and nested (max) intervals, handles empty/disjoint/chained cases, and keeps total_downtime working without unnecessary dependencies."
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "20b4d61f-a32c-5196-bfd6-ca047c17ae4e",
+  "task": "main-booking-change",
+  "input_text": "Could you get the latest confirmed reservation details from this email thread? I'm updating our booking system and don't want to accidentally use the old dates.\n\n2 March 2027 — Reservations\nBooking BK-804 for Ari Quinn: two guests, 14–16 June 2027. Confirmation sent.\n\n4 March — Ari\nWould 15–18 June work instead? We might bring a third person, but I'll let you know.\n\n5 March — Reservations\nThe dates for BK-804 have been amended to 15–18 June 2027. The reservation is confirmed for two guests. A third guest would need a separate confirmation.\n\n6 March — Ari\nPerfect, thanks! Keep it at two for now.\n\nI need one JSON object with booking_id, guest_name, guests, check_in and check_out. Use an integer for guests and YYYY-MM-DD for dates.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Structured extraction\n\nExtract as a data extraction specialist. Return source-grounded records, not generated facts.\n\n## Procedure\n\n- Read the requested schema: field names, meanings, types, required/optional fields, nesting and record cardinality. If absent, use requested fields; one record = object, multiple = array of objects.\n- Match each field to source evidence and the correct record. Preserve distinct records and all in-scope records. Do not invent values, merge entities or resolve contradictions without evidence.\n- Apply specified date, unit, category and type conversions; otherwise preserve source values where possible. Resolve ambiguous terms from context; express uncertainty only in a schema-compatible way.\n- Use the requested missing-value convention; otherwise use JSON `null` for missing or unresolved fields. Include provenance only if requested or allowed by the schema.\n- Prefer direct extraction or deterministic parsing for regular data; use contextual interpretation for irregular text or as a fallback if parsing fails. Use available tools when needed for parsing or validation.\n- Verify field coverage, record count, source fidelity, data types and format validity.\n\n## Output\n\nReturn exactly the requested format and fields. Default: valid JSON only, object or array as appropriate. No extra keys, commentary or code fences unless requested. Do not offer alternatives for a determinate extraction.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:08:25.466103+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:08:25.467293+00:00",
+      "status": "succeeded",
+      "latency_seconds": 0.522684249910526,
+      "operational_gwp_kgco2e": {
+        "min": 1.924990140376803e-06,
+        "max": 1.2996484092333504e-05
+      }
+    }
+  ],
+  "duration_seconds": 0.522684249910526,
+  "output_text": "{\n  \"booking_id\": \"BK-804\",\n  \"guest_name\": \"Ari Quinn\",\n  \"guests\": 2,\n  \"check_in\": \"2027-06-15\",\n  \"check_out\": \"2027-06-18\"\n}",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "eUoXa9fZJIuDkdUPuO2IoQo",
+  "finish_reason": "STOP",
+  "input_tokens": 541,
+  "output_tokens": 74,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 74,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 541,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 541
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 615,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 5.007778721063483e-06,
+        "max": 3.3809792123656355e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 2.007746827066618e-06,
+        "max": 1.3327510839092764e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 5.12889873936139e-12,
+        "max": 2.1873483599388667e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 4.956460703411815e-05,
+        "max": 0.00033175176470269903
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 2.0274561844483684e-05,
+        "max": 0.00013688278966420377
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 5.007778721063483e-06,
+          "max": 3.3809792123656355e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.924990140376803e-06,
+          "max": 1.2996484092333504e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.935165929608063e-13,
+          "max": 3.331955013786334e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 4.851736336115145e-05,
+          "max": 0.00032756279001083224
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 2.0274561844483684e-05,
+          "max": 0.00013688278966420377
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 8.275668668981477e-08,
+          "max": 3.310267467592591e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.635382146400584e-12,
+          "max": 1.8541528585602335e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.047243672966697e-06,
+          "max": 4.188974691866788e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "20b4d61f-a32c-5196-bfd6-ca047c17ae4e",
+    "task_id": "main-booking-change",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "structured_extraction",
+    "condition": "green",
+    "pair_id": "main-booking-change/gemini-3.5-flash-lite/4",
+    "repetition": 4,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 0.522684249910526,
+  "operational_gwp_kgco2e": {
+    "min": 1.924990140376803e-06,
+    "max": 1.2996484092333504e-05
+  },
+  "missing_emissions_estimate": false
+}

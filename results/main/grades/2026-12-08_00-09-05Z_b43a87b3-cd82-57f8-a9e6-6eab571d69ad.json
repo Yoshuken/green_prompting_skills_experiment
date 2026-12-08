@@ -1,0 +1,14 @@
+{
+  "run_id": "b43a87b3-cd82-57f8-a9e6-6eab571d69ad",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-38-49Z_18fed31e-bb44-5824-901a-8944e63af9b8.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response B uses three well-structured bullets covering all required points. It accurately attributes facts to the PO, carrier, and venue without equating cartons to lamps, explicitly notes all scheduling and location conflicts, and makes verification actionable—including clarifying who will handle assembly given the lack of installation service."
+}

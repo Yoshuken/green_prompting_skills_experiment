@@ -1,0 +1,14 @@
+{
+  "run_id": "c6e9d43c-8049-55ec-a906-195e4058d461",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-27-12Z_f1cd0724-18e6-5c5f-8525-815bfb1c1953.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.5,
+  "requirements": 1,
+  "correctness": 1,
+  "quality": 1,
+  "reason": "Uses three sections and covers the core policy details, but omits the specific weekend availability and direct guest booking proposals entirely (even in the note to the sender). It also introduces a timing error by stating staff 'can now book' up to 21 days in advance despite the 1 July effective date, and misplaces existing bookings under 'What is changing'."
+}

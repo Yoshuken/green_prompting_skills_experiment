@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "3304798a-1012-5e1a-88b7-90ca0253e733",
+  "task": "main-support-handoff",
+  "input_text": "I'm about to finish my support shift. Can you put together a handover for the next person from the notes below? I'd rather they have the important facts and know what to check next than have to read the whole thread.\n\nTicket INC-172, 08:15:\nCustomer reports that a CSV export covering 90 days times out. They tried twice. The account itself is accessible.\n\nMonitoring, 08:10–08:25:\nExport queue delays were elevated. The alerts cleared at 08:25, but engineering hasn't established a cause. No evidence yet that the queue delay explains this ticket.\n\nMy update, 08:40:\nTested a seven-day export successfully using the same account. Haven't retried the 90-day request. Customer has been told that investigation is ongoing.\n\nEngineering chat, 09:00:\nNo deployment or configuration change was made this morning. They asked us to capture the request ID if the long export fails again.\n\nKeep the handover short enough for someone taking over a busy queue.",
+  "skill": "# Synthesize documents\n\nWork as an evidence synthesis analyst. Answer the question using the supplied sources.\n\n## Procedure\n\n- Identify scope, audience and deliverable. Retrieve relevant passages, definitions, methods, findings and limitations. Expand reading when targeted retrieval is insufficient.\n- Track source identifiers/locations for material claims. Preserve numerical values, units and qualifications; distinguish reported findings from interpretation. Never invent citations or unseen content. Flag inaccessible or incomplete sources; use external material only if requested or authorized and label it.\n- Group related findings by concept; use source-by-source organization if requested. Merge overlapping claims while retaining attribution and meaningful distinctions.\n- Compare agreements, differences and contradictions. Explain relevant differences in methods, populations, definitions or assumptions; do not force consensus. Define ambiguous terminology where it affects interpretation.\n- Check that every requested topic is covered, claims are traceable and material limitations are retained. Use a comparison table only when useful; present genuine alternative interpretations together if relevant.\n\n## Output\n\nFollow requested format and depth. Otherwise, use Markdown concept headings, concise attributed findings up to 3 sentences per distinct point, and a short integrated conclusion when relevant. Expand for necessary evidence or nuance; avoid repeated summaries.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:02:01.972877+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:02:01.973981+00:00",
+      "status": "succeeded",
+      "latency_seconds": 2.6539834579452872,
+      "operational_gwp_kgco2e": {
+        "min": 1.2457303514766754e-05,
+        "max": 1.3501216389595216e-05
+      }
+    }
+  ],
+  "duration_seconds": 2.6539834579452872,
+  "output_text": "**INC-172 — Handover**\n\n- Customer’s 90-day CSV export timed out twice; account is accessible. A 7-day export succeeded using the same account. The 90-day request has not been retried.\n- Export queue delays were elevated 08:10–08:25 and alerts cleared at 08:25. A link to this ticket hasn’t been established; engineering has no known cause. No deployment or configuration change this morning.\n- Customer has been told the investigation is ongoing.\n- **Next:** If the 90-day export fails again, capture the request ID and share it with engineering for investigation. Avoid treating the earlier queue delay as the confirmed cause.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-Escwc5y1E0WiXerGLP8qaW3XosPuQ",
+  "finish_reason": "stop",
+  "input_tokens": 491,
+  "output_tokens": 276,
+  "usage": {
+    "completion_tokens": 276,
+    "prompt_tokens": 491,
+    "total_tokens": 767,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 127,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.240713713518926e-05,
+        "max": 3.5122831398530736e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.3317148933056959e-05,
+        "max": 1.4361061807885421e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 5.1355536748355676e-11,
+        "max": 5.162316841800798e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.000324854212759479,
+        "max": 0.00035116494506043654
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00011686877841272853,
+        "max": 0.0001266622961114748
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.240713713518926e-05,
+          "max": 3.5122831398530736e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.2457303514766754e-05,
+          "max": 1.3501216389595216e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.193723364672902e-12,
+          "max": 3.461355034325204e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0003139733074205676,
+          "max": 0.00034028403972152517
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00011686877841272853,
+          "max": 0.0001266622961114748
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 8.59845418290206e-07,
+          "max": 8.59845418290206e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.8161813383682775e-11,
+          "max": 4.8161813383682775e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.0880905338911374e-05,
+          "max": 1.0880905338911374e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "3304798a-1012-5e1a-88b7-90ca0253e733",
+    "task_id": "main-support-handoff",
+    "model": "gpt-6-luna",
+    "skill": "synthesize_documents",
+    "condition": "green",
+    "pair_id": "main-support-handoff/gpt-6-luna/1",
+    "repetition": 1,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 2.6539834579452872,
+  "operational_gwp_kgco2e": {
+    "min": 1.2457303514766754e-05,
+    "max": 1.3501216389595216e-05
+  },
+  "missing_emissions_estimate": false
+}

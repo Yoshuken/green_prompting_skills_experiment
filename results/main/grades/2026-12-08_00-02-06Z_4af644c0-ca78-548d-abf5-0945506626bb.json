@@ -1,0 +1,14 @@
+{
+  "run_id": "4af644c0-ca78-548d-abf5-0945506626bb",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-31-42Z_f664f46d-47c6-51fb-8ebe-8c255fd91400.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements and acceptance criteria within the 80-word limit (54 words). It names version 2.4, highlights the benefit for account IDs, distinguishes text columns from unchanged numeric columns, and clearly explains that pre-2.4 exports are not automatically updated and must be re-exported."
+}

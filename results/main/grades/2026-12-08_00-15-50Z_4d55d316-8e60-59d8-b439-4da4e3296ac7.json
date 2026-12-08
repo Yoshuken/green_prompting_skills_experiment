@@ -1,0 +1,14 @@
+{
+  "run_id": "4d55d316-8e60-59d8-b439-4da4e3296ac7",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-45-09Z_bbe3c490-5190-5c73-ab74-5332d637c9bf.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all acceptance criteria in a concise, paste-ready format organized by rollout scope, readiness, and pending items. Clearly distinguishes training readiness from release readiness and a planned demonstration from a fix."
+}

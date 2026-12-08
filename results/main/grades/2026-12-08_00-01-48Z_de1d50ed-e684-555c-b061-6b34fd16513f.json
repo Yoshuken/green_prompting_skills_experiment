@@ -1,0 +1,14 @@
+{
+  "run_id": "de1d50ed-e684-555c-b061-6b34fd16513f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-31-20Z_e0790aab-ae75-577c-8ca0-67ac92bb3310.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Includes all required information across the three requested sections accurately. However, execution has minor weaknesses: it omits a notice header or brief introduction for staff, says staff 'may now book' under a future 'Effective 1 July' heading, and references the internal FAQ draft somewhat awkwardly for a general staff audience."
+}

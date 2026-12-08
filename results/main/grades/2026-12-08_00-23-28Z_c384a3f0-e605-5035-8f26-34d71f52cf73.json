@@ -1,0 +1,14 @@
+{
+  "run_id": "c384a3f0-e605-5035-8f26-34d71f52cf73",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-52-36Z_ce00cb46-5342-5b2f-b6a1-75b554b050dd.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Correctly rewrites totals_by_team to run in a single O(n) pass using an ordinary dict, preserving first-seen key order, zero totals, negative values, input immutability, and reconcile behavior. Cleanly returns raw Python source only without Markdown fences or extra text."
+}

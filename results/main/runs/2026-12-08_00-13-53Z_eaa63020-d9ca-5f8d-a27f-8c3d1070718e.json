@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "eaa63020-d9ca-5f8d-a27f-8c3d1070718e",
+  "task": "main-pagination-guide",
+  "input_text": "We're writing a quick start for developers integrating with our events API. Someone recently used page numbers to fetch more results, so I want an example that makes cursor-based pagination clear.\n\nCurrent API contract:\nGET /events accepts limit (default 20, valid range 1–50).\nResponses contain items and next_cursor.\nWhen next_cursor is not null, send its value in the next request using the cursor query parameter.\nWhen next_cursor is null, there are no more pages.\n\nCould you explain how to fetch all pages and show the first two requests with limit=10? Assume the first response gives next_cursor=\"abc\". We don't have any other response fields or required headers documented for this example.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:13:53.434181+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:13:53.435408+00:00",
+      "status": "succeeded",
+      "latency_seconds": 7.284910666989163,
+      "operational_gwp_kgco2e": {
+        "min": 3.1035449442831466e-05,
+        "max": 8.363265852070439e-05
+      }
+    }
+  ],
+  "duration_seconds": 7.284910666989163,
+  "output_text": "# Quick start: Paginating through events with cursors\n\nThe `GET /events` endpoint uses **cursor-based pagination**, not page numbers. Each response includes a `next_cursor` value that points to the next set of results. To get the next page, send that value back in the `cursor` query parameter.\n\nDon't use page numbers or offsets with this endpoint. A cursor is an opaque token: use it exactly as returned, and don't parse or construct it.\n\n## How pagination works\n\n1. Send a `GET /events` request. Use `limit` to set the page size. The default is 20, and the valid range is 1 to 50.\n2. Read `items` for the current page.\n3. Check `next_cursor`:\n   - If it is **not `null`**, send its value as the `cursor` query parameter in the next request.\n   - If it is **`null`**, there are no more pages.\n\n## Requests with `limit=10`\n\nRequest 1 (no cursor):\n\n```http\nGET /events?limit=10 HTTP/1.1\nHost: api.example.com\n```\n\nResponse 1 (abbreviated):\n\n```json\n{\n  \"items\": [ ... ],\n  \"next_cursor\": \"abc\"\n}\n```\n\nBecause `next_cursor` is `\"abc\"`, request the next page by sending that value in `cursor`:\n\nRequest 2:\n\n```http\nGET /events?limit=10&cursor=abc HTTP/1.1\nHost: api.example.com\n```\n\nInclude `limit` in the second request as well. The current contract doesn't say whether `limit` carries over from the first request, so set it explicitly on every call.\n\nIf the cursor value contains characters that aren't URL-safe, URL-encode it. Cursors are opaque, so the value could contain any characters.\n\n## Fetching all pages\n\nThis Python example follows `next_cursor` until it is `null`. It uses the `requests` library and assumes no authentication, because none is documented for this example. Replace `api.example.com` with your base URL.\n\n```python\nimport requests\n\nBASE_URL = \"https://api.example.com/events\"\nLIMIT = 10\n\ndef fetch_all_events():\n    events = []\n    cursor = None\n\n    while True:\n        params = {\"limit\": LIMIT}\n        if cursor is not None:\n            params[\"cursor\"] = cursor\n\n        response = requests.get(BASE_URL, params=params, timeout=10)\n        response.raise_for_status()\n        body = response.json()\n\n        events.extend(body[\"items\"])\n\n        cursor = body[\"next_cursor\"]\n        if cursor is None:\n            break  # No more pages\n\n    return events\n\nif __name__ == \"__main__\":\n    all_events = fetch_all_events()\n    print(f\"Fetched {len(all_events)} events\")\n```\n\n`requests` URL-encodes the `params` values for you, so you don't need to encode the cursor yourself.\n\n## Tips\n\n- **Don't stop on an empty page.** Stop only when `next_cursor` is `null`.\n- **Don't store or reuse cursors across long periods unless your application needs to.** The contract doesn't document cursor lifetime, so treat cursors as short-lived.\n- **Use `limit` to control page size.** Values outside 1 to 50 are invalid.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoHwqfoKDykk1SXQZ5XX",
+  "finish_reason": "end_turn",
+  "input_tokens": 743,
+  "output_tokens": 1500,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 743,
+    "output_tokens": 1500,
+    "output_tokens_details": {
+      "thinking_tokens": 477
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 8.07373814849934e-05,
+        "max": 0.0002175667495335702
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 3.221941486307048e-05,
+        "max": 8.600058936118242e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 7.427314910485281e-11,
+        "max": 1.5407416348554677e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.000797198525476116,
+        "max": 0.002137838653574853
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00026250678153359654,
+        "max": 0.0008720979940948291
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 8.07373814849934e-05,
+          "max": 0.0002175667495335702
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.1035449442831466e-05,
+          "max": 8.363265852070439e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.9566689453461e-12,
+          "max": 2.1441203166533344e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00078221604677921,
+          "max": 0.0021078736961810413
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00026250678153359654,
+          "max": 0.0008720979940948291
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.1839654202390193e-06,
+          "max": 2.3679308404780386e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 6.631648015950672e-11,
+          "max": 1.3263296031901344e-10
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.4982478696905947e-05,
+          "max": 2.9964957393811893e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "eaa63020-d9ca-5f8d-a27f-8c3d1070718e",
+    "task_id": "main-pagination-guide",
+    "model": "claude-haiku-5-5",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-pagination-guide/claude-haiku-5-5/4",
+    "repetition": 4,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 7.284910666989163,
+  "operational_gwp_kgco2e": {
+    "min": 3.1035449442831466e-05,
+    "max": 8.363265852070439e-05
+  },
+  "missing_emissions_estimate": false
+}

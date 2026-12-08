@@ -1,0 +1,14 @@
+{
+  "run_id": "06ca137a-a51c-50c6-83ef-801a4479bd41",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-39-21Z_b4e0f94f-2bb9-5298-ae4c-2083af698994.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Collapses the nested if statements into a single readable compound condition while preserving the exact behavior, signature, order, duplicates, missing vs. None 'id' handling, and returning Python source only."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "326355af-c516-5678-8bfe-9b3bc517938b",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-32-34Z_dd4447b9-8064-5535-be6a-f91d37e31826.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all acceptance criteria accurately without inventing polling, authentication, or undocumented response details, and includes helpful disclaimers for illustrative values. Slightly less compact than ideal due to repeating the JSON payload and asynchronous warning across multiple sections, and assumes `range_days` is required, though it remains a clear and usable reference."
+}

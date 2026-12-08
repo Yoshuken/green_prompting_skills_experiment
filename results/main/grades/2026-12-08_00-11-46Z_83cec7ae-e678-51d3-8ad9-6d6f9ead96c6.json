@@ -1,0 +1,14 @@
+{
+  "run_id": "83cec7ae-e678-51d3-8ad9-6d6f9ead96c6",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-40-55Z_6d375ea1-31a4-5e47-a9fd-c8cff9af19dc.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response B fulfills all requirements cleanly and accurately. It clearly distinguishes the `next_cursor` response field from the `cursor` query parameter, documents the `limit` range and default, demonstrates the exact two-request sequence with `limit=10` and `cursor=abc`, explains how to loop until `next_cursor` is `null`, and strictly adheres to the API contract without inventing headers, totals, or offset pagination details."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "f6181d69-cda3-5881-b990-a057e0d5da41",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-47-30Z_6044b1b9-55a8-58b2-84f8-9809eea93dde.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Response A covers all required elements clearly and concisely without inventing details. However, it omits that the 202 response is a JSON object and that `job_id` is a string, which were explicitly specified in the API notes and are helpful details for a developer reference."
+}

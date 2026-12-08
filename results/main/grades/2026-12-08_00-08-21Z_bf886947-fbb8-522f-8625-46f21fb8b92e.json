@@ -1,0 +1,14 @@
+{
+  "run_id": "bf886947-fbb8-522f-8625-46f21fb8b92e",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-37-57Z_d02a9b3f-3148-5ef6-82bd-cf2b1371069a.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Accurately includes all required points regarding both deliverables, the pending consent review, the unconfirmed timeline, internal review status, and the active September deadline without overstating progress. Well-structured and appropriate for a grant officer."
+}

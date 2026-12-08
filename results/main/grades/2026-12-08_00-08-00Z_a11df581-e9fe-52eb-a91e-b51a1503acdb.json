@@ -1,0 +1,14 @@
+{
+  "run_id": "a11df581-e9fe-52eb-a91e-b51a1503acdb",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-37-29Z_fdbf488d-1367-5fef-a15c-ba89c07d60bc.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all functional and formatting requirements. Aggregates in a single linear pass using a standard dictionary, preserves first-seen key order, handles negative and zero totals without mutating input, preserves both signatures and reconcile behavior, and returns raw Python source only."
+}

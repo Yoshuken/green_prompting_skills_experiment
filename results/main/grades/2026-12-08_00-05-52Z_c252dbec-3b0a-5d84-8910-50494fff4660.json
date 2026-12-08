@@ -1,0 +1,14 @@
+{
+  "run_id": "c252dbec-3b0a-5d84-8910-50494fff4660",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-35-28Z_38c9492b-f8da-5153-9478-92b4799b7254.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.5,
+  "requirements": 1,
+  "correctness": 1,
+  "quality": 1,
+  "reason": "Follows the three-bullet format and covers PO-218, conflicting dates/halls, Hall B's before-noon window, and Hall C's unbooked slot. However, it misses the discrepancy between the 40 lamps ordered and the 40 cartons with unconfirmed contents, omits confirming the contents in the final bullet, and equates lamps with cartons by calling them '40 units'."
+}

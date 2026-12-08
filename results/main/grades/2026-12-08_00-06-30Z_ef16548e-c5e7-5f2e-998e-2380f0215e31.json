@@ -1,0 +1,14 @@
+{
+  "run_id": "ef16548e-c5e7-5f2e-998e-2380f0215e31",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-36-06Z_1b5124cf-cade-57ca-803f-2a27bd9ec294.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfils all acceptance criteria in concise, funder-appropriate bullets. Clearly separates completed preparation from blocked publication, preserves conditional language around the pending consent review, accurately states the methods note's internal review status and unset release date, and confirms the active September target with no submitted or approved extension."
+}

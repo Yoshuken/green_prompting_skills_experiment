@@ -1,0 +1,14 @@
+{
+  "run_id": "3295a608-7c1b-58df-bd42-88bca37807a9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-36-53Z_a010fad5-0e37-580e-b978-5fa04ed2754f.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all acceptance criteria in four concise, well-structured bullets. Accurately distinguishes prepared/internal-review statuses from public delivery, states the September target and written-approval rule without overclaiming, and keeps the two-week consent-review estimate conditional."
+}

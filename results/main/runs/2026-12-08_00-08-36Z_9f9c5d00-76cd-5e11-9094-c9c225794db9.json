@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "9f9c5d00-76cd-5e11-9094-c9c225794db9",
+  "task": "main-policy-delta",
+  "input_text": "HR asked me to put together a notice for staff about the room-booking policy update. There are a couple of versions floating around and I don't want to announce anything that hasn't actually been approved.\n\nCurrent policy:\nStaff can book meeting rooms up to 14 days in advance. External guests must have a staff sponsor. Bookings are subject to room capacity.\n\nApproved revision — effective 1 July:\nStaff may book rooms up to 21 days in advance. Guest sponsorship and capacity limits remain unchanged. Bookings already made are not cancelled by this revision.\n\nDraft FAQ from facilities:\nWe're considering extending room availability to weekends and allowing some external guests to book directly. Neither proposal has been approved. The FAQ is for internal discussion only.\n\nCould you write the staff notice with separate sections for what's changing, what's staying the same and what's still under discussion?",
+  "skill": "# Synthesize documents\n\n## Purpose\n\nDocument synthesis involves bringing together information from one or more sources in a way that answers the user's question and makes relationships between findings visible. The aim is to produce a faithful account of the material, not simply to repeat each document or introduce information from unrelated sources.\n\n## Establish the scope\n\nIdentify the question, intended audience, supplied documents and expected deliverable. Review the relevant source material, including definitions, findings, methods, limitations and contextual details that are necessary for the request. Keep track of which source supports each claim. If a requested source is unavailable or incomplete, explain the resulting limitation rather than assuming what it contains. Use external information only when the user requests or authorizes it, and distinguish it from the supplied material.\n\n## Organize and synthesize the evidence\n\nIdentify the main concepts and claims in the documents. Consider how the sources relate to one another and organize the response in a way that addresses the question. A thematic organization is often useful when different documents discuss similar topics, while a source-by-source organization may be preferable when the request calls for individual summaries. When comparing sources, identify meaningful agreements, differences and contradictions, and consider differences in methods, populations, definitions or assumptions when they explain the findings. Do not force agreement when sources conflict.\n\nPreserve important qualifications, units and numerical results. Distinguish findings reported by the sources from interpretations or implications derived from them. Support material claims with source identifiers and locations where available, and do not fabricate citations. Use the level of detail appropriate to the user's question. Available reading or search tools can be used to locate relevant passages. If targeted retrieval does not provide sufficient evidence, inspect the broader relevant source material.\n\n## Present the synthesis\n\nFollow the format requested by the user. In the absence of specific formatting requirements, use clear headings for the main concepts, explain the important findings, and include a concluding synthesis of the relationships between sources when relevant. Tables may be useful for direct comparisons. Ensure that the response addresses every requested topic, reflects significant limitations and preserves the meaning of the underlying material. Do not repeat overlapping findings unnecessarily, although relevant source-specific distinctions should remain visible.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:08:36.317751+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:08:36.318841+00:00",
+      "status": "succeeded",
+      "latency_seconds": 6.083948874962516,
+      "operational_gwp_kgco2e": {
+        "min": 2.3424471871144045e-05,
+        "max": 6.302135456660906e-05
+      }
+    }
+  ],
+  "duration_seconds": 6.083948874962516,
+  "output_text": "**Subject: Room-booking policy update, effective 1 July**\n\nDear colleagues,\n\nFrom **1 July**, staff can book meeting rooms up to **21 days** in advance, up from 14 days.\n\n**What's changing**\n\n- **Booking window:** Staff may book rooms up to 21 days in advance (previously 14 days).\n- **Existing bookings:** Bookings already made will not be cancelled as a result of this change.\n\n**What's staying the same**\n\n- **External guests:** Guests must still have a staff sponsor.\n- **Room capacity:** Bookings remain subject to room capacity limits.\n\n**[Optional: Under discussion]**\n\n*Facilities is reviewing other possible room-booking changes. No decisions have been made, and nothing in this section takes effect unless it is formally announced.*\n\nIf you have questions about this update, please contact [HR contact / email].\n\nKind regards,\n[Name]\n[Title], HR\n\n---\n\n**Notes before sending**\n\n- **Under-discussion section:** The facilities FAQ is marked for internal discussion only. Mentioning its proposals (weekend availability and direct external guest bookings) in a staff-wide notice could breach that restriction and create expectations about changes that may never happen. I've kept this section generic and bracketed it. I recommend removing it unless facilities and HR explicitly agree to share it.\n- **Source check:** Everything in the \"changing\" and \"staying the same\" sections comes from the approved revision and current policy. Nothing from the draft FAQ appears as a decision.\n- **Open question:** The approved revision doesn't say how the 21-day window applies to bookings made under the old rules, beyond confirming that existing bookings aren't cancelled. If staff are likely to ask, HR should confirm the answer before sending.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoHYTrzE4pzdySAJD1qR",
+  "finish_reason": "end_turn",
+  "input_tokens": 1015,
+  "output_tokens": 1124,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 1015,
+    "output_tokens": 1124,
+    "output_tokens_details": {
+      "thinking_tokens": 547
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 6.093775200609793e-05,
+        "max": 0.00016394733237931595
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 2.4412239381397025e-05,
+        "max": 6.499688958711502e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 6.133242364484271e-11,
+        "max": 1.268110259752651e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.000602889010721942,
+        "max": 0.0016133867233958901
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00019813093834343028,
+        "max": 0.0006571690757513402
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 6.093775200609793e-05,
+          "max": 0.00016394733237931595
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.3424471871144045e-05,
+          "max": 6.302135456660906e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 6.0054154602009515e-12,
+          "max": 1.6157009605981587e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0005903893165358792,
+          "max": 0.0015883873350237645
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00019813093834343028,
+          "max": 0.0006571690757513402
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 9.877675102529793e-07,
+          "max": 1.9755350205059586e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 5.532700818464176e-11,
+          "max": 1.1065401636928352e-10
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.2499694186062815e-05,
+          "max": 2.499938837212563e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "9f9c5d00-76cd-5e11-9094-c9c225794db9",
+    "task_id": "main-policy-delta",
+    "model": "claude-haiku-5-5",
+    "skill": "synthesize_documents",
+    "condition": "standard",
+    "pair_id": "main-policy-delta/claude-haiku-5-5/1",
+    "repetition": 1,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 6.083948874962516,
+  "operational_gwp_kgco2e": {
+    "min": 2.3424471871144045e-05,
+    "max": 6.302135456660906e-05
+  },
+  "missing_emissions_estimate": false
+}

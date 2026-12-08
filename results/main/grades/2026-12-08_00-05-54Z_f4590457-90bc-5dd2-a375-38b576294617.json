@@ -1,0 +1,14 @@
+{
+  "run_id": "f4590457-90bc-5dd2-a375-38b576294617",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-35-28Z_38c9492b-f8da-5153-9478-92b4799b7254.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.5,
+  "requirements": 1,
+  "correctness": 1,
+  "quality": 1,
+  "reason": "Follows the three-bullet format and covers PO-218, conflicting dates/halls, Hall B's receiving window, and Hall C's unbooked slot. While it notes lamps vs. cartons parenthetically, it still groups them as '40 items' under consistent facts, fails to mention that the carrier's manifest does not identify carton contents, omits verifying the contents in the final bullet, and does not explicitly attribute the Hall B/C constraints to venue operations."
+}

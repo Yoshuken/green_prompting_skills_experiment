@@ -1,0 +1,14 @@
+{
+  "run_id": "7e8529e7-9fa8-5a8f-b7cd-f2bf6d51bbb5",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-45-12Z_d6c3eccf-a969-51e7-b03e-68fd6ab58dd6.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all acceptance criteria clearly and concisely: explains the trigger, exact lowercase spelling, optional extra columns, provides a corrected CSV example, gives clear steps before retrying, and reassures the user that no partial records were imported."
+}

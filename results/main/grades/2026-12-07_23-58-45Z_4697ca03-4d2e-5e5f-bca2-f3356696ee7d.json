@@ -1,0 +1,14 @@
+{
+  "run_id": "4697ca03-4d2e-5e5f-bca2-f3356696ee7d",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-28-18Z_abd06377-4c3f-5fce-b493-a455195b7633.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response A clearly distinguishes the next_cursor response field from the cursor query parameter, shows both GET /events?limit=10 and GET /events?limit=10&cursor=abc, and explains repeating until next_cursor is null. However, it omits the default value (20) and valid range (1-50) for limit, and does not explicitly explain the items field in the text."
+}

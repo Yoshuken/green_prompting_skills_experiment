@@ -1,0 +1,14 @@
+{
+  "run_id": "e180b717-57ed-5f5d-874e-87d0d23206c5",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-38-55Z_12a3a1f2-829d-5b35-8731-593765fd88a4.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all essential requirements in a scannable, concise format suited for a busy queue, clearly distinguishing observations from root cause and prioritizing the 90-day retest and request ID capture. Slightly less specific than ideal on the 08:10–08:25 queue delay window and that the queue delay's own cause is unknown, but still conveys the necessary context accurately."
+}

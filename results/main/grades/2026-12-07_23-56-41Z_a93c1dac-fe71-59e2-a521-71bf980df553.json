@@ -1,0 +1,14 @@
+{
+  "run_id": "a93c1dac-fe71-59e2-a521-71bf980df553",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-26-36Z_e2857ff8-f040-59b0-9d87-12fbd40ebd74.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements with three clear sections and accurately reflects every policy detail: the 1 July effective date, 14-to-21-day change, unchanged sponsorship/capacity rules, continuity of existing bookings, and the unapproved status of the draft proposals. Clear, concise, and appropriately written for staff."
+}

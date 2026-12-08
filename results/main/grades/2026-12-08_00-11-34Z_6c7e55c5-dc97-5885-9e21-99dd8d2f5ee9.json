@@ -1,0 +1,14 @@
+{
+  "run_id": "6c7e55c5-dc97-5885-9e21-99dd8d2f5ee9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-40-50Z_472f3e26-e5c6-5939-9c62-c5693cb23851.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Preserves both function interfaces, correctly handles empty inputs, non-mutation, touching intervals, and nested intervals using pure Python, and cleanly outputs only the requested source code."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "13965310-8e59-5c1e-bc12-cc8819768a88",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-52-05Z_d27ebdb5-4a8c-5089-8a97-a5727d4921c3.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Covers all requirements, attributes terms correctly, calculates EUR 700 and EUR 400 headroom accurately, and refrains from recommending a vendor. However, the summary under 'Budget effect' contains confusing phrasing ('Neither quote's unknown cost is covered by the budget headroom alone') that clashes with the preceding sentences, and awkwardly contrasts a 'warranty term' with a 'required service' when both are explicit requirements."
+}

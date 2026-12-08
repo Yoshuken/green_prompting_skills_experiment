@@ -1,0 +1,14 @@
+{
+  "run_id": "c36d7301-0d28-5351-843e-931579e846cc",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-45-44Z_1a7b69b3-ab0f-5078-a08d-482982bb82ef.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "The implementation is functionally identical to Response A, achieving O(N) single-pass aggregation while preserving signatures, dict type, first-seen ordering, and handling of negative/zero totals with clean PEP 8 spacing. However, wrapping the code in markdown fences slightly deviates from the instruction to return Python source only."
+}

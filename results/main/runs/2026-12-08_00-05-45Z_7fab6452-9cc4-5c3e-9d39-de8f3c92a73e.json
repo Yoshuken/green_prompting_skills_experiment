@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "7fab6452-9cc4-5c3e-9d39-de8f3c92a73e",
+  "task": "main-release-note",
+  "input_text": "We're putting together the customer-facing release notes for version 2.4. One fix is particularly relevant to analysts who use account IDs: CSV exports were dropping leading zeros in text columns, which made some identifiers unusable.\n\nFrom the release ticket:\n- Version 2.4 preserves leading zeros in text columns during CSV export.\n- Numeric columns are unchanged.\n- Previously exported files are not updated automatically.\n- Users who need corrected files must export the data again.\n\nCan you turn that into a short release note that makes the improvement and any action customers need to take clear? It's going in a small changelog entry, so keep it under 80 words.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:05:45.674114+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:05:45.675345+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.5026110420003533,
+      "operational_gwp_kgco2e": {
+        "min": 5.385088396571294e-06,
+        "max": 5.816269801391747e-06
+      }
+    }
+  ],
+  "duration_seconds": 1.5026110420003533,
+  "output_text": "CSV exports now preserve leading zeros in text columns, keeping identifiers such as account IDs usable. Numeric columns are unchanged. Previously exported files aren’t updated automatically; re-export your data to get corrected files.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-Esd0DpSbK3mUJKlEc0HhbavvUf1pB",
+  "finish_reason": "stop",
+  "input_tokens": 432,
+  "output_tokens": 114,
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 432,
+    "total_tokens": 546,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 65,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.4009074913036665e-05,
+        "max": 1.513077471746032e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 5.870141578542116e-06,
+        "max": 6.301322983362569e-06
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.8549478802278308e-11,
+        "max": 2.866002231800426e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00014186362207986233,
+        "max": 0.00015273109846504045
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 5.052045988972036e-05,
+        "max": 5.4565608504419904e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.4009074913036665e-05,
+          "max": 1.513077471746032e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.385088396571294e-06,
+          "max": 5.816269801391747e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.3805943326797635e-12,
+          "max": 1.4911378484057146e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00013572552138746443,
+          "max": 0.00014659299777264255
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 5.052045988972036e-05,
+          "max": 5.4565608504419904e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 4.850531819708219e-07,
+          "max": 4.850531819708219e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.7168884469598544e-11,
+          "max": 2.7168884469598544e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 6.138100692397889e-06,
+          "max": 6.138100692397889e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "7fab6452-9cc4-5c3e-9d39-de8f3c92a73e",
+    "task_id": "main-release-note",
+    "model": "gpt-6-luna",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-release-note/gpt-6-luna/5",
+    "repetition": 5,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.5026110420003533,
+  "operational_gwp_kgco2e": {
+    "min": 5.385088396571294e-06,
+    "max": 5.816269801391747e-06
+  },
+  "missing_emissions_estimate": false
+}

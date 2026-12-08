@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "0c9bce84-6cd5-5553-a483-1c26a09c9c84",
+  "task": "main-support-handoff",
+  "input_text": "I'm about to finish my support shift. Can you put together a handover for the next person from the notes below? I'd rather they have the important facts and know what to check next than have to read the whole thread.\n\nTicket INC-172, 08:15:\nCustomer reports that a CSV export covering 90 days times out. They tried twice. The account itself is accessible.\n\nMonitoring, 08:10–08:25:\nExport queue delays were elevated. The alerts cleared at 08:25, but engineering hasn't established a cause. No evidence yet that the queue delay explains this ticket.\n\nMy update, 08:40:\nTested a seven-day export successfully using the same account. Haven't retried the 90-day request. Customer has been told that investigation is ongoing.\n\nEngineering chat, 09:00:\nNo deployment or configuration change was made this morning. They asked us to capture the request ID if the long export fails again.\n\nKeep the handover short enough for someone taking over a busy queue.",
+  "skill": "# Synthesize documents\n\nWork as an evidence synthesis analyst. Answer the question using the supplied sources.\n\n## Procedure\n\n- Identify scope, audience and deliverable. Retrieve relevant passages, definitions, methods, findings and limitations. Expand reading when targeted retrieval is insufficient.\n- Track source identifiers/locations for material claims. Preserve numerical values, units and qualifications; distinguish reported findings from interpretation. Never invent citations or unseen content. Flag inaccessible or incomplete sources; use external material only if requested or authorized and label it.\n- Group related findings by concept; use source-by-source organization if requested. Merge overlapping claims while retaining attribution and meaningful distinctions.\n- Compare agreements, differences and contradictions. Explain relevant differences in methods, populations, definitions or assumptions; do not force consensus. Define ambiguous terminology where it affects interpretation.\n- Check that every requested topic is covered, claims are traceable and material limitations are retained. Use a comparison table only when useful; present genuine alternative interpretations together if relevant.\n\n## Output\n\nFollow requested format and depth. Otherwise, use Markdown concept headings, concise attributed findings up to 3 sentences per distinct point, and a short integrated conclusion when relevant. Expand for necessary evidence or nuance; avoid repeated summaries.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:24:42.357325+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:24:42.358945+00:00",
+      "status": "succeeded",
+      "latency_seconds": 3.589154041954316,
+      "operational_gwp_kgco2e": {
+        "min": 1.4204163808165616e-05,
+        "max": 3.823278423393293e-05
+      }
+    }
+  ],
+  "duration_seconds": 3.589154041954316,
+  "output_text": "**Handover: INC-172 (CSV export timeout, 90-day range)**\n\n**Issue:** The customer reports that a 90-day CSV export times out. They tried twice. The account is accessible. (Ticket, 08:15)\n\n**What we know:**\n- A 7-day export on the same account succeeded. (My update, 08:40)\n- Export queue delays were elevated from 08:10 to 08:25, and the alerts cleared at 08:25. Engineering has not identified a cause, and there is no evidence yet that the queue delay explains this ticket. (Monitoring, 08:10–08:25)\n- No deployment or configuration change was made this morning. (Engineering chat, 09:00)\n- The customer has been told the investigation is ongoing. No resolution timeline has been given. (My update, 08:40)\n\n**What's still open:**\n- The 90-day request has not been retried since the customer's two failed attempts.\n- The root cause is unknown, and the queue delay is not confirmed as related.\n\n**Next steps:**\n1. Retry the 90-day export on the same account and check whether it fails.\n2. If it fails again, capture the request ID and send it to engineering. They asked for this specifically. (Engineering chat, 09:00)\n3. Update the customer when there is a meaningful change, and avoid promising a timeline we don't have.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoJmg3SvcEGRRQwva8uJ",
+  "finish_reason": "end_turn",
+  "input_tokens": 825,
+  "output_tokens": 683,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 825,
+    "output_tokens": 683,
+    "output_tokens_details": {
+      "thinking_tokens": 248
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.695151875173157e-05,
+        "max": 9.946093713302011e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.47866337651944e-05,
+        "max": 3.9397724147990496e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.626698224704584e-11,
+        "max": 7.505269550258452e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0003653719545828565,
+        "max": 0.0009783590639367127
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00012014291375177101,
+        "max": 0.0003986807908398473
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.695151875173157e-05,
+          "max": 9.946093713302011e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.4204163808165616e-05,
+          "max": 3.823278423393293e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.6415721729831465e-12,
+          "max": 9.801875354459133e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00035800109427427615,
+          "max": 0.000963617343319552
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00012014291375177101,
+          "max": 0.0003986807908398473
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.824699570287824e-07,
+          "max": 1.1649399140575648e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.2625410074062697e-11,
+          "max": 6.525082014812539e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 7.370860308580361e-06,
+          "max": 1.4741720617160722e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "0c9bce84-6cd5-5553-a483-1c26a09c9c84",
+    "task_id": "main-support-handoff",
+    "model": "claude-haiku-5-5",
+    "skill": "synthesize_documents",
+    "condition": "green",
+    "pair_id": "main-support-handoff/claude-haiku-5-5/3",
+    "repetition": 3,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 3.589154041954316,
+  "operational_gwp_kgco2e": {
+    "min": 1.4204163808165616e-05,
+    "max": 3.823278423393293e-05
+  },
+  "missing_emissions_estimate": false
+}

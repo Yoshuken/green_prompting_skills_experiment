@@ -1,0 +1,14 @@
+{
+  "run_id": "8f464a7f-e11e-576a-bb2e-ce1c19465cef",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-52-13Z_ebb3969c-db48-5524-9fad-34e845b7099a.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all acceptance criteria and rubric requirements. Clearly distinguishes completed internal preparation from pending reviews and public delivery, keeps the two-week estimate conditional, and presents concise, funder-appropriate bullets ready to send to a grant officer."
+}

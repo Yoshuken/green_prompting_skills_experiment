@@ -1,0 +1,14 @@
+{
+  "run_id": "68fedefb-4f4a-5063-9515-0ac794250ae9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-44-35Z_9c26df91-657a-5ae0-9106-65bc66443260.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Provides a clear numbered walkthrough using all four documented commands in the correct dependency order, explicitly instructs stopping and re-checking if `vault check` fails, and uses the printed snapshot ID with `vault show` to verify backed-up files. Avoids unsupported flags and clearly distinguishes pre-save configuration validation from post-save file verification."
+}

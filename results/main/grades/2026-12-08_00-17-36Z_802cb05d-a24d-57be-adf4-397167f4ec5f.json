@@ -1,0 +1,14 @@
+{
+  "run_id": "802cb05d-a24d-57be-adf4-397167f4ec5f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-46-44Z_a6898101-e70b-5fad-bb01-905fb3ae4678.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response B fulfills all requirements and acceptance criteria. It explicitly documents the `limit` default (20) and valid range (1–50), explains `items` and `next_cursor`, distinguishes the `next_cursor` response field from the `cursor` query parameter, provides the two requested examples with `limit=10` and `cursor=abc`, and demonstrates looping until `next_cursor` is `null` without fabricating undocumented fields or headers."
+}

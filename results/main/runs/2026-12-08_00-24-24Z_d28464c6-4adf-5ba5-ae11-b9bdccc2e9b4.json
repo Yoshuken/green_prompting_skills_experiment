@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "d28464c6-4adf-5ba5-ae11-b9bdccc2e9b4",
+  "task": "main-handling-times",
+  "input_text": "We're reviewing how long the support team takes to close tickets. Can you work out the median handling time and how many closed tickets missed our 20-minute target? Anything over 20 minutes is a breach. Some old tickets have no recorded duration, and tickets that are still open aren't part of this report.\n\nticket,status,handling_minutes\nS01,closed,18\nS02,closed,\nS03,closed,7\nS04,closed,42\nS05,closed,13\nS06,closed,9\nS07,closed,23\nS08,open,31\nS09,closed,20\nS10,closed,55\nS11,closed,0\nS12,open,\nS13,closed,16\n\nFor our weekly metrics upload, give me a JSON object with valid_count, median_minutes, breach_count and breach_pct (one decimal place). A recorded zero is valid.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Data analysis\n\nAnalyze as a data analyst. Answer the requested questions using the supplied data.\n\n## Procedure\n\n- Identify the requested metrics, relevant variables, population, period, filters and units. Inspect data types and quality issues that could affect the results.\n- Preserve source data; use derived data when transformations are required. Disclose material transformations, exclusions and justified assumptions. Never invent observations.\n- Use the simplest sufficient method: totals/means for summaries, grouped aggregation for comparisons, time aggregation for trends. Use advanced statistics only if required. Use available computation tools for reliable calculations; if a method fails, use a simpler valid alternative when possible.\n- Verify denominators, baselines, units, aggregation and the effects of missing or duplicate values against the data. Use precise metric names; define ambiguous terms when needed.\n- Distinguish association from causation. State material limitations. Compare methods only when the task benefits from a choice; present relevant alternatives together.\n\n## Output\n\nFollow the requested format and detail. Otherwise provide a metrics table, followed by up to 3 sentences per material finding; include necessary methods, calculations, assumptions and limitations without repeating the table. Cover every requested question. All values and conclusions must be traceable to the data.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:24:24.770883+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:24:24.771944+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.5057287500239909,
+      "operational_gwp_kgco2e": {
+        "min": 7.98816918233131e-06,
+        "max": 8.668981926784656e-06
+      }
+    }
+  ],
+  "duration_seconds": 1.5057287500239909,
+  "output_text": "{\"valid_count\":10,\"median_minutes\":17,\"breach_count\":3,\"breach_pct\":30.0}",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EsdIHBAue0Xd5F2ZQPybbKqSogvnZ",
+  "finish_reason": "stop",
+  "input_tokens": 504,
+  "output_tokens": 180,
+  "usage": {
+    "completion_tokens": 180,
+    "prompt_tokens": 504,
+    "total_tokens": 684,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 146,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.078087716527396e-05,
+        "max": 2.2551982119627094e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 8.475143710323675e-06,
+        "max": 9.15595645477702e-06
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.9324458686827996e-11,
+        "max": 2.94990010800795e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00020749586467465897,
+        "max": 0.0002246550379144139
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 7.494138462522197e-05,
+        "max": 8.132846138527388e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.078087716527396e-05,
+          "max": 2.2551982119627094e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 7.98816918233131e-06,
+          "max": 8.668981926784656e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.0479554446377487e-12,
+          "max": 2.22249783788925e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00020133345032804023,
+          "max": 0.00021849262356779515
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 7.494138462522197e-05,
+          "max": 8.132846138527388e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 4.869745279923639e-07,
+          "max": 4.869745279923639e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.7276503242190246e-11,
+          "max": 2.7276503242190246e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 6.162414346618742e-06,
+          "max": 6.162414346618742e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "d28464c6-4adf-5ba5-ae11-b9bdccc2e9b4",
+    "task_id": "main-handling-times",
+    "model": "gpt-6-luna",
+    "skill": "data_analysis",
+    "condition": "green",
+    "pair_id": "main-handling-times/gpt-6-luna/1",
+    "repetition": 1,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.5057287500239909,
+  "operational_gwp_kgco2e": {
+    "min": 7.98816918233131e-06,
+    "max": 8.668981926784656e-06
+  },
+  "missing_emissions_estimate": false
+}

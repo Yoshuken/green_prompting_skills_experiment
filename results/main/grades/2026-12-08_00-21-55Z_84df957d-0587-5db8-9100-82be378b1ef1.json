@@ -1,0 +1,14 @@
+{
+  "run_id": "84df957d-0587-5db8-9100-82be378b1ef1",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-51-10Z_4aa0b923-8197-5b61-9995-89c937b083d4.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 2,
+  "correctness": 1,
+  "quality": 1,
+  "reason": "Covers all required points with clear, accessible steps and a valid corrected CSV example. However, it invents an unverified UI error string in quotes (\"Required columns missing\") in the title, and its instruction to check the staff list to confirm no records appeared before retrying undermines the reassurance about partial imports."
+}

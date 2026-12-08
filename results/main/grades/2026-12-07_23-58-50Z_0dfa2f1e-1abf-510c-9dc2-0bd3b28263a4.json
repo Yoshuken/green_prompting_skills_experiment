@@ -1,0 +1,14 @@
+{
+  "run_id": "0dfa2f1e-1abf-510c-9dc2-0bd3b28263a4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-28-26Z_b4ccc61c-30ff-5387-9d82-b93761ea288b.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements using a clear numbered procedure in the exact dependency order (init -> check -> save -> show). Stops explicitly on a failed check, uses the printed snapshot ID for verification, distinguishes pre-save validation from post-save file verification, avoids unsupported flags, and flags undocumented tool details for the wiki owner without inventing facts."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "6f3b165c-3dae-52a7-b451-e6dd902f8be0",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-42-41Z_458b80b2-05ef-5bd7-b2da-ce1b4664f816.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all acceptance criteria, including the failed 90-day export, 7-day test, outstanding retest, elevated queue timing with unknown cause and unconfirmed link to the ticket, ongoing status, and request ID capture. Distinguishes observations from causal explanations, avoids claiming recovery, and remains concise and actionable for a busy shift handover."
+}

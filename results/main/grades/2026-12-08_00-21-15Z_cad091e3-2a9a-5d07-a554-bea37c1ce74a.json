@@ -1,0 +1,14 @@
+{
+  "run_id": "cad091e3-2a9a-5d07-a554-bea37c1ce74a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-50-44Z_44c67f4f-8110-56ca-b20c-8ed4eaa5a144.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements accurately without inventing unverified UI text or making unsupported claims about data validation. The guidance is accessible, well-structured, includes a usable CSV header, and clearly reassures users about the import state (with only a minor inclusion of an internal editor's note at the end)."
+}

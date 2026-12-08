@@ -1,0 +1,14 @@
+{
+  "run_id": "c21fba4d-7cbe-5181-8509-1613966dcfa6",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-31-27Z_7a9bf055-8589-59b2-9c08-6ebf6d5f1c0c.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Correctly fixes all three bugs in merge_ranges and preserves total_downtime, handling unsorted, touching, nested, disjoint, and empty inputs without mutating the input list. However, it wraps the code in Markdown with explanations and extra test functions rather than returning plain Python source as requested."
+}

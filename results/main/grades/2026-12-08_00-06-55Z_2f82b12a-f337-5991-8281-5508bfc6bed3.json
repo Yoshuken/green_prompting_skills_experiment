@@ -1,0 +1,14 @@
+{
+  "run_id": "2f82b12a-f337-5991-8281-5508bfc6bed3",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-36-26Z_b40bc8cc-65a7-52d7-87ec-717cf78ccb2b.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all required details accurately and preserves the 08:10-08:25 window in the citation, though it implies rather than explicitly states that the 90-day retest has not been attempted yet. Well-structured and concise for a busy shift, with only a minor organizational flaw in placing the 'no deployments/changes' context inside the Next Steps bullet."
+}

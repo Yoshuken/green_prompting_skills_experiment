@@ -1,0 +1,14 @@
+{
+  "run_id": "7a7026b5-0c44-540c-a959-ba316d0f7243",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-41-58Z_980f7cf6-a0b7-5a12-9c0e-139fa39141a0.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers every required detail from the acceptance criteria and clearly answers all parts of the user's question in a cohesive, paste-ready brief. Accurately attributes QA findings and cleanly separates readiness, planned demonstrations, and pending approval decisions."
+}

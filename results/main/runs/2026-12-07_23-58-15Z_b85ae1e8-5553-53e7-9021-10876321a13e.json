@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "b85ae1e8-5553-53e7-9021-10876321a13e",
+  "task": "main-meeting-actions",
+  "input_text": "Can you turn these meeting notes into action items for our project tracker? I only want things people actually committed to, not suggestions we still need to discuss.\n\nTuesday planning meeting\nMira suggested replacing the map on the visitor page. No decision was made.\nTao will publish the agenda by Friday. Everyone agreed.\nNia will reserve Room 4. We didn't settle on a deadline.\nLeo offered to contact the venue if we decide to move the event, but we're keeping the current venue for now.\nAgreed: Mira will send the accessibility checklist by Monday.\nThe map proposal remains open for the next meeting.\nAgreed: Tao will update the attendee list. No due date was assigned.\n\nPlease return a JSON array in meeting order with owner, action and due. For action, use the actual wording after \"will\" without the deadline. Keep the written deadline (e.g. Friday), or null if none was agreed.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Structured extraction\n\nExtract as a data extraction specialist. Return source-grounded records, not generated facts.\n\n## Procedure\n\n- Read the requested schema: field names, meanings, types, required/optional fields, nesting and record cardinality. If absent, use requested fields; one record = object, multiple = array of objects.\n- Match each field to source evidence and the correct record. Preserve distinct records and all in-scope records. Do not invent values, merge entities or resolve contradictions without evidence.\n- Apply specified date, unit, category and type conversions; otherwise preserve source values where possible. Resolve ambiguous terms from context; express uncertainty only in a schema-compatible way.\n- Use the requested missing-value convention; otherwise use JSON `null` for missing or unresolved fields. Include provenance only if requested or allowed by the schema.\n- Prefer direct extraction or deterministic parsing for regular data; use contextual interpretation for irregular text or as a fallback if parsing fails. Use available tools when needed for parsing or validation.\n- Verify field coverage, record count, source fidelity, data types and format validity.\n\n## Output\n\nReturn exactly the requested format and fields. Default: valid JSON only, object or array as appropriate. No extra keys, commentary or code fences unless requested. Do not offer alternatives for a determinate extraction.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T23:58:15.671206+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T23:58:15.672912+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.815302624949254,
+      "operational_gwp_kgco2e": {
+        "min": 1.0212954832716382e-05,
+        "max": 1.109044681445625e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.815302624949254,
+  "output_text": "[\n  {\n    \"owner\": \"Tao\",\n    \"action\": \"publish the agenda\",\n    \"due\": \"Friday\"\n  },\n  {\n    \"owner\": \"Nia\",\n    \"action\": \"reserve Room 4\",\n    \"due\": null\n  },\n  {\n    \"owner\": \"Mira\",\n    \"action\": \"send the accessibility checklist\",\n    \"due\": \"Monday\"\n  },\n  {\n    \"owner\": \"Tao\",\n    \"action\": \"update the attendee list\",\n    \"due\": null\n  }\n]",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EscsxfTpS34eMqPiNob6lfso2yd4p",
+  "finish_reason": "stop",
+  "input_tokens": 514,
+  "output_tokens": 232,
+  "usage": {
+    "completion_tokens": 232,
+    "prompt_tokens": 514,
+    "total_tokens": 746,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 108,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.6568560959199746e-05,
+        "max": 2.8851318455921568e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.0795677407582924e-05,
+        "max": 1.1673169389322793e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.5257891431522645e-11,
+        "max": 3.548285718282458e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0002647809030556198,
+        "max": 0.0002868971707868595
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 9.58133157684634e-05,
+        "max": 0.00010404554803697475
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.6568560959199746e-05,
+          "max": 2.8851318455921568e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.0212954832716382e-05,
+          "max": 1.109044681445625e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.6183316825291352e-12,
+          "max": 2.8432974338310706e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0002574068459971108,
+          "max": 0.0002795231137283505
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 9.58133157684634e-05,
+          "max": 0.00010404554803697475
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.827225748665417e-07,
+          "max": 5.827225748665417e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.263955974899351e-11,
+          "max": 3.263955974899351e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 7.374057058509023e-06,
+          "max": 7.374057058509023e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "b85ae1e8-5553-53e7-9021-10876321a13e",
+    "task_id": "main-meeting-actions",
+    "model": "gpt-6-luna",
+    "skill": "structured_extraction",
+    "condition": "green",
+    "pair_id": "main-meeting-actions/gpt-6-luna/5",
+    "repetition": 5,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.815302624949254,
+  "operational_gwp_kgco2e": {
+    "min": 1.0212954832716382e-05,
+    "max": 1.109044681445625e-05
+  },
+  "missing_emissions_estimate": false
+}

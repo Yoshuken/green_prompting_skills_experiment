@@ -1,0 +1,14 @@
+{
+  "run_id": "0f64164d-bd40-5092-9afb-eafbca898e1c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-39-29Z_0ad3158f-1d77-51f4-a8a3-5aefd5d7fc5a.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all required details: both deliverables, completed dataset cleaning vs. blocked public release due to pending consent review, internal-review status and unset release date for the methods note, and the September deadline with no submitted or approved extension. Estimates are properly hedged, and the tone is well-suited for a grant officer ('your written approval', first-person framing)."
+}

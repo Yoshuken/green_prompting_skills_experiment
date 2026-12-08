@@ -1,0 +1,14 @@
+{
+  "run_id": "f9b884ca-08f2-5dff-8be6-adb9a33cc592",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-39-04Z_56bda7fb-4cce-5cbd-a279-f2780c7945ff.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfils all requirements accurately: distinguishes completed internal preparation from blocked public delivery, highlights the pending consent review and conditional feedback estimate, states the methods note's internal-review status and unset release date, and confirms the September deadline remains unchanged with no extension requested or approved. Appropriately adapts the tone directly for the grant officer ('your written approval') and provides concise, well-framed bullets."
+}

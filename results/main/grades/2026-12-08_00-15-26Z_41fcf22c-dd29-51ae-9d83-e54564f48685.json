@@ -1,0 +1,14 @@
+{
+  "run_id": "41fcf22c-dd29-51ae-9d83-e54564f48685",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-44-43Z_92a5e606-da12-5b0e-aa2b-b8628aff5862.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements in three bullets, accurately attributes facts to the purchase order, carrier email, and venue operations, avoids equating 40 cartons with 40 lamps, and provides actionable verification steps while preserving all constraints (Hall B before noon, Hall C unbooked slot/new arrangement for late delivery, installation gap). Minor awkwardness in noting that the venue's own statements agree with each other and placing the unaddressed installation detail under conflicts, but overall strong execution."
+}

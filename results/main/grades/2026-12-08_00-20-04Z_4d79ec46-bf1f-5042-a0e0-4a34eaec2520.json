@@ -1,0 +1,14 @@
+{
+  "run_id": "4d79ec46-bf1f-5042-a0e0-4a34eaec2520",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-19Z_78b61de5-264e-50e6-ae7b-8e7c38088696.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Preserves the exact function signature, handles arbitrary iterables (including generators) lazily, correctly treats only None as missing (preserving 0, False, and empty strings), returns the supplied default on empty or all-None iterables, and returns only clean Python source."
+}

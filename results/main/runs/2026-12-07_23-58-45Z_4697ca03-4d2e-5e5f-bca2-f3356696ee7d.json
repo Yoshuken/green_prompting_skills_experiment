@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "4697ca03-4d2e-5e5f-bca2-f3356696ee7d",
+  "task": "main-pagination-guide",
+  "input_text": "We're writing a quick start for developers integrating with our events API. Someone recently used page numbers to fetch more results, so I want an example that makes cursor-based pagination clear.\n\nCurrent API contract:\nGET /events accepts limit (default 20, valid range 1–50).\nResponses contain items and next_cursor.\nWhen next_cursor is not null, send its value in the next request using the cursor query parameter.\nWhen next_cursor is null, there are no more pages.\n\nCould you explain how to fetch all pages and show the first two requests with limit=10? Assume the first response gives next_cursor=\"abc\". We don't have any other response fields or required headers documented for this example.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T23:58:45.525070+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T23:58:45.526467+00:00",
+      "status": "succeeded",
+      "latency_seconds": 2.2386077500414103,
+      "operational_gwp_kgco2e": {
+        "min": 1.5136178694713925e-05,
+        "max": 0.00010363264944855067
+      }
+    }
+  ],
+  "duration_seconds": 2.2386077500414103,
+  "output_text": "## Understanding Cursor-Based Pagination\n\nCursor-based pagination provides a reliable method for traversing large datasets in an API. Unlike offset-based pagination (which uses page numbers), cursor pagination uses an opaque string identifier—the `next_cursor`—to point to a specific item in the dataset. This approach prevents data duplication or skipped records when items are added or removed concurrently between requests.\n\nTo fetch all pages, initiate a request and inspect the response for the `next_cursor` field. If `next_cursor` contains a value, pass that exact string into the subsequent request using the `cursor` query parameter. Continue this cycle until the API returns a `next_cursor` value of `null`, which indicates that the end of the dataset has been reached.\n\nThis mechanism has a limitation: you cannot jump directly to an arbitrary page (such as page 5). You must traverse the dataset sequentially from the beginning, following each cursor to the next.\n\n## Example: Fetching Events with Cursors\n\nThe following example demonstrates how to make the first two requests to the `GET /events` endpoint using a `limit` of `10`.\n\n### Request 1: Initial Fetch\nTo start, request the first page of events without a cursor parameter.\n\n```http\nGET /events?limit=10 HTTP/1.1\nHost: api.example.com\n```\n\n### Response 1: Receiving the First Cursor\nThe API returns the first 10 items and provides a `next_cursor` value of `\"abc\"` for the next page.\n\n```json\n{\n  \"items\": [\n    { \"id\": \"evt_1\", \"name\": \"Event 1\" },\n    { \"id\": \"evt_2\", \"name\": \"Event 2\" }\n    // ... items 3 through 10\n  ],\n  \"next_cursor\": \"abc\"\n}\n```\n\n### Request 2: Fetching the Next Page\nBecause `next_cursor` is not `null`, make the second request by passing the cursor value (`abc`) into the `cursor` query parameter.\n\n```http\nGET /events?limit=10&cursor=abc HTTP/1.1\nHost: api.example.com\n```\n\n### Response 2: Continuing or Ending Pagination\nThe API returns the next batch of items. Repeat this pattern, passing the new `next_cursor` value into subsequent requests, until the API returns `next_cursor: null`.\n\n```json\n{\n  \"items\": [\n    { \"id\": \"evt_11\", \"name\": \"Event 11\" },\n    { \"id\": \"evt_12\", \"name\": \"Event 12\" }\n    // ... subsequent items\n  ],\n  \"next_cursor\": \"def\"\n}\n```",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "NUgXa_auNuvr7M8PqqCHwAw",
+  "finish_reason": "STOP",
+  "input_tokens": 460,
+  "output_tokens": 602,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 602,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 460,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 460
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 1062,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.937611523078544e-05,
+        "max": 0.0002695958622490912
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.5496837223372483e-05,
+        "max": 0.0001050752835631849
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.4081785341130712e-11,
+        "max": 1.0737374896519516e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0003860555045846924,
+        "max": 0.0026302083509450983
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00015941868199650328,
+        "max": 0.001091489517936472
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.937611523078544e-05,
+          "max": 0.0002695958622490912
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.5136178694713925e-05,
+          "max": 0.00010363264944855067
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.880516155993905e-12,
+          "max": 2.656867222464794e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00038149155480194166,
+          "max": 0.002611952551814095
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00015941868199650328,
+          "max": 0.001091489517936472
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.6065852865855653e-07,
+          "max": 1.4426341146342261e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.0201269185136806e-11,
+          "max": 8.080507674054723e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 4.563949782750745e-06,
+          "max": 1.825579913100298e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "4697ca03-4d2e-5e5f-bca2-f3356696ee7d",
+    "task_id": "main-pagination-guide",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-pagination-guide/gemini-3.5-flash-lite/2",
+    "repetition": 2,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 2.2386077500414103,
+  "operational_gwp_kgco2e": {
+    "min": 1.5136178694713925e-05,
+    "max": 0.00010363264944855067
+  },
+  "missing_emissions_estimate": false
+}

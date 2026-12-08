@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "d5cba714-c947-5f7a-ab7c-43b7fc797256",
+  "task": "main-user-retention",
+  "input_text": "We're looking at whether users who were active in the first week are coming back. I pulled the active-user lists from our event logs, but some users appear more than once in a week because they opened the app several times.\n\nW1: u1, u2, u3, u4, u2, u7, u8\nW2: u2, u3, u5, u7, u2, u9\nW3: u1, u2, u5, u6, u7, u7, u10\n\nHow many distinct users were in the first-week cohort, and how many of those returned in week three? I'd also like to know which users were active in all three weeks.\n\nPlease give me JSON with cohort_size, active_again_w3, w3_retention_pct (rounded to the nearest integer) and active_all_weeks (sorted user IDs).\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Data analysis\n\n## Purpose\n\nThis skill provides a general process for analyzing a dataset and communicating the findings. A useful analysis is not just a collection of numbers; it connects the results to the question being investigated and makes clear how the available data supports the conclusions. The approach will depend on the kind of dataset and the requirements of the task.\n\n## Understand the data and the request\n\nRead the question and identify the variables, population, relevant time period, units, filters, and metrics involved. Inspect the available data, paying attention to column names, data types, missing values, duplicates, and unexpected values when they affect the analysis. Work from the supplied data and definitions. If a necessary definition is absent, use a reasonable assumption only when justified and identify it. Do not invent missing observations.\n\n## Perform the analysis\n\nPrepare the data as required for the question. Keep the original data unchanged, and make any transformations or exclusions in the working analysis explicit. Choose an appropriate method, taking into account the nature of the question. For example, totals and averages can be useful for summaries, grouped comparisons for differences between categories, and time-based aggregation for trends. More advanced statistical techniques may be appropriate when the question requires them. Use available computational tools when needed to obtain reliable calculations. If a method is unsuitable or fails, consider another appropriate method. Where alternatives are relevant to the question, explain how they differ.\n\nWhen calculating rates, percentages or changes, make sure that the denominator, units and comparison baseline are appropriate. Check the calculations against the underlying data and ensure that aggregation, missing values and duplicates have not distorted the results. Do not infer causation from a descriptive association. Report limitations that materially affect the interpretation.\n\n## Present the result\n\nFollow any requested format. In the absence of one, present the requested metrics in a suitable table and discuss the main findings, important assumptions and limitations. The explanation should be appropriate for the audience and provide sufficient context to understand the results. Include relevant calculations or methodology where they help the reader interpret or verify the findings. Ensure that each requested question is answered and that all reported numbers are supported by the data.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:06:35.389532+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:06:35.390549+00:00",
+      "status": "succeeded",
+      "latency_seconds": 0.5043648750288412,
+      "operational_gwp_kgco2e": {
+        "min": 1.726358120502697e-06,
+        "max": 1.1629358874369371e-05
+      }
+    }
+  ],
+  "duration_seconds": 0.5043648750288412,
+  "output_text": "{\n  \"cohort_size\": 7,\n  \"active_again_w3\": 4,\n  \"w3_retention_pct\": 57,\n  \"active_all_weeks\": [\n    \"u2\",\n    \"u7\"\n  ]\n}",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "C0oXa5yFIY2X3boPyejNwQw",
+  "finish_reason": "STOP",
+  "input_tokens": 659,
+  "output_tokens": 66,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 66,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 659,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 659
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 725,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 4.49104609912252e-06,
+        "max": 3.0253274907308458e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.8058215469431188e-06,
+        "max": 1.1947212580131059e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 4.893512064921681e-12,
+        "max": 2.0785138129527877e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 4.45166201704611e-05,
+        "max": 0.0002971281051868572
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 1.8182511040294117e-05,
+        "max": 0.0001224838251192002
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 4.49104609912252e-06,
+          "max": 3.0253274907308458e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.726358120502697e-06,
+          "max": 1.1629358874369371e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.425925930685244e-13,
+          "max": 2.981460242115249e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 4.3511051026738625e-05,
+          "max": 0.0002931058286119673
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 1.8182511040294117e-05,
+          "max": 0.0001224838251192002
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 7.946342644042185e-08,
+          "max": 3.178537057616874e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.450919471853157e-12,
+          "max": 1.7803677887412627e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.005569143722477e-06,
+          "max": 4.022276574889908e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "d5cba714-c947-5f7a-ab7c-43b7fc797256",
+    "task_id": "main-user-retention",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "data_analysis",
+    "condition": "standard",
+    "pair_id": "main-user-retention/gemini-3.5-flash-lite/4",
+    "repetition": 4,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 0.5043648750288412,
+  "operational_gwp_kgco2e": {
+    "min": 1.726358120502697e-06,
+    "max": 1.1629358874369371e-05
+  },
+  "missing_emissions_estimate": false
+}

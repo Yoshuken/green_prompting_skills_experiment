@@ -1,0 +1,14 @@
+{
+  "run_id": "ca4d4ad0-a14e-58b9-9309-67ae39e78061",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-48-54Z_d709cee5-6fa9-54c9-8c23-f9e1f0b8b8f2.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements with very clear formatting: explicitly notes the inclusive integer range (15 to 600), default (60 seconds), valid example (`sync_seconds = 120`), and lists both reasons (environment variable precedence and restart requirement) clearly without inventing commands."
+}

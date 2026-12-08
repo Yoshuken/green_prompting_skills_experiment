@@ -1,0 +1,14 @@
+{
+  "run_id": "dc6a1d88-c33f-5a41-a886-0420be3bc0bc",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-47-22Z_3bc06408-ec21-54ef-aff2-a8157c5b98de.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all acceptance criteria and directly structures the synthesis around the service lead's three questions with explicit source attributions. Accurately preserves all readiness and authorization distinctions, with only minor conversational preamble before the brief and slight repetition of the expansion vote."
+}

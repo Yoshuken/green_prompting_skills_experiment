@@ -1,0 +1,14 @@
+{
+  "run_id": "a129be3d-f4f6-5a45-bff1-35c4b92fe78c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-41-13Z_e7c7f2d5-7f3b-5530-b7a7-4aa159401172.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 1,
+  "quality": 2,
+  "reason": "Fulfills all requirements with a clear, usable developer reference and explicitly addresses that the export is queued and not yet ready. However, it makes a minor unsupported assumption by describing range_days as 'the last range_days days,' which is not stated in the API team's notes."
+}

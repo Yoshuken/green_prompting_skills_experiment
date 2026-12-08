@@ -1,0 +1,14 @@
+{
+  "run_id": "d5467db7-ac40-5f5f-a677-01d052905b1c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-28-06Z_0ca65fda-f64c-5a32-b784-fbca05fd12e3.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Accurately covers all deliverables, pending reviews, conditional timing, and the September deadline without overstating progress. However, the bullets use third-person internal framing ('The lab lead expects...', 'the team has discussed...') and include a closing advisory paragraph directed to the user rather than providing clean, ready-to-send funder-facing bullets."
+}

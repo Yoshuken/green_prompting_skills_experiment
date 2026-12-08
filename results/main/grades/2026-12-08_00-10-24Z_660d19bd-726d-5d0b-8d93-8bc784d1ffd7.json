@@ -1,0 +1,14 @@
+{
+  "run_id": "660d19bd-726d-5d0b-8d93-8bc784d1ffd7",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-39-59Z_116cd7c5-7ec3-5830-82dd-08b7793f290b.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully fulfills all requirements and acceptance criteria with clear developer-reference structure. Documents the endpoint, integer range constraints, example request body, HTTP 202 response (including the string type for job_id and an illustrative payload), HTTP 422, and explicitly clarifies that queuing does not mean the file is generated or ready, without inventing undocumented details."
+}

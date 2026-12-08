@@ -1,0 +1,14 @@
+{
+  "run_id": "49646c5f-4d43-5442-93e8-3eb2915fdc45",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-07_22-23-41Z_aceda495-0f61-5e05-b65b-0c084eeff1ba.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response A meets all requirements and acceptance criteria. It synthesizes the three updates into a ready-to-paste brief organized by decision relevance, clearly attributes sources, and avoids conflating training readiness, unverified fixes, or team interest with release readiness or authorization."
+}

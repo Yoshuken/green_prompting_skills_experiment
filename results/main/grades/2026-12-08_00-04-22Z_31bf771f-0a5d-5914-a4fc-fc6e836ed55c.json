@@ -1,0 +1,14 @@
+{
+  "run_id": "31bf771f-0a5d-5914-a4fc-fc6e836ed55c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-33-55Z_b0564631-8ff1-5494-bbfd-2e4611f677d5.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements: specifies the key, inclusive range (15 to 600), default (60), valid key = value example, and both reasons a file edit may not take effect without inventing a restart command or unspecified behavior."
+}

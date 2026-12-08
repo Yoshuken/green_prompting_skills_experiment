@@ -1,0 +1,14 @@
+{
+  "run_id": "dedc3c70-4146-512f-a836-9e75f7afad23",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-51-34Z_6dbb4f1d-6e7f-5c5e-8508-1789f42ca268.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements cleanly: explicitly notes the inclusive range (15 to 600, inclusive), default (60), valid key = value example, and uses a clear bulleted list to explain both reasons (environment variable precedence and restart requirement) without adding an undocumented restart command."
+}

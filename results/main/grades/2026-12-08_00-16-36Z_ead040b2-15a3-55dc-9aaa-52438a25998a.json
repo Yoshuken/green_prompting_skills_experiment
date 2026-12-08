@@ -1,0 +1,14 @@
+{
+  "run_id": "ead040b2-15a3-55dc-9aaa-52438a25998a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-45-56Z_fbe0e191-cd15-5987-95e0-65bb0cfeb91b.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements with high accuracy and clarity. Groups the conditional consent review timeline logically under the dataset bullet, avoids overstating progress, and presents a concise, professional update suitable for a grant officer."
+}

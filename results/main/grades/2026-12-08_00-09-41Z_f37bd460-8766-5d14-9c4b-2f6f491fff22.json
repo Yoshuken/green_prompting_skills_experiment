@@ -1,0 +1,14 @@
+{
+  "run_id": "f37bd460-8766-5d14-9c4b-2f6f491fff22",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-39-26Z_46f9fd93-2da1-5e67-b440-04ede7508d04.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Uses a numbered procedure with all four documented commands in the correct order, stops on a failed check, uses the printed snapshot ID for verification, avoids unsupported flags, and clearly separates configuration validation from snapshot content verification."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "304e5d65-5b8d-5288-97f5-e1fb0ec76463",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-40-26Z_bdd99237-e99e-5caf-aab6-f542c9ed1ed2.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements using a clear numbered procedure with the four commands in dependency order, explicitly stopping and re-checking on a failed configuration check, and using the printed snapshot ID to compare backed-up files against `./notes`. Avoids unsupported flags and clearly distinguishes pre-save configuration validation from post-save content verification, while flagging undocumented details for the wiki author."
+}

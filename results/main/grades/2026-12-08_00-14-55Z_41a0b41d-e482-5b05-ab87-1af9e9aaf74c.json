@@ -1,0 +1,14 @@
+{
+  "run_id": "41a0b41d-e482-5b05-ab87-1af9e9aaf74c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-44-22Z_bd2ac328-15cc-55f8-86a8-a68802526b05.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Provides the exact, correct Python implementation fixing all three issues (mutation, nested intervals, touching intervals), along with clear root-cause explanations and relevant regression test cases."
+}

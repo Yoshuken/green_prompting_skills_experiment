@@ -1,0 +1,14 @@
+{
+  "run_id": "8683940a-5c2d-599a-90c6-ce0de5fbf5dc",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-03Z_369968cc-dcef-525a-a4b6-a2d0f9be711c.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements, including the endpoint, inclusive integer range, valid JSON request body, 202 response with job_id, 422 invalid range response, and a clear warning that 202 means queued rather than ready for download. Avoids inventing undocumented details while concisely noting that the polling endpoint is not yet documented."
+}

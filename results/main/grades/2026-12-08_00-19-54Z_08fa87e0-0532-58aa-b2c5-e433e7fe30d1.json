@@ -1,0 +1,14 @@
+{
+  "run_id": "08fa87e0-0532-58aa-b2c5-e433e7fe30d1",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-10Z_3614b75c-a57c-5fe8-8e9a-ff5167b45379.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Covers all required elements in three bullets, preserves all constraints (Hall B before noon, unbooked Hall C slot, no installation service), and correctly avoids equating cartons with lamps. However, its categorization has a minor weakness: it places single-source details (assembly instructions and lack of installation service) under 'Consistent' and 'Conflicting' rather than putting the PO and venue alignment on Hall B / 8 May under 'Consistent'."
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "a0abbba0-5ed7-5691-b832-eae34b949a68",
+  "task": "main-export-endpoint",
+  "input_text": "I'm adding an entry to our developer docs for the new export endpoint. Could you draft it from the API team's notes? A few developers assumed the response meant the file was already generated, so please make that part clear.\n\nAPI team notes:\nPOST /exports\nJSON request: range_days is an integer from 1 to 30, inclusive.\nSuccess: HTTP 202 with a JSON object containing job_id (string). The export is queued for processing.\nInvalid range: HTTP 422.\nThe polling endpoint isn't documented yet.\n\nWe just need a short reference entry with an example request body that developers can use.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:13:20.959022+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:13:20.960320+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.9714045409346,
+      "operational_gwp_kgco2e": {
+        "min": 1.039336910623946e-05,
+        "max": 1.1278425674028811e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.9714045409346,
+  "output_text": "## Create an export\n\n`POST /exports` queues an export for processing. A successful response (`202 Accepted`) means the job was accepted—not that the export file is ready.\n\n**Request body (JSON)**\n\n```json\n{\n  \"range_days\": 7\n}\n```\n\n`range_days` must be an integer from 1 to 30, inclusive.\n\n**Responses**\n\n- `202 Accepted` — JSON object containing `job_id` (string). The export is queued for processing.\n- `422 Unprocessable Entity` — `range_days` is invalid.\n\nThe polling endpoint is not yet documented.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-Esd7ZKV8xUC2uFWvyaS52kmE8ieZj",
+  "finish_reason": "stop",
+  "input_tokens": 423,
+  "output_tokens": 234,
+  "usage": {
+    "completion_tokens": 234,
+    "prompt_tokens": 423,
+    "total_tokens": 657,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 101,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.7037900900727e-05,
+        "max": 2.9340337341386084e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.1031177781352628e-05,
+        "max": 1.191623434914198e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.8389637255782753e-11,
+        "max": 3.861654236700971e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0002700251426556916,
+        "max": 0.00029233206786737304
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 9.750588075492843e-05,
+        "max": 0.00010580908054299593
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.7037900900727e-05,
+          "max": 2.9340337341386084e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.039336910623946e-05,
+          "max": 1.1278425674028811e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.664585133766646e-12,
+          "max": 2.8914902449935988e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0002619539990866035,
+          "max": 0.00028426092429828493
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 9.750588075492843e-05,
+          "max": 0.00010580908054299593
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 6.37808675113168e-07,
+          "max": 6.37808675113168e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.572505212201611e-11,
+          "max": 3.572505212201611e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 8.071143569088095e-06,
+          "max": 8.071143569088095e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "a0abbba0-5ed7-5691-b832-eae34b949a68",
+    "task_id": "main-export-endpoint",
+    "model": "gpt-6-luna",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-export-endpoint/gpt-6-luna/5",
+    "repetition": 5,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.9714045409346,
+  "operational_gwp_kgco2e": {
+    "min": 1.039336910623946e-05,
+    "max": 1.1278425674028811e-05
+  },
+  "missing_emissions_estimate": false
+}

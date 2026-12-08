@@ -1,0 +1,14 @@
+{
+  "run_id": "3afc6f79-a238-5e4e-9ed7-208c39a3470c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-53-19Z_a9b72614-d1cf-5e7a-b2e4-377288b70ccd.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements with a clean numbered list using the four documented commands in dependency order and without unsupported flags. Clearly instructs stopping on a failed `vault check`, distinguishes validating the configuration before saving from verifying the captured files after saving using the printed snapshot ID, and stays strictly faithful to the provided tool details."
+}

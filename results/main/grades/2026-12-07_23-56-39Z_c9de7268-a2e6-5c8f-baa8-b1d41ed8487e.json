@@ -1,0 +1,14 @@
+{
+  "run_id": "c9de7268-a2e6-5c8f-baa8-b1d41ed8487e",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-26-36Z_e2857ff8-f040-59b0-9d87-12fbd40ebd74.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements with three clear sections covering what is changing, staying the same, and under discussion. Accurately includes the 1 July effective date, the 14-to-21-day booking window change, unchanged sponsorship and capacity rules, preservation of existing bookings, and the unapproved status of the weekend and direct-booking proposals in clear, staff-friendly language."
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "254fb495-ddf4-53ad-8f14-a216304153ba",
+  "task": "main-error-message",
+  "input_text": "I'm updating the help centre because users keep opening tickets about error E17 when uploading their staff roster. Could you write a troubleshooting entry that a nontechnical user can follow?\n\nWhat engineering confirmed:\nE17 is raised if the first row of the CSV does not contain both required headers: name and email. Matching is case-sensitive, so Name or EMAIL won't work. Extra columns are allowed. The validation happens before any data rows are imported.\n\nFor example, a customer uploaded a file starting with:\nName,EMAIL,department\nJo Smith,jo@example.com,Operations\n\nShow a correct header and explain what the user should change before retrying. It would also be useful to reassure them about whether they need to clean up any partially imported records.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T23:55:00.947699+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T23:55:00.949124+00:00",
+      "status": "succeeded",
+      "latency_seconds": 7.217610083986074,
+      "operational_gwp_kgco2e": {
+        "min": 2.6232887655637625e-05,
+        "max": 7.050528343966024e-05
+      }
+    }
+  ],
+  "duration_seconds": 7.217610083986074,
+  "output_text": "# Error E17: Staff roster upload failed (missing or incorrect column headers)\n\n## What this error means\n\nError E17 means the roster file you tried to upload doesn't have the column names the system needs in its first row. The system needs two columns, **name** and **email**, labelled exactly that way. If either one is missing, or spelled with different capital letters, the upload stops.\n\nColumn names must match exactly, including capital letters. For example, `Name` and `EMAIL` won't be recognised, but `name` and `email` will. Other columns, such as `department`, are fine and won't cause this error.\n\n## Example\n\nThis header row causes error E17:\n\n```\nName,EMAIL,department\n```\n\n- `Name` should be `name`\n- `EMAIL` should be `email`\n\n## How to fix it\n\n1. Open your roster file in your spreadsheet program.\n2. Look at the **first row**. This is the row that holds the column names.\n3. Make sure the first row contains **name** and **email** in lowercase letters, with no capital letters.\n4. Make sure there are no blank rows or title rows above the column names. The column names must be in the first row.\n5. Save the file in the same format you used before, usually **CSV** (Comma-separated values). In most spreadsheet programs, choose **File > Save As** and select CSV.\n6. Upload the corrected file again.\n\nHere is the corrected header for the example above:\n\n```\nname,email,department\n```\n\nThen the first data row would look like this:\n\n```\nJo Smith,jo@example.com,Operations\n```\n\n## Do I need to clean up anything first?\n\nNo. The system checks the column names before it imports any staff records. If error E17 appears, none of the records in the file were added, so there is nothing to delete or undo before you try again.\n\nIf you see staff records in your account that you didn't expect after an E17 error, contact support and include the file name and the time you uploaded it.\n\n## Still seeing error E17?\n\nCheck the following:\n\n- The first row contains both `name` and `email`.\n- Both names are in lowercase, with no typing errors or extra spaces.\n- The column names are on the first line of the file, with no blank lines above them.\n\nIf the problem continues after these checks, contact support and send them a copy of your file.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoGWN2qBz8HCAJVXDFBX",
+  "finish_reason": "end_turn",
+  "input_tokens": 774,
+  "output_tokens": 1253,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 774,
+    "output_tokens": 1253,
+    "output_tokens_details": {
+      "thinking_tokens": 551
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 6.82437243903164e-05,
+        "max": 0.00018341645015520353
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 2.7405631599487357e-05,
+        "max": 7.285077132735971e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 7.24133598813905e-11,
+        "max": 1.4945157284824494e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0006760129760180983,
+        "max": 0.0018066928889535875
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00022188532895258073,
+        "max": 0.0007352093948513308
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 6.82437243903164e-05,
+          "max": 0.00018341645015520353
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.6232887655637625e-05,
+          "max": 7.050528343966024e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 6.725419038665681e-12,
+          "max": 1.8075691162795307e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0006611724993831414,
+          "max": 0.0017770119356836738
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00022188532895258073,
+          "max": 0.0007352093948513308
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.1727439438497338e-06,
+          "max": 2.3454878876994676e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 6.568794084272482e-11,
+          "max": 1.3137588168544963e-10
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.4840476634956904e-05,
+          "max": 2.968095326991381e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "254fb495-ddf4-53ad-8f14-a216304153ba",
+    "task_id": "main-error-message",
+    "model": "claude-haiku-5-5",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-error-message/claude-haiku-5-5/1",
+    "repetition": 1,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 7.217610083986074,
+  "operational_gwp_kgco2e": {
+    "min": 2.6232887655637625e-05,
+    "max": 7.050528343966024e-05
+  },
+  "missing_emissions_estimate": false
+}

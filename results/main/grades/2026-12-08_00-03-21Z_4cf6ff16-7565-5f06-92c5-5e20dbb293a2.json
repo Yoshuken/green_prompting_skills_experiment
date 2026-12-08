@@ -1,0 +1,14 @@
+{
+  "run_id": "4cf6ff16-7565-5f06-92c5-5e20dbb293a2",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-32-53Z_39b51e25-2f06-5725-be8a-591cde07359a.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements with a clean numbered list following the correct command dependency order. Clearly instructs stopping on a failed check, highlights capturing and using the printed snapshot ID for verification, avoids unsupported flags, and cleanly separates pre-backup validation from post-backup verification."
+}

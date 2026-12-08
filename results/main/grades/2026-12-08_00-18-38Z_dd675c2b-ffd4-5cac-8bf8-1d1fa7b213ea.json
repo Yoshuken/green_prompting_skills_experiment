@@ -1,0 +1,14 @@
+{
+  "run_id": "dd675c2b-ffd4-5cac-8bf8-1d1fa7b213ea",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-48-09Z_bfd3e2de-87b3-5f8e-9312-1ee5b022bcd2.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Fulfills all requirements accurately, explains case sensitivity, extra columns, and reassures the user that zero records were imported. However, it slips out of the requested help-centre article format by addressing the reader as if replying to a specific ticket ('Based on your recent upload') and telling them to return to 'the upload page in the help centre'."
+}

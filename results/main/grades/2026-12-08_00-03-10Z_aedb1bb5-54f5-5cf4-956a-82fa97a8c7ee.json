@@ -1,0 +1,14 @@
+{
+  "run_id": "aedb1bb5-54f5-5cf4-956a-82fa97a8c7ee",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-32-49Z_b8fd40f5-9841-5712-80ac-2b2d3829f05a.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all acceptance criteria accurately, clearly distinguishes observations from causal explanations, prioritizes the 90-day retry and request ID capture, and keeps the format concise and scannable."
+}

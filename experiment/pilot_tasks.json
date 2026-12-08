@@ -1,0 +1,64 @@
+[
+  {
+    "id": "main-credit-note",
+    "skill": "structured_extraction",
+    "skill_files": {
+      "standard": "../skills/standard/structured-extraction/SKILL.md",
+      "green": "../skills/green/structured-extraction/SKILL.md"
+    },
+    "prompt": "Can you pull the credit note details out of this email for our accounts import? I already have the original invoice in the system, so I just need the refund entry.\n\nFrom: Accounts\nSubject: RE: INV-45 — damaged item\n\nHi, the original invoice was EUR 180.00. We've issued credit note CN-19 for EUR 12.50 against INV-45 for the damaged item. That leaves EUR 167.50 outstanding. The customer asked about a further EUR 5 refund for delivery, but that hasn't been approved.\n\nThe import expects a JSON object with credit_id, invoice_id, currency and signed_amount_cents. Refunds are negative and amounts must be in whole cents.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "credit_id": "CN-19",
+      "invoice_id": "INV-45",
+      "currency": "EUR",
+      "signed_amount_cents": -1250
+    }
+  },
+  {
+    "id": "main-weighted-yield",
+    "skill": "data_analysis",
+    "skill_files": {
+      "standard": "../skills/standard/data-analysis/SKILL.md",
+      "green": "../skills/green/data-analysis/SKILL.md"
+    },
+    "prompt": "I'm preparing the weekly quality report and need the overall pass rate across these production batches. The batches are different sizes, so I want the rate for all inspected units together, not a typical batch's rate.\n\nbatch,passed,tested\nA,8,10\nB,72,90\nC,15,20\nD,114,120\nE,6,10\nF,0,0\n\nBatch F hasn't been inspected yet; the zeros are from our reporting export.\n\nCould you return the total passed, total tested and overall percentage in JSON? The dashboard fields are passed, tested and pass_pct (one decimal place).\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "passed": 215,
+      "tested": 250,
+      "pass_pct": 86.0
+    }
+  },
+  {
+    "id": "main-first-non-null",
+    "skill": "maintain_python_code",
+    "skill_files": {
+      "standard": "pilot_skills/standard/maintain-python-code/SKILL.md",
+      "green": "pilot_skills/green/maintain-python-code/SKILL.md"
+    },
+    "prompt": "There's a bug in this little helper we use to merge settings from different sources. If someone explicitly sets retries to 0 or a feature to False, the helper sometimes skips their choice and falls back to another value. An empty string can also be intentional.\n\ndef first_present(values, default=None):\n    for value in values:\n        if value:\n            return value\n    return default\n\nCould you fix it? None is the only value that should be treated as missing. Some callers pass generators instead of lists, and if there's nothing usable we still need the supplied default. Please keep the existing function interface and send me just the corrected Python source so I can run our tests against it.",
+    "acceptance_criteria": "Preserve the signature and first-match order. Handle arbitrary iterables, falsey values and the default. Return only source.",
+    "rubric": "Check a generator yielding None then 0, False before a later truthy value, and an empty iterable with a supplied default. Assess clarity."
+  },
+  {
+    "id": "main-rollout-brief",
+    "skill": "synthesize_documents",
+    "skill_files": {
+      "standard": "pilot_skills/standard/synthesize-documents/SKILL.md",
+      "green": "pilot_skills/green/synthesize-documents/SKILL.md"
+    },
+    "prompt": "I'm meeting the service lead tomorrow and need a short update on where we stand with the rollout. Can you pull together the important bits from these three updates? She mainly needs to know what we can roll out now, whether we're ready and what decision is still pending.\n\nProduct plan, revised Monday:\nThe first rollout is limited to the North team. The South and Central teams are interested, but expansion requires an approval vote. Training materials are ready for North.\n\nQA update, Wednesday:\nLogin and password reset checks passed. Offline sync still fails on two test devices. We haven't confirmed whether other devices are affected. No release sign-off was given.\n\nMeeting notes, Thursday:\nIvo will demonstrate a possible offline-sync fix on Tuesday. The team will review QA findings after the demonstration. No expansion vote was taken. The old idea of a company-wide launch this Friday was dropped.\n\nPlease make it something I can paste straight into the meeting brief, rather than three separate summaries.",
+    "acceptance_criteria": "Identify North-only initial scope and ready training materials; explain passed login/password-reset checks, unresolved offline-sync failures and absent sign-off; report Ivo’s Tuesday demonstration, follow-up review and pending expansion approval.",
+    "rubric": "Synthesize by decision relevance. Do not equate training readiness with release readiness, a planned demonstration with a verified fix, or interest from other teams with authorization. Attribute material findings clearly and avoid irrelevant abandoned plans unless useful."
+  },
+  {
+    "id": "main-export-endpoint",
+    "skill": "write_technical_content",
+    "skill_files": {
+      "standard": "pilot_skills/standard/write-technical-content/SKILL.md",
+      "green": "pilot_skills/green/write-technical-content/SKILL.md"
+    },
+    "prompt": "I'm adding an entry to our developer docs for the new export endpoint. Could you draft it from the API team's notes? A few developers assumed the response meant the file was already generated, so please make that part clear.\n\nAPI team notes:\nPOST /exports\nJSON request: range_days is an integer from 1 to 30, inclusive.\nSuccess: HTTP 202 with a JSON object containing job_id (string). The export is queued for processing.\nInvalid range: HTTP 422.\nThe polling endpoint isn't documented yet.\n\nWe just need a short reference entry with an example request body that developers can use.",
+    "acceptance_criteria": "Document method/path, inclusive range and integer type, one valid JSON body, HTTP 202/job_id success payload and HTTP 422 for invalid range. Explain queued/asynchronous acceptance.",
+    "rubric": "Avoid asserting the export is complete, inventing polling/authentication details or undocumented fields. Present a compact, usable developer reference."
+  }
+]

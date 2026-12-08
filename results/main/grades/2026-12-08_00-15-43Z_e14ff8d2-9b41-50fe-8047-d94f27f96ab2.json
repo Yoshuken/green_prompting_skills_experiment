@@ -1,0 +1,14 @@
+{
+  "run_id": "e14ff8d2-9b41-50fe-8047-d94f27f96ab2",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-45-02Z_3b0e394f-e2b4-5735-b103-97da22b279d8.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 2,
+  "correctness": 1,
+  "quality": 1,
+  "reason": "Covers the required three-bullet structure and key details, but contains minor framing errors: it lists '40 units on 8 or 9 May' under Consistent (even though the dates conflict and lamps vs. cartons shouldn't be equated as units) and places the PO-only installation note under Consistent. Additionally, its fallback verification omits the constraint that a delivery to Hall B after noon on 8 May would also require a new venue arrangement."
+}

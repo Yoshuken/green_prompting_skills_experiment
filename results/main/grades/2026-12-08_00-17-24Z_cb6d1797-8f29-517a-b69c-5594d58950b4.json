@@ -1,0 +1,14 @@
+{
+  "run_id": "cb6d1797-8f29-517a-b69c-5594d58950b4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-46-25Z_fc325e1c-3fa9-54c0-9385-64926331cefe.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements: provides a valid key = value example, states the default (60) and inclusive integer range (15-600), explains the restart requirement and SYNC_SECONDS precedence, covers both reasons for an ineffective edit, and avoids inventing a restart command."
+}

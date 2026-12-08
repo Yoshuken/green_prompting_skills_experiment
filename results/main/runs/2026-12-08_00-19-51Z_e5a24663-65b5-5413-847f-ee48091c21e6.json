@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "e5a24663-65b5-5413-847f-ee48091c21e6",
+  "task": "main-weighted-yield",
+  "input_text": "I'm preparing the weekly quality report and need the overall pass rate across these production batches. The batches are different sizes, so I want the rate for all inspected units together, not a typical batch's rate.\n\nbatch,passed,tested\nA,8,10\nB,72,90\nC,15,20\nD,114,120\nE,6,10\nF,0,0\n\nBatch F hasn't been inspected yet; the zeros are from our reporting export.\n\nCould you return the total passed, total tested and overall percentage in JSON? The dashboard fields are passed, tested and pass_pct (one decimal place).\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Data analysis\n\n## Purpose\n\nThis skill provides a general process for analyzing a dataset and communicating the findings. A useful analysis is not just a collection of numbers; it connects the results to the question being investigated and makes clear how the available data supports the conclusions. The approach will depend on the kind of dataset and the requirements of the task.\n\n## Understand the data and the request\n\nRead the question and identify the variables, population, relevant time period, units, filters, and metrics involved. Inspect the available data, paying attention to column names, data types, missing values, duplicates, and unexpected values when they affect the analysis. Work from the supplied data and definitions. If a necessary definition is absent, use a reasonable assumption only when justified and identify it. Do not invent missing observations.\n\n## Perform the analysis\n\nPrepare the data as required for the question. Keep the original data unchanged, and make any transformations or exclusions in the working analysis explicit. Choose an appropriate method, taking into account the nature of the question. For example, totals and averages can be useful for summaries, grouped comparisons for differences between categories, and time-based aggregation for trends. More advanced statistical techniques may be appropriate when the question requires them. Use available computational tools when needed to obtain reliable calculations. If a method is unsuitable or fails, consider another appropriate method. Where alternatives are relevant to the question, explain how they differ.\n\nWhen calculating rates, percentages or changes, make sure that the denominator, units and comparison baseline are appropriate. Check the calculations against the underlying data and ensure that aggregation, missing values and duplicates have not distorted the results. Do not infer causation from a descriptive association. Report limitations that materially affect the interpretation.\n\n## Present the result\n\nFollow any requested format. In the absence of one, present the requested metrics in a suitable table and discuss the main findings, important assumptions and limitations. The explanation should be appropriate for the audience and provide sufficient context to understand the results. Include relevant calculations or methodology where they help the reader interpret or verify the findings. Ensure that each requested question is answered and that all reported numbers are supported by the data.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:19:51.523183+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:19:51.524323+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.5607564999954775,
+      "operational_gwp_kgco2e": {
+        "min": 4.87238732609482e-06,
+        "max": 5.2506166285689e-06
+      }
+    }
+  ],
+  "duration_seconds": 1.5607564999954775,
+  "output_text": "{\"passed\":215,\"tested\":250,\"pass_pct\":86.0}",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EsdDro6FOmQsgN87cRoSSKAGD9SGQ",
+  "finish_reason": "stop",
+  "input_tokens": 590,
+  "output_tokens": 100,
+  "usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 590,
+    "total_tokens": 690,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 75,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.2675305218769043e-05,
+        "max": 1.3659252415631895e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 5.37842320142742e-06,
+        "max": 5.7566525039015e-06
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.9593322124195046e-11,
+        "max": 2.969029012044588e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0001292070530594752,
+        "max": 0.00013873992708156123
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 4.571053070027284e-05,
+        "max": 4.9258906678079446e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.2675305218769043e-05,
+          "max": 1.3659252415631895e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 4.87238732609482e-06,
+          "max": 5.2506166285689e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.2491513293096893e-12,
+          "max": 1.3461193255605232e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.000122803427081522,
+          "max": 0.00013233630110360805
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 4.571053070027284e-05,
+          "max": 4.9258906678079446e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.060358753326e-07,
+          "max": 5.060358753326e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.8344170794885358e-11,
+          "max": 2.8344170794885358e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 6.403625977953175e-06,
+          "max": 6.403625977953175e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "e5a24663-65b5-5413-847f-ee48091c21e6",
+    "task_id": "main-weighted-yield",
+    "model": "gpt-6-luna",
+    "skill": "data_analysis",
+    "condition": "standard",
+    "pair_id": "main-weighted-yield/gpt-6-luna/4",
+    "repetition": 4,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.5607564999954775,
+  "operational_gwp_kgco2e": {
+    "min": 4.87238732609482e-06,
+    "max": 5.2506166285689e-06
+  },
+  "missing_emissions_estimate": false
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "d8a96375-295c-5dda-8e1c-7db536533559",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_01-05-27Z_1bb64c42-cf07-5f38-8814-fcc4bb6ff379.json",
+  "judge_round": 2,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements in three clear bullets, identifying PO-218, the 40 lamps versus 40 cartons, conflicting dates and halls, Hall B's before-noon receiving window, Hall C's unbooked slot, and the late-delivery constraint. Facts are accurately attributed to their sources, and verification is actionable, explicitly requiring confirmation of whether the 40 cartons correspond to the 40 lamps."
+}

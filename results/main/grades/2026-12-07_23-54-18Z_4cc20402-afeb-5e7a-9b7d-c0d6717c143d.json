@@ -1,0 +1,14 @@
+{
+  "run_id": "4cc20402-afeb-5e7a-9b7d-c0d6717c143d",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-24-59Z_17bf2313-eb3c-5a93-a9eb-63f9e3232ed6.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements accurately, clearly separates internal progress from public delivery, and keeps the timeline estimate conditional. The tone is clean, concise, and well-suited for a grant officer update."
+}

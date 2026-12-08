@@ -1,0 +1,14 @@
+{
+  "run_id": "c6f070d2-9ff6-58e6-be93-5144a089ec21",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-39-21Z_b4e0f94f-2bb9-5298-ae4c-2083af698994.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Replaces the nested loops and conditionals with a clean, readable list comprehension while preserving the signature, order, duplicates, distinction between missing 'id' and None, and returning Python source only."
+}

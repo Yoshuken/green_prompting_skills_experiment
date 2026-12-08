@@ -1,0 +1,14 @@
+{
+  "run_id": "8c94a948-a277-565e-8195-56a439d02703",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-43-26Z_0fc736cc-b2db-5bfd-a3a6-147ba07950c3.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria. It documents the method/path, integer type and inclusive 1-30 range, includes a valid JSON request example, documents the 202/job_id and 422 responses, clearly clarifies asynchronous queuing versus file generation, and notes that polling documentation is forthcoming without inventing details."
+}

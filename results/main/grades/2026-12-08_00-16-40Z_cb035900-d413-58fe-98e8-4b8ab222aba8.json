@@ -1,0 +1,14 @@
+{
+  "run_id": "cb035900-d413-58fe-98e8-4b8ab222aba8",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-46-00Z_738a97cf-0033-5a88-9746-6a1026d90458.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all acceptance criteria clearly and concisely: separates completed dataset preparation from pending consent review and delayed public release, marks the two-week estimate as unconfirmed, reports the methods note's internal-review status and unset release date, and confirms the September target with no extension submitted or approved."
+}

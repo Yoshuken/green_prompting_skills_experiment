@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "291bff2c-bbe9-5411-a4e2-5312dd9befaa",
+  "task": "main-first-non-null",
+  "input_text": "There's a bug in this little helper we use to merge settings from different sources. If someone explicitly sets retries to 0 or a feature to False, the helper sometimes skips their choice and falls back to another value. An empty string can also be intentional.\n\ndef first_present(values, default=None):\n    for value in values:\n        if value:\n            return value\n    return default\n\nCould you fix it? None is the only value that should be treated as missing. Some callers pass generators instead of lists, and if there's nothing usable we still need the supplied default. Please keep the existing function interface and send me just the corrected Python source so I can run our tests against it.",
+  "skill": "# Maintain Python code\n\n## Purpose\n\nThis skill supports the maintenance of existing Python applications. Maintenance may involve diagnosing a defect, improving the structure of the implementation, or making a requested change. The goal is to deliver code that works as intended and can be understood and maintained by the people who will work on it later.\n\n## Understand the existing implementation\n\nBegin by reviewing the user's request and the relevant code, tests, interfaces, error messages and configuration. Identify the expected behavior and, where applicable, the difference between expected and actual behavior. Take account of the existing project's conventions, supported Python version and dependencies. If information is missing, make only justified assumptions and indicate them when they affect the result.\n\n## Make the change\n\nFor a defect, identify the underlying cause rather than simply suppressing the symptom. For refactoring, consider opportunities to improve naming, clarity, separation of responsibilities and duplication. For a functional change, implement the requested behavior while retaining unrelated behavior. Consider available implementation approaches and choose one appropriate for the existing project. Keep the scope of the change proportionate to the request. Avoid introducing unnecessary dependencies or abstractions, and do not modify unrelated files. Preserve public interfaces, return types, error behavior and existing data semantics unless the requested change requires otherwise. Where alternatives are genuinely useful, discuss their relevant trade-offs.\n\nFor example, a long function might benefit from extracting a coherent responsibility into a helper, but a small defect might only require correcting a condition. New abstractions are useful when they resolve a real maintenance issue rather than merely changing the structure. Use available editing and execution tools where appropriate. If the preferred approach cannot be used, choose another valid approach or explain the limitation.\n\n## Verify and deliver\n\nCheck the change against the expected behavior, including relevant boundary cases, and run applicable existing tests or focused regression tests when execution is available. If tests cannot be run, perform a static review and clearly indicate what remains unverified. Do not claim that a test passed unless it was executed successfully.\n\nFollow the requested deliverable. Otherwise, provide the changed code or patch, explain the important changes and report the validation performed and any material remaining limitations. The solution should be complete enough to use and should not rely on unmentioned changes elsewhere.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T22:22:13.996228+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T22:22:13.996935+00:00",
+      "status": "succeeded",
+      "latency_seconds": 2.4438449579756707,
+      "operational_gwp_kgco2e": {
+        "min": 7.461902238810281e-06,
+        "max": 1.9987568807375103e-05
+      }
+    }
+  ],
+  "duration_seconds": 2.4438449579756707,
+  "output_text": "```python\ndef first_present(values, default=None):\n    \"\"\"Return the first value that is not None, or ``default`` if none exists.\n\n    Only ``None`` is treated as missing, so falsy values such as ``0``,\n    ``False`` and ``\"\"`` are returned when they appear first.\n    ``values`` may be any iterable, including a generator.\n    \"\"\"\n    for value in values:\n        if value is not None:\n            return value\n    return default\n```",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011Cho9RzaZTzonZe59BGwUG",
+  "finish_reason": "end_turn",
+  "input_tokens": 963,
+  "output_tokens": 351,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 963,
+    "output_tokens": 351,
+    "output_tokens_details": {
+      "thinking_tokens": 214
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.9411816438112074e-05,
+        "max": 5.1996797105554375e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 7.858048580775484e-06,
+        "max": 2.0779861491305507e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.4102053359777185e-11,
+        "max": 4.9502322054354865e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0001930824723441476,
+        "max": 0.0005137918290077382
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 6.311492103365904e-05,
+        "max": 0.00020842478251996373
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.9411816438112074e-05,
+          "max": 5.1996797105554375e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 7.461902238810281e-06,
+          "max": 1.9987568807375103e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.913034509975945e-12,
+          "max": 5.124284354752384e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.000188069442379005,
+          "max": 0.000503765769077453
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 6.311492103365904e-05,
+          "max": 0.00020842478251996373
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.9614634196520153e-07,
+          "max": 7.922926839304031e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.218901884980124e-11,
+          "max": 4.437803769960248e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 5.013029965142596e-06,
+          "max": 1.0026059930285191e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "291bff2c-bbe9-5411-a4e2-5312dd9befaa",
+    "task_id": "main-first-non-null",
+    "model": "claude-haiku-5-5",
+    "skill": "maintain_python_code",
+    "condition": "standard",
+    "pair_id": "main-first-non-null/claude-haiku-5-5/1",
+    "repetition": 1,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 2.4438449579756707,
+  "operational_gwp_kgco2e": {
+    "min": 7.461902238810281e-06,
+    "max": 1.9987568807375103e-05
+  },
+  "missing_emissions_estimate": false
+}

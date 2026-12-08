@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "3b9a3dbd-ff83-5e94-a486-3f1df26b7c5c",
+  "task": "main-calibration-label",
+  "input_text": "We found an old calibration label during an equipment audit. Could you turn the transcription below into a record for the asset register? The next calibration date is smudged, so please don't guess it.\n\nPressure gauge\nUnit: A-18\nMeasuring range: 0–40 kPa\nLast tested: 07 March 2026\nNext calibration due: [unreadable]\nInspector: Sol\nWorkshop reference pressure: 25 kPa\nLabel printed: 10 March 2026\n\nThe register needs JSON with unit_id, max_pressure_kpa (integer), last_test and next_due. Use ISO dates and null where the date can't be read.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Structured extraction\n\n## Purpose\n\nThe objective is to convert information contained in source material into a structured representation. The resulting records should accurately reflect the source and be suitable for the intended downstream use. Extraction is different from generating new information: a value should be based on evidence rather than what might normally be expected in a similar situation.\n\n## Understand the source and schema\n\nReview the provided text, records or documents and identify the fields requested by the user. Pay attention to field definitions, data types, required and optional attributes, nested structures and whether the result represents one record or a collection of records. Use the user's schema and terminology when provided. If no schema is supplied, use the requested field names to determine a suitable structure, using an object for one record or an array of objects for multiple records. If a field definition is materially ambiguous, use the context to resolve it when possible and indicate uncertainty only in a way compatible with the output format.\n\n## Extract and normalize\n\nLocate the evidence for each requested field. Preserve the association between each value and its corresponding record, including repeated entities. Do not add information that is not supported by the source or merge distinct records. Normalize data types, dates, units and categories according to the requested schema or stated conventions. Otherwise preserve source values where possible. For instance, a date can be converted to a specified date format if its components are unambiguous. Do not guess missing information or resolve contradictory values without evidence. Use the missing-value convention requested by the user; when no convention is given, use null for missing or unresolved fields in JSON. Include provenance or evidence only when requested or supported by the schema.\n\nIf tools are available and useful for parsing or validation, use them. A deterministic parser may be appropriate for regular records, while contextual interpretation may be necessary for less structured text. If parsing fails, use another suitable method, preserving source evidence.\n\n## Validate and return\n\nCheck that each requested field is represented according to the schema, all records within the requested scope are included, and data types and values are correct. Verify that the result conforms to the requested output format. When no format is specified, use JSON without additional commentary. Do not add extra fields or prose where the output contract does not allow them.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:24:37.560098+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:24:37.561062+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.0163740830030292,
+      "operational_gwp_kgco2e": {
+        "min": 1.2039220389443832e-06,
+        "max": 3.117158703345302e-06
+      }
+    }
+  ],
+  "duration_seconds": 1.0163740830030292,
+  "output_text": "{\"unit_id\": \"A-18\", \"max_pressure_kpa\": 40, \"last_test\": \"2026-03-07\", \"next_due\": null}",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoJmLYgg9VKiq7nbDihR",
+  "finish_reason": "end_turn",
+  "input_tokens": 931,
+  "output_tokens": 48,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 931,
+    "output_tokens": 48,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.1319511939239936e-06,
+        "max": 8.109153754800473e-06
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.3675784246865741e-06,
+        "max": 3.444471474829684e-06
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 9.475404163544204e-12,
+        "max": 1.9132657849301576e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 3.241458406146067e-05,
+        "max": 8.270670146650381e-05
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 1.0183119797984862e-05,
+        "max": 3.2504859950012024e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.1319511939239936e-06,
+          "max": 8.109153754800473e-06
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.2039220389443832e-06,
+          "max": 3.117158703345302e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.086537901612096e-13,
+          "max": 7.991571025355867e-13
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 3.034359594721322e-05,
+          "max": 7.85647252380089e-05
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 1.0183119797984862e-05,
+          "max": 3.2504859950012024e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.6365638574219095e-07,
+          "max": 3.273127714843819e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 9.166750373382994e-12,
+          "max": 1.8333500746765988e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 2.0709881142474514e-06,
+          "max": 4.141976228494903e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "3b9a3dbd-ff83-5e94-a486-3f1df26b7c5c",
+    "task_id": "main-calibration-label",
+    "model": "claude-haiku-5-5",
+    "skill": "structured_extraction",
+    "condition": "standard",
+    "pair_id": "main-calibration-label/claude-haiku-5-5/3",
+    "repetition": 3,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.0163740830030292,
+  "operational_gwp_kgco2e": {
+    "min": 1.2039220389443832e-06,
+    "max": 3.117158703345302e-06
+  },
+  "missing_emissions_estimate": false
+}

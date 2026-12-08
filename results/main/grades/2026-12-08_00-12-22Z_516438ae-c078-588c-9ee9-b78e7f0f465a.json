@@ -1,0 +1,14 @@
+{
+  "run_id": "516438ae-c078-588c-9ee9-b78e7f0f465a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-41-45Z_9a784bff-3008-5d95-96bc-fcbbcf3fe139.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fixes all three bugs (nested intervals using max, touching intervals using <=, and preserving input order via sorted()), keeps both function signatures intact, and explains the changes clearly. Note: includes prose and markdown fences rather than strictly plain source."
+}

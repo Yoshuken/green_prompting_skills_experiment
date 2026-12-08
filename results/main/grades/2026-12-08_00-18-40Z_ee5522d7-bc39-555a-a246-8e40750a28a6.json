@@ -1,0 +1,14 @@
+{
+  "run_id": "ee5522d7-bc39-555a-a246-8e40750a28a6",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-48-09Z_bfd3e2de-87b3-5f8e-9312-1ee5b022bcd2.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements accurately with an appropriate help-centre tone and accessible step-by-step instructions. Clearly explains the trigger, case sensitivity, optional columns, that no partial data is imported, and provides a usable corrected CSV header."
+}

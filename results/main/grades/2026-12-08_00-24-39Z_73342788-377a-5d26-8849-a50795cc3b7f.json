@@ -1,0 +1,14 @@
+{
+  "run_id": "73342788-377a-5d26-8849-a50795cc3b7f",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-53-34Z_3cfdefdc-16cd-5c24-88aa-b937bfbdeb8e.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all required facts, including the 90-day failure, successful 7-day test, queue delay timing without claiming causality, no deployment/config changes, ongoing investigation status, outstanding retest, and engineering's request ID instruction. Well-structured and scannable for a busy handover."
+}

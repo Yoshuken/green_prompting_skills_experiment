@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "304e5d65-5b8d-5288-97f5-e1fb0ec76463",
+  "task": "main-backup-howto",
+  "input_text": "We're onboarding a new operator tomorrow. Can you write a first-backup walkthrough for our internal wiki? They've used a terminal before but haven't used this tool.\n\nThese are the only commands we have documented so far:\n- vault init: creates a local configuration.\n- vault check: validates the configuration; if it reports an error, fix the configuration before continuing.\n- vault save ./notes: creates a snapshot of the notes directory and prints the snapshot ID.\n- vault show ID: lists the files in the snapshot identified by ID.\n\nThe operator should be able to follow the guide from an uninitialized setup and check that the backup actually contains their files. Please use a numbered procedure.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:10:58.244776+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:10:58.246124+00:00",
+      "status": "succeeded",
+      "latency_seconds": 9.721469375072047,
+      "operational_gwp_kgco2e": {
+        "min": 3.903986309319778e-05,
+        "max": 0.00010510435862663803
+      }
+    }
+  ],
+  "duration_seconds": 9.721469375072047,
+  "output_text": "# First Backup with Vault\n\nThis guide walks you through creating your first backup of the notes directory and confirming that the backup contains your files. You start from an uninitialized setup and finish with a snapshot you have verified.\n\n**Before you begin**\n\n- You need a terminal and a working directory that contains your `notes` directory.\n- You need the `vault` command installed. [Confirm install location or link.]\n- You will run four commands: `vault init`, `vault check`, `vault save`, and `vault show`.\n\n## Steps\n\n1. **Open a terminal and go to the directory that contains `notes`.**\n\n   ```bash\n   cd /path/to/your/workspace\n   ```\n\n   Confirm that the directory exists and contains files:\n\n   ```bash\n   ls ./notes\n   ```\n\n   You should see your note files listed. If the directory is empty or missing, stop here and fix that before continuing.\n\n2. **Create the local configuration.**\n\n   ```bash\n   vault init\n   ```\n\n   This command creates a local configuration for `vault`. [Confirm: the configuration file location and whether it is safe to run `vault init` again if a configuration already exists.]\n\n3. **Validate the configuration.**\n\n   ```bash\n   vault check\n   ```\n\n   - If the command reports no errors, go to step 4.\n   - If it reports an error, fix the configuration before you continue. [Add: where the configuration file is, which setting to correct, and an example of a typical error message.] Run `vault check` again after each change. Do not go to step 4 until the check passes.\n\n4. **Create a snapshot of the notes directory.**\n\n   ```bash\n   vault save ./notes\n   ```\n\n   The command prints a snapshot ID. Copy it and keep it available for the next step. [Add: an example of the printed output with a sample ID.]\n\n5. **List the files in the snapshot.**\n\n   Replace `ID` with the snapshot ID from step 4:\n\n   ```bash\n   vault show ID\n   ```\n\n   The output lists the files stored in that snapshot. [Add: an example of the output format.]\n\n6. **Compare the snapshot with your notes directory.**\n\n   List the files in your notes directory:\n\n   ```bash\n   find ./notes -type f | sort\n   ```\n\n   Compare that list with the output from `vault show`. Check that:\n\n   - Every note file you expect appears in the snapshot list.\n   - The file names and paths match.\n   - Nothing you expected is missing.\n\n   [Confirm: whether `vault show` lists hidden files and subdirectories, so the comparison is accurate.]\n\n   If the lists match, your first backup is complete. Record the snapshot ID in [location/ticket/log].\n\n   If any file is missing or the lists do not match, do not assume the backup is good. Save the output of both lists, record the snapshot ID, and escalate to [contact or channel].\n\n## Checklist\n\n- [ ] `./notes` exists and contains files\n- [ ] `vault init` completed\n- [ ] `vault check` passes with no errors\n- [ ] `vault save ./notes` printed a snapshot ID, which you recorded\n- [ ] `vault show ID` lists the snapshot files\n- [ ] The snapshot file list matches your notes directory\n\n---\n\n**Note for the page author (remove before publishing):** The source commands did not document configuration file location, `vault check` error messages, output formats, behavior on re-running `vault init`, or whether `vault show` includes hidden files. Those items are marked in brackets. Fill them in from the tool's documentation or by running the commands on a test directory before tomorrow, so the new operator is not left guessing at the step where something goes wrong.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoHiveaQj8EgCVznnLQJ",
+  "finish_reason": "end_turn",
+  "input_tokens": 754,
+  "output_tokens": 1879,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 754,
+    "output_tokens": 1879,
+    "output_tokens_details": {
+      "thinking_tokens": 711
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 0.00010156051793235634,
+        "max": 0.0002734244501213268
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 4.062010816286366e-05,
+        "max": 0.0001082648487659698
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 9.852175489262106e-11,
+        "max": 2.0397191126023145e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0010039561175358444,
+        "max": 0.002689039833755469
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.0003302104205381409,
+        "max": 0.001095998883094486
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 0.00010156051793235634,
+          "max": 0.0002734244501213268
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.903986309319778e-05,
+          "max": 0.00010510435862663803
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.0008789042233718e-11,
+          "max": 2.6945979559456757e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.000983958921935841,
+          "max": 0.0026490454425554624
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.0003302104205381409,
+          "max": 0.001095998883094486
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.580245069665883e-06,
+          "max": 3.160490139331766e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 8.851296585038734e-11,
+          "max": 1.770259317007747e-10
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.999719560000327e-05,
+          "max": 3.999439120000654e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "304e5d65-5b8d-5288-97f5-e1fb0ec76463",
+    "task_id": "main-backup-howto",
+    "model": "claude-haiku-5-5",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-backup-howto/claude-haiku-5-5/1",
+    "repetition": 1,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 9.721469375072047,
+  "operational_gwp_kgco2e": {
+    "min": 3.903986309319778e-05,
+    "max": 0.00010510435862663803
+  },
+  "missing_emissions_estimate": false
+}

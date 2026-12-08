@@ -1,0 +1,14 @@
+{
+  "run_id": "255a4579-7b88-51a6-b615-6a584c1b3dd7",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-38-55Z_12a3a1f2-829d-5b35-8731-593765fd88a4.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers every required point, including the 90-day timeout, 08:10–08:25 elevated queue timing with unknown cause and unestablished link, successful 7-day test, pending 90-day retest, ongoing customer communication, and engineering's request for a request ID. Concise, well-structured, and clearly separates observations from causal explanations."
+}

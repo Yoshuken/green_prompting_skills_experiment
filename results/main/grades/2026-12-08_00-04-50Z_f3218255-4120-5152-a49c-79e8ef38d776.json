@@ -1,0 +1,14 @@
+{
+  "run_id": "f3218255-4120-5152-a49c-79e8ef38d776",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-34-16Z_d8f0f3e6-3122-50bb-8194-aaaa9bacf54c.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria: clearly explains the default and valid limit range (20, 1-50), distinguishes the response field next_cursor from the cursor query parameter, shows both requests with limit=10 and cursor=abc, and provides a clear JavaScript loop terminating when next_cursor is null without fabricating extra fields or headers."
+}

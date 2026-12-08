@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "a002cd12-bac5-5a51-8561-c64f1db6fce0",
+  "task": "main-configuration-guide",
+  "input_text": "A few administrators have contacted support saying they changed the sync interval in the configuration file but nothing happened. I'd like to add a short explanation to our configuration docs.\n\nEngineering notes:\n- Config key: sync_seconds. Whole numbers 15–600 inclusive, default 60.\n- If the environment variable SYNC_SECONDS is set, it overrides the config-file value.\n- Changes only take effect after the service restarts.\n- Config-file syntax is key = value.\n\nCould you write a brief entry for a system administrator, with one example config line, and explain the two reasons a changed file might not affect the running service? We don't have a documented restart command, so don't add one.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:14:40.354434+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:14:40.355591+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.1176181249320507,
+      "operational_gwp_kgco2e": {
+        "min": 4.862463521558231e-06,
+        "max": 3.2977461482532506e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.1176181249320507,
+  "output_text": "## `sync_seconds`\n\nDefines the interval, in whole seconds, at which the service performs synchronization operations. \n\n- **Type:** Integer\n- **Range:** `15` to `600` (inclusive)\n- **Default:** `60`\n\n```ini\nsync_seconds = 120\n```\n\n### Troubleshooting Unapplied Changes\n\nIf you modify the configuration file and the sync interval does not change, check for the following common causes:\n\n1. **Environment Variable Override:** The `SYNC_SECONDS` environment variable takes precedence over the configuration file. If this variable is set in your system environment, it will override any value you set in the file.\n2. **Service Restart Required:** Configuration changes do not take effect dynamically. You must restart the service for it to read the updated configuration. *(Consult your operating system or service manager documentation for the appropriate restart procedure.)*",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "8EsXa4H1Hvb-vdIPhtK02Qw",
+  "finish_reason": "STOP",
+  "input_tokens": 459,
+  "output_tokens": 189,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 189,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 459,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 459
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 648,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.2649488869818498e-05,
+        "max": 8.578944194207208e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 5.041569702395838e-06,
+        "max": 3.369388620588293e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 1.127873415220576e-11,
+        "max": 4.8583057599731796e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00012481980535978008,
+        "max": 0.0008402284188852933
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 5.121289471388207e-05,
+        "max": 0.0003473283152353235
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.2649488869818498e-05,
+          "max": 8.578944194207208e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 4.862463521558231e-06,
+          "max": 3.2977461482532506e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.246607128120613e-12,
+          "max": 8.454549503391205e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00012255330796634954,
+          "max": 0.0008311624293115711
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 5.121289471388207e-05,
+          "max": 0.0003473283152353235
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.791061808376071e-07,
+          "max": 7.164247233504284e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.0032127024085147e-11,
+          "max": 4.012850809634059e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 2.266497393430541e-06,
+          "max": 9.065989573722164e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "a002cd12-bac5-5a51-8561-c64f1db6fce0",
+    "task_id": "main-configuration-guide",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-configuration-guide/gemini-3.5-flash-lite/5",
+    "repetition": 5,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.1176181249320507,
+  "operational_gwp_kgco2e": {
+    "min": 4.862463521558231e-06,
+    "max": 3.2977461482532506e-05
+  },
+  "missing_emissions_estimate": false
+}

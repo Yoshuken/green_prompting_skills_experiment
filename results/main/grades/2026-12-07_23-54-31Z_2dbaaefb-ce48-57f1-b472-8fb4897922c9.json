@@ -1,0 +1,14 @@
+{
+  "run_id": "2dbaaefb-ce48-57f1-b472-8fb4897922c9",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-25-08Z_655bb512-55c9-506d-90fd-7c46d5672ece.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Covers all required technical details accurately and avoids inventing commands, but contains a logical contradiction in the troubleshooting lead-in: it tells the administrator what to check if the change is not reflected 'after a restart,' and then lists 'The service was not restarted' as the first condition."
+}

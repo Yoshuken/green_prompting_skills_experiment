@@ -1,0 +1,14 @@
+{
+  "run_id": "7532465e-3d70-5090-8250-2070314e2657",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-07_22-23-48Z_f4eca46c-d4a7-5794-99e9-87a2ad411873.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers every required point in a clean, paste-ready brief synthesized by decision relevance. Properly attributes sources, separates training/login readiness from overall release readiness and missing sign-off, frames Ivo's Tuesday demo as a possible fix pending QA review, and highlights whether North can proceed without sign-off as an open question. Minor blemish: lists the dropped Friday launch under 'Pending decisions'."
+}

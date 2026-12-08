@@ -1,0 +1,14 @@
+{
+  "run_id": "9158389d-e8d9-5d8e-b530-45957dd4e00b",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-38-35Z_e411bc0b-6d78-56b7-9bcb-6c920c9bc18b.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Response A clearly distinguishes between the `next_cursor` response field and the `cursor` query parameter, provides the two-request example with `limit=10` and `cursor=abc`, and explains repeating until `next_cursor` is `null`. However, it fails to document the default limit (20) and valid range (1–50), and does not explicitly explain the `items` response field."
+}

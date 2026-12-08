@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "7dd40f2a-ec98-5cc6-a272-7154117abe18",
+  "task": "main-release-note",
+  "input_text": "We're putting together the customer-facing release notes for version 2.4. One fix is particularly relevant to analysts who use account IDs: CSV exports were dropping leading zeros in text columns, which made some identifiers unusable.\n\nFrom the release ticket:\n- Version 2.4 preserves leading zeros in text columns during CSV export.\n- Numeric columns are unchanged.\n- Previously exported files are not updated automatically.\n- Users who need corrected files must export the data again.\n\nCan you turn that into a short release note that makes the improvement and any action customers need to take clear? It's going in a small changelog entry, so keep it under 80 words.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:21:34.230211+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:21:34.231715+00:00",
+      "status": "succeeded",
+      "latency_seconds": 0.8440765829291195,
+      "operational_gwp_kgco2e": {
+        "min": 1.914765468006604e-06,
+        "max": 1.2669286833618853e-05
+      }
+    }
+  ],
+  "duration_seconds": 0.8440765829291195,
+  "output_text": "**Version 2.4 Release Note**\n\nCSV exports now preserve leading zeros in text columns, ensuring account IDs and other alphanumeric identifiers remain intact. Numeric columns are unaffected by this change. \n\nPlease note that previously exported files are not updated automatically. If you need corrected data, you must export the file again using version 2.4.",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "jk0Xa-DCJOv7xs0P3IqawAo",
+  "finish_reason": "STOP",
+  "input_tokens": 445,
+  "output_tokens": 70,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 70,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 445,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 445
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 515,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 4.981179677436534e-06,
+        "max": 3.2958602584856537e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 2.0490331546963856e-06,
+        "max": 1.320635758037798e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 8.01152063039854e-12,
+        "max": 3.333057177748629e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 4.995875029972063e-05,
+        "max": 0.0003261124817345021
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 2.0166872590413733e-05,
+        "max": 0.00013343665198380133
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 4.981179677436534e-06,
+          "max": 3.2958602584856537e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.914765468006604e-06,
+          "max": 1.2669286833618853e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.908952572113705e-13,
+          "max": 3.248070284737612e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 4.825966118687612e-05,
+          "max": 0.00031931612528312403
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 2.0166872590413733e-05,
+          "max": 0.00013343665198380133
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.3426768668978183e-07,
+          "max": 5.370707467591273e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.520625373187171e-12,
+          "max": 3.0082501492748683e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.6990891128445148e-06,
+          "max": 6.796356451378059e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "7dd40f2a-ec98-5cc6-a272-7154117abe18",
+    "task_id": "main-release-note",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-release-note/gemini-3.5-flash-lite/1",
+    "repetition": 1,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 0.8440765829291195,
+  "operational_gwp_kgco2e": {
+    "min": 1.914765468006604e-06,
+    "max": 1.2669286833618853e-05
+  },
+  "missing_emissions_estimate": false
+}

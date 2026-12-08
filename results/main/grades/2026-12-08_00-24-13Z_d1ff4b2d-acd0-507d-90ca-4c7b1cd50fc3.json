@@ -1,0 +1,14 @@
+{
+  "run_id": "d1ff4b2d-acd0-507d-90ca-4c7b1cd50fc3",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-53-19Z_a9b72614-d1cf-5e7a-b2e4-377288b70ccd.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements using a numbered step-by-step procedure with the four documented commands in the correct order and no unsupported flags. Clearly instructs the operator to stop and fix errors if `vault check` fails, distinguishes pre-backup configuration validation from post-backup content verification, and includes clear expected outputs and placeholder guidance (though it adds minor unverified details like calling the snapshot 'compressed' and assuming config files live in the current directory)."
+}

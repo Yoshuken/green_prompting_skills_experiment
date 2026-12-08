@@ -1,0 +1,14 @@
+{
+  "run_id": "0edbe995-cd1e-5963-9367-150ca58e8440",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-46-54Z_eed991be-02eb-5331-8275-9d63cc95b03c.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all acceptance criteria: documents POST /exports, integer range_days from 1 to 30 inclusive, a valid JSON example, 202 response with job_id, 422 for invalid range, and clearly explains that the export is queued and not yet generated. Avoids inventing undocumented polling or auth details and is ready to use as a concise reference."
+}

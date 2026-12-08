@@ -1,0 +1,14 @@
+{
+  "run_id": "391c237c-5fcd-550b-b7a5-9a5e40721198",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-29-26Z_4bc75c39-145e-5064-9249-762ac096c0fc.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "The code itself is identical to A, correctly preserving all edge-case behaviors and improving readability by flattening the nested conditionals. However, it wraps the code in markdown fences, violating the explicit instruction to return Python source only."
+}

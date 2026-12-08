@@ -1,0 +1,14 @@
+{
+  "run_id": "adde0da2-e4f2-5d81-a4a2-a86323a086c4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-41-32Z_d697f358-1eea-5cef-9951-8984bfae8f01.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Covers all required elements accurately, including a clear distinction between PO-218's '40 lamps' and the carrier's '40 cartons.' However, it places the PO's lack of installation service under 'What's conflicting' even though no source conflicts on that point, and the verification phrasing around assembly/installation is slightly less actionable."
+}

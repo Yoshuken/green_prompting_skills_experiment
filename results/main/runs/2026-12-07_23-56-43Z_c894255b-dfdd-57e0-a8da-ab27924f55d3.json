@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "c894255b-dfdd-57e0-a8da-ab27924f55d3",
+  "task": "main-backup-howto",
+  "input_text": "We're onboarding a new operator tomorrow. Can you write a first-backup walkthrough for our internal wiki? They've used a terminal before but haven't used this tool.\n\nThese are the only commands we have documented so far:\n- vault init: creates a local configuration.\n- vault check: validates the configuration; if it reports an error, fix the configuration before continuing.\n- vault save ./notes: creates a snapshot of the notes directory and prints the snapshot ID.\n- vault show ID: lists the files in the snapshot identified by ID.\n\nThe operator should be able to follow the guide from an uninitialized setup and check that the backup actually contains their files. Please use a numbered procedure.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T23:56:43.808663+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T23:56:43.810461+00:00",
+      "status": "succeeded",
+      "latency_seconds": 4.29846904205624,
+      "operational_gwp_kgco2e": {
+        "min": 2.530007433459328e-05,
+        "max": 2.7482457409868722e-05
+      }
+    }
+  ],
+  "duration_seconds": 4.29846904205624,
+  "output_text": "## First backup\n\n1. Make sure `./notes` is the directory whose files you want to back up. This path is relative to your current working directory.\n\n2. Create the local configuration:\n   ```sh\n   vault init\n   ```\n\n3. Validate the configuration:\n   ```sh\n   vault check\n   ```\n   If this reports an error, fix the configuration and run `vault check` again. Do not continue until it validates successfully.\n\n4. Create a snapshot of the notes directory:\n   ```sh\n   vault save ./notes\n   ```\n   Record the snapshot ID printed by the command.\n\n5. List the files in that snapshot. Replace `ID` with the snapshot ID from the previous step:\n   ```sh\n   vault show ID\n   ```\n\n6. Check that the listed files match the files you expected to back up. If expected files are missing, the snapshot has not been verified as containing them. `vault show` lists files; it does not verify their contents.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EscrUVEnOdSN9TtwRs4533X6thOmW",
+  "finish_reason": "stop",
+  "input_tokens": 436,
+  "output_tokens": 577,
+  "usage": {
+    "completion_tokens": 577,
+    "prompt_tokens": 436,
+    "total_tokens": 1013,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 363,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 6.581705081840082e-05,
+        "max": 7.149442614429948e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 2.669501377403393e-05,
+        "max": 2.8877396849309373e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 8.461986453078054e-11,
+        "max": 8.517936986914785e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0006553141624846255,
+        "max": 0.0007103188455920622
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00023735383646470492,
+        "max": 0.00025782796585664913
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 6.581705081840082e-05,
+          "max": 7.149442614429948e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.530007433459328e-05,
+          "max": 2.7482457409868722e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 6.486270358153401e-12,
+          "max": 7.045775696520715e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0006376619151489945,
+          "max": 0.0006926665982564311
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00023735383646470492,
+          "max": 0.00025782796585664913
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.394939439440653e-06,
+          "max": 1.394939439440653e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.813359417262714e-11,
+          "max": 7.813359417262714e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.7652247335631034e-05,
+          "max": 1.7652247335631034e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "c894255b-dfdd-57e0-a8da-ab27924f55d3",
+    "task_id": "main-backup-howto",
+    "model": "gpt-6-luna",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-backup-howto/gpt-6-luna/3",
+    "repetition": 3,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 4.29846904205624,
+  "operational_gwp_kgco2e": {
+    "min": 2.530007433459328e-05,
+    "max": 2.7482457409868722e-05
+  },
+  "missing_emissions_estimate": false
+}

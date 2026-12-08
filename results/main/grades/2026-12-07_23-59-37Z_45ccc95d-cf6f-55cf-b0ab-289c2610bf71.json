@@ -1,0 +1,14 @@
+{
+  "run_id": "45ccc95d-cf6f-55cf-b0ab-289c2610bf71",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-29-17Z_51232fdc-1493-53ee-9054-9e0736d3af08.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all essential points from the three updates in a single, paste-ready brief organized by decision relevance (scope, readiness, next steps/pending decisions, schedule). Clearly separates training readiness from release readiness, frames Tuesday's demo as a possible fix, and notes that expansion requires a vote."
+}

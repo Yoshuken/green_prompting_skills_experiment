@@ -1,0 +1,14 @@
+{
+  "run_id": "0dee7603-db57-571e-9c10-436bf5b7d334",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-21Z_9a8c029c-15aa-5279-a187-c6fafd739e4e.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response A is concise, readable, accurately distinguishes observations from causal explanations, and prioritizes clear next actions (retrying the 90-day export and capturing the request ID). However, it omits the key detail that the customer was already informed at 08:40 that the investigation is ongoing, only partially fulfilling the customer status criterion."
+}

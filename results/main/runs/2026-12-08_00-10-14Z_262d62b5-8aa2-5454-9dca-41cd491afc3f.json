@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "262d62b5-8aa2-5454-9dca-41cd491afc3f",
+  "task": "main-export-endpoint",
+  "input_text": "I'm adding an entry to our developer docs for the new export endpoint. Could you draft it from the API team's notes? A few developers assumed the response meant the file was already generated, so please make that part clear.\n\nAPI team notes:\nPOST /exports\nJSON request: range_days is an integer from 1 to 30, inclusive.\nSuccess: HTTP 202 with a JSON object containing job_id (string). The export is queued for processing.\nInvalid range: HTTP 422.\nThe polling endpoint isn't documented yet.\n\nWe just need a short reference entry with an example request body that developers can use.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:10:14.418752+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:10:14.419921+00:00",
+      "status": "succeeded",
+      "latency_seconds": 4.601414583041333,
+      "operational_gwp_kgco2e": {
+        "min": 1.610656326124577e-05,
+        "max": 4.3260125558947444e-05
+      }
+    }
+  ],
+  "duration_seconds": 4.601414583041333,
+  "output_text": "```markdown\n## POST /exports\n\nStarts an asynchronous export job. The request is queued for processing. The export file is **not** generated when this endpoint responds.\n\n### Request body\n\n| Field | Type | Required | Constraints |\n|---|---|---|---|\n| `range_days` | integer | Yes | Must be from 1 to 30, inclusive. |\n\n### Example request\n\n```http\nPOST /exports\nContent-Type: application/json\n\n{\n  \"range_days\": 7\n}\n```\n\n### Responses\n\n| Status | Meaning |\n|---|---|\n| `202 Accepted` | The export job was queued. The response includes a `job_id`. |\n| `422 Unprocessable Entity` | The request is invalid, for example, `range_days` is outside the range 1 to 30. |\n\n### Example success response\n\n```json\n{\n  \"job_id\": \"exp_12345\"\n}\n```\n\nUse the returned `job_id` to track the job. The endpoint for checking job status is not yet documented.\n```\n\nNotes for you:\n\n- The entry states that a 202 means the job is queued, not that the file exists. It also tells developers not to expect the file in the response.\n- The notes don't give the format of `job_id` beyond \"string,\" so the example value `exp_12345` is illustrative. Replace it if the API team provides a real format.\n- The notes don't mention authentication, base URL, or other required headers. If they apply, add them to the request example.\n- The entry says the polling endpoint is not yet documented. Replace that sentence with a link once the endpoint is documented, since developers will need it to get the file.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoHfhE7CtDPT7t2znGka",
+  "finish_reason": "end_turn",
+  "input_tokens": 722,
+  "output_tokens": 767,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 722,
+    "output_tokens": 767,
+    "output_tokens_details": {
+      "thinking_tokens": 266
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 4.19005287753532e-05,
+        "max": 0.00011253934848841686
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.6853435433290047e-05,
+        "max": 4.4753869903036e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 4.5963233079196754e-11,
+        "max": 9.475862473030488e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0004154003694991199,
+        "max": 0.001109228796919154
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00013623395694865612,
+        "max": 0.0004511045014180516
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 4.19005287753532e-05,
+          "max": 0.00011253934848841686
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.610656326124577e-05,
+          "max": 4.3260125558947444e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.129297110811058e-12,
+          "max": 1.1090752793533482e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0004059490829871319,
+          "max": 0.001090326223895178
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00013623395694865612,
+          "max": 0.0004511045014180516
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 7.468721720442772e-07,
+          "max": 1.4937443440885545e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 4.1833935968385696e-11,
+          "max": 8.366787193677139e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 9.451286511988008e-06,
+          "max": 1.8902573023976017e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "262d62b5-8aa2-5454-9dca-41cd491afc3f",
+    "task_id": "main-export-endpoint",
+    "model": "claude-haiku-5-5",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-export-endpoint/claude-haiku-5-5/3",
+    "repetition": 3,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 4.601414583041333,
+  "operational_gwp_kgco2e": {
+    "min": 1.610656326124577e-05,
+    "max": 4.3260125558947444e-05
+  },
+  "missing_emissions_estimate": false
+}

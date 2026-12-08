@@ -1,0 +1,14 @@
+{
+  "run_id": "8cbd4817-f2e1-5226-8e9f-d93b6777b856",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-25-08Z_655bb512-55c9-506d-90fd-7c46d5672ece.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria. Clearly states the default, inclusive integer range, valid key = value example, environment variable precedence, and restart requirement without inventing any commands or unverified behavior."
+}

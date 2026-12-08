@@ -1,0 +1,14 @@
+{
+  "run_id": "899ed812-5ec7-54cb-8113-c90e948507e1",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-07_22-23-57Z_1fcedcb5-52cf-5435-881b-f5485e724328.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all acceptance criteria in a concise, paste-ready brief. Clearly distinguishes North-only scope and training readiness from overall release readiness, notes the passed checks alongside the unresolved offline-sync issue and missing sign-off, and reports Ivo's Tuesday demo, the follow-up review, and the pending expansion vote."
+}

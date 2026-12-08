@@ -1,0 +1,14 @@
+{
+  "run_id": "05f88a08-7bf9-5cb0-86c9-854d398d9d99",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-45-34Z_bde8b8bb-f48d-5c7b-88ce-f764dc86cdbb.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all required details including the failed 90-day export, successful 7-day test, elevated queue timing with unknown cause, unretried 90-day export, engineering's request for a request ID, and ongoing customer status. Clearly separates observations from causal explanations and prioritizes the exact next step in a concise, scannable format."
+}

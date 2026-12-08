@@ -1,0 +1,14 @@
+{
+  "run_id": "db3eed7a-92d3-56a1-82aa-b8f1fb513ea6",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-48-38Z_18f84019-54a4-5843-9041-a7489b99642b.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Preserves the exact function signature, order, duplicates, and handling of absent keys vs. None, and returns clean Python source only. Splitting the conditions across lines makes the reduced nesting very readable."
+}

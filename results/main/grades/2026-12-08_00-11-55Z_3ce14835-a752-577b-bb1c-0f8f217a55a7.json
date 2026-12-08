@@ -1,0 +1,14 @@
+{
+  "run_id": "3ce14835-a752-577b-bb1c-0f8f217a55a7",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-41-13Z_e7c7f2d5-7f3b-5530-b7a7-4aa159401172.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all acceptance criteria clearly and concisely. Documents POST /exports, the integer type and inclusive 1-30 range for range_days, a valid JSON request body, the 202 response with job_id, and the 422 response. Explicitly clarifies that the export is queued and the file is not yet generated without inventing undocumented polling, auth, or field details."
+}

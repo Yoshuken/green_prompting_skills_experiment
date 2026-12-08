@@ -1,0 +1,14 @@
+{
+  "run_id": "9c68b12b-f411-5ad7-9128-664ba584ad9a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-29-31Z_25b79b4d-0074-5ddf-8b77-dd5a751990d1.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all required facts accurately without claiming recovery or root cause, and keeps the handover brief and scannable for a busy queue. Minor structural weakness in placing the ongoing customer status under the 'Next' section and assuming the customer rather than support will perform the retry."
+}

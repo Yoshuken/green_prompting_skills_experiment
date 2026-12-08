@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "602bf0b6-1f95-5c8f-980e-dced10730197",
+  "task": "main-error-message",
+  "input_text": "I'm updating the help centre because users keep opening tickets about error E17 when uploading their staff roster. Could you write a troubleshooting entry that a nontechnical user can follow?\n\nWhat engineering confirmed:\nE17 is raised if the first row of the CSV does not contain both required headers: name and email. Matching is case-sensitive, so Name or EMAIL won't work. Extra columns are allowed. The validation happens before any data rows are imported.\n\nFor example, a customer uploaded a file starting with:\nName,EMAIL,department\nJo Smith,jo@example.com,Operations\n\nShow a correct header and explain what the user should change before retrying. It would also be useful to reassure them about whether they need to clean up any partially imported records.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:12:54.680408+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:12:54.681610+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.8338419169886038,
+      "operational_gwp_kgco2e": {
+        "min": 1.1961754930174363e-05,
+        "max": 8.184497481721757e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.8338419169886038,
+  "output_text": "# Troubleshooting Error E17: Staff Roster Upload Failed\n\nIf you received **Error E17** while trying to upload your staff roster, it means the system could not read the top row of your spreadsheet. This validation happens instantly before any data is imported, meaning your file was blocked before it made any changes. \n\n## What You Do Not Need to Do\n\n**You do not need to clean up any partially imported records.** Because Error E17 stops the upload process immediately, zero records from your file were added to the system. You can safely fix your file and try uploading again without deleting or checking existing staff data.\n\n## Why Error E17 Happens\n\nThe system looks at the very first row of your CSV file to find the column titles. It specifically requires two headers: **`name`** and **`email`**. \n\nPlease note the following rules for these headers:\n* **Case sensitivity:** They must be in lowercase (`name` and `email`). Capitalized versions like `Name`, `NAME`, or `EMAIL` will trigger Error E17.\n* **Extra columns:** You can include other columns (such as `department` or `phone`), but `name` and `email` must be present.\n\n### Example of an Incorrect Header (Causes Error E17)\n```text\nName,EMAIL,department\nJo Smith,jo@example.com,Operations\n```\n*Why it failed:* `Name` uses a capital 'N' and `EMAIL` is fully capitalized. \n\n### Example of a Correct Header\n```text\nname,email,department\nJo Smith,jo@example.com,Operations\n```\n*Why it works:* Both required headers are in lowercase.\n\n---\n\n## How to Fix and Retry\n\n1. Open your CSV file in a spreadsheet program (such as Microsoft Excel or Google Sheets).\n2. Look at row 1 (the very top row).\n3. Change the title of the name column to **`name`** (all lowercase).\n4. Change the title of the email column to **`email`** (all lowercase).\n5. Save the file as a **CSV (Comma Delimited)** document.\n6. Return to the upload page and try uploading the updated file again.",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "hksXa4ivMvWEkdUP-p_loAE",
+  "finish_reason": "STOP",
+  "input_tokens": 464,
+  "output_tokens": 475,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 475,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 464,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 464
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 939,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.111798889223299e-05,
+        "max": 0.00021291616757860969
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.2257519198878472e-05,
+        "max": 8.302803189203401e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 1.963307824415942e-11,
+        "max": 8.724849007019142e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0003052262695956957,
+        "max": 0.002077787982017345
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00012598471805829942,
+        "max": 0.0008620153260977624
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.111798889223299e-05,
+          "max": 0.00021291616757860969
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.1961754930174363e-05,
+          "max": 8.184497481721757e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.066677805329562e-12,
+          "max": 2.0982888314871985e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0003014835235835101,
+          "max": 0.002062816997968602
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00012598471805829942,
+          "max": 0.0008620153260977624
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.957642687041092e-07,
+          "max": 1.1830570748164367e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.656640043882986e-11,
+          "max": 6.626560175531943e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 3.7427460121856372e-06,
+          "max": 1.4970984048742549e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "602bf0b6-1f95-5c8f-980e-dced10730197",
+    "task_id": "main-error-message",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-error-message/gemini-3.5-flash-lite/5",
+    "repetition": 5,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.8338419169886038,
+  "operational_gwp_kgco2e": {
+    "min": 1.1961754930174363e-05,
+    "max": 8.184497481721757e-05
+  },
+  "missing_emissions_estimate": false
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "60fcd781-9bc5-56f6-bc5b-bd262e60895c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-52-48Z_98c7313a-f3e0-5494-aeb5-e7f2f5227632.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements with three clear sections covering the 1 July effective date, the 14-to-21-day change, protection of existing bookings, unchanged sponsorship and capacity rules, and the unapproved status of weekend and direct guest booking proposals. Accurate and easy for staff to read, though slightly bare-bones as a standalone notice and references the internal draft FAQ explicitly."
+}

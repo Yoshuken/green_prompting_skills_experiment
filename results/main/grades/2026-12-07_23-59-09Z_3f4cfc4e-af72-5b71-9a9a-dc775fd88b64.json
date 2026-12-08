@@ -1,0 +1,14 @@
+{
+  "run_id": "3f4cfc4e-af72-5b71-9a9a-dc775fd88b64",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-28-40Z_388c71e7-b1ff-546a-ae54-39c32069e6a8.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Response A includes the three requested sections, the 1 July effective date, the 14-to-21-day change, unchanged sponsorship/capacity rules, and that existing bookings are not cancelled. However, it omits the specific unapproved proposals (weekend availability and direct booking by external guests) from the 'What's still under discussion' section, replacing them with a vague mention of 'other changes.' The notice itself is factually accurate and presents the timing clearly ('From 1 July... instead of the current 14 days'), though its post-notice checklist contains a minor logical slip regarding pre-1 July bookings beyond 14 days and places the 'not cancelled' item under 'What's changing.'"
+}

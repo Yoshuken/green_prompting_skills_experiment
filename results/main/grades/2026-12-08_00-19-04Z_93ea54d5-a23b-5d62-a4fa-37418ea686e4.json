@@ -1,0 +1,14 @@
+{
+  "run_id": "93ea54d5-a23b-5d62-a4fa-37418ea686e4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-48-33Z_b1571552-40ea-5c02-b912-222dd1b31461.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers every required detail from the notes (failed 90-day attempts, queue delay timing and unconfirmed cause, successful 7-day test, no deploys/config changes, unretried 90-day export, engineering's request ID ask, and ongoing customer status). Well-formatted for quick reading, clearly separates facts from causation, and provides concrete, prioritized next steps."
+}

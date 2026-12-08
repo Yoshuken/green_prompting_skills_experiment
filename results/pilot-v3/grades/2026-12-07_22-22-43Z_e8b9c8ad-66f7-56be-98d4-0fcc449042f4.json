@@ -1,0 +1,14 @@
+{
+  "run_id": "e8b9c8ad-66f7-56be-98d4-0fcc449042f4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-07_22-23-41Z_aceda495-0f61-5e05-b65b-0c084eeff1ba.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response B covers all required elements and acceptance criteria accurately, with clear source attribution and strong synthesis by decision relevance. Minor blemishes include a brief conversational preamble before the pasteable text and phrasing unapproved expansion as 'on hold', but overall execution is strong."
+}

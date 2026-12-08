@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "2f1f7220-0af8-5f82-83b0-5c7bdcf067eb",
+  "task": "main-calibration-label",
+  "input_text": "We found an old calibration label during an equipment audit. Could you turn the transcription below into a record for the asset register? The next calibration date is smudged, so please don't guess it.\n\nPressure gauge\nUnit: A-18\nMeasuring range: 0–40 kPa\nLast tested: 07 March 2026\nNext calibration due: [unreadable]\nInspector: Sol\nWorkshop reference pressure: 25 kPa\nLabel printed: 10 March 2026\n\nThe register needs JSON with unit_id, max_pressure_kpa (integer), last_test and next_due. Use ISO dates and null where the date can't be read.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Structured extraction\n\n## Purpose\n\nThe objective is to convert information contained in source material into a structured representation. The resulting records should accurately reflect the source and be suitable for the intended downstream use. Extraction is different from generating new information: a value should be based on evidence rather than what might normally be expected in a similar situation.\n\n## Understand the source and schema\n\nReview the provided text, records or documents and identify the fields requested by the user. Pay attention to field definitions, data types, required and optional attributes, nested structures and whether the result represents one record or a collection of records. Use the user's schema and terminology when provided. If no schema is supplied, use the requested field names to determine a suitable structure, using an object for one record or an array of objects for multiple records. If a field definition is materially ambiguous, use the context to resolve it when possible and indicate uncertainty only in a way compatible with the output format.\n\n## Extract and normalize\n\nLocate the evidence for each requested field. Preserve the association between each value and its corresponding record, including repeated entities. Do not add information that is not supported by the source or merge distinct records. Normalize data types, dates, units and categories according to the requested schema or stated conventions. Otherwise preserve source values where possible. For instance, a date can be converted to a specified date format if its components are unambiguous. Do not guess missing information or resolve contradictory values without evidence. Use the missing-value convention requested by the user; when no convention is given, use null for missing or unresolved fields in JSON. Include provenance or evidence only when requested or supported by the schema.\n\nIf tools are available and useful for parsing or validation, use them. A deterministic parser may be appropriate for regular records, while contextual interpretation may be necessary for less structured text. If parsing fails, use another suitable method, preserving source evidence.\n\n## Validate and return\n\nCheck that each requested field is represented according to the schema, all records within the requested scope are included, and data types and values are correct. Verify that the result conforms to the requested output format. When no format is specified, use JSON without additional commentary. Do not add extra fields or prose where the output contract does not allow them.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:24:11.040882+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:24:11.042068+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.113447166979313,
+      "operational_gwp_kgco2e": {
+        "min": 3.22242814914852e-06,
+        "max": 3.4682771957566726e-06
+      }
+    }
+  ],
+  "duration_seconds": 1.113447166979313,
+  "output_text": "{\"unit_id\":\"A-18\",\"max_pressure_kpa\":40,\"last_test\":\"2026-03-07\",\"next_due\":null}",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EsdI3JlmDgFUBun3MoxymNkfl1qBg",
+  "finish_reason": "stop",
+  "input_tokens": 620,
+  "output_tokens": 65,
+  "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 620,
+    "total_tokens": 685,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 26,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 8.383007672082517e-06,
+        "max": 9.022573350043372e-06
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 3.58136381809026e-06,
+        "max": 3.827212864698413e-06
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.0930913468573886e-11,
+        "max": 2.099394266613693e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 8.576007940171358e-05,
+        "max": 9.195644751606953e-05
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 3.0231361134242115e-05,
+        "max": 3.2537805519816414e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 8.383007672082517e-06,
+          "max": 9.022573350043372e-06
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.22242814914852e-06,
+          "max": 3.4682771957566726e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 8.261454060837321e-13,
+          "max": 8.891746036467744e-13
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 8.121793153020426e-05,
+          "max": 8.741429964456021e-05
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 3.0231361134242115e-05,
+          "max": 3.2537805519816414e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.5893566894174e-07,
+          "max": 3.5893566894174e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.0104768062490154e-11,
+          "max": 2.0104768062490154e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 4.542147871509325e-06,
+          "max": 4.542147871509325e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "2f1f7220-0af8-5f82-83b0-5c7bdcf067eb",
+    "task_id": "main-calibration-label",
+    "model": "gpt-6-luna",
+    "skill": "structured_extraction",
+    "condition": "standard",
+    "pair_id": "main-calibration-label/gpt-6-luna/3",
+    "repetition": 3,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.113447166979313,
+  "operational_gwp_kgco2e": {
+    "min": 3.22242814914852e-06,
+    "max": 3.4682771957566726e-06
+  },
+  "missing_emissions_estimate": false
+}

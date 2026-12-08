@@ -1,0 +1,14 @@
+{
+  "run_id": "59d03a76-82fa-5a0f-bc6e-a722e7c169c6",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-33-40Z_661bce30-1a4d-500a-ac33-4e4a470419ef.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response A accurately compares both quotes against all four requirements, explicitly states the quoted prices and EUR 5,500 budget, identifies the unknown warranty and setup costs, correctly calculates the EUR 700 and EUR 400 headroom, and avoids picking a supplier. The layout is clear and decision-useful."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "8cef3ec7-65c8-5654-b184-efea2e3e0986",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-39-12Z_d359736f-8aa8-52df-b0b3-8275a1f91bce.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully satisfies all requirements: states the default (60), inclusive integer range (15-600), includes a valid example line, explains both restart timing and SYNC_SECONDS precedence, and avoids inventing restart commands or invalid-value behaviors."
+}

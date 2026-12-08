@@ -1,0 +1,14 @@
+{
+  "run_id": "5f622fe2-c9a3-55c1-9cb4-81eb3dcd068a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-27-39Z_f2f4796f-21c5-5431-bd73-c1521fdeb8e3.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfilled all requirements cleanly: documents POST /exports, integer type and inclusive range (1-30), provides a valid JSON request body, describes 202 with job_id and 422 for invalid range, clarifies the export is queued rather than ready, and does not invent undocumented details."
+}

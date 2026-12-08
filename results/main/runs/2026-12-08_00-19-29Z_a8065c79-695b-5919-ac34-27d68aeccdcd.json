@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "a8065c79-695b-5919-ac34-27d68aeccdcd",
+  "task": "main-configuration-guide",
+  "input_text": "A few administrators have contacted support saying they changed the sync interval in the configuration file but nothing happened. I'd like to add a short explanation to our configuration docs.\n\nEngineering notes:\n- Config key: sync_seconds. Whole numbers 15–600 inclusive, default 60.\n- If the environment variable SYNC_SECONDS is set, it overrides the config-file value.\n- Changes only take effect after the service restarts.\n- Config-file syntax is key = value.\n\nCould you write a brief entry for a system administrator, with one example config line, and explain the two reasons a changed file might not affect the running service? We don't have a documented restart command, so don't add one.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:19:29.988437+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:19:29.989762+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.7454196250764653,
+      "operational_gwp_kgco2e": {
+        "min": 6.0830346553819255e-06,
+        "max": 6.567168162548749e-06
+      }
+    }
+  ],
+  "duration_seconds": 1.7454196250764653,
+  "output_text": "### Sync interval\n\nSet `sync_seconds` to a whole number of seconds from 15 to 600. The default is 60.\n\n```ini\nsync_seconds = 120\n```\n\nIf the running service doesn’t use the value in the config file, `SYNC_SECONDS` may be set in the environment and override it. Otherwise, the service may not have been restarted since the file changed; configuration changes take effect after a restart.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EsdDWd7SWwxR9vhGNrKaV7E4jQs2A",
+  "finish_reason": "stop",
+  "input_tokens": 438,
+  "output_tokens": 128,
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 438,
+    "total_tokens": 566,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 30,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.5824751965093457e-05,
+        "max": 1.7084204377077912e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 6.647502510197046e-06,
+        "max": 7.13163601736387e-06
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.3176602452577666e-11,
+        "max": 3.330072148777874e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.000160459579822832,
+        "max": 0.0001726616585711022
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 5.706827551998437e-05,
+        "max": 6.161019677157683e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.5824751965093457e-05,
+          "max": 1.7084204377077912e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 6.0830346553819255e-06,
+          "max": 6.567168162548749e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.5595293061599602e-12,
+          "max": 1.6836483413610283e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00015331652693861145,
+          "max": 0.00016551860568688164
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 5.706827551998437e-05,
+          "max": 6.161019677157683e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.644678548151205e-07,
+          "max": 5.644678548151205e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.161707314641771e-11,
+          "max": 3.161707314641771e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 7.1430528842205666e-06,
+          "max": 7.1430528842205666e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "a8065c79-695b-5919-ac34-27d68aeccdcd",
+    "task_id": "main-configuration-guide",
+    "model": "gpt-6-luna",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-configuration-guide/gpt-6-luna/3",
+    "repetition": 3,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.7454196250764653,
+  "operational_gwp_kgco2e": {
+    "min": 6.0830346553819255e-06,
+    "max": 6.567168162548749e-06
+  },
+  "missing_emissions_estimate": false
+}

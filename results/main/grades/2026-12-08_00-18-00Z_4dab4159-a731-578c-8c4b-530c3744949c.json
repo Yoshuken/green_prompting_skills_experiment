@@ -1,0 +1,14 @@
+{
+  "run_id": "4dab4159-a731-578c-8c4b-530c3744949c",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-47-06Z_d430c5ab-3236-5473-ba9e-3d2a31ab5671.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria. Accurately explains the case-sensitive header requirement, allows extra columns anywhere in the first row, reassures users that no partial data was imported and no cleanup is needed, and provides clear, accessible steps and examples."
+}

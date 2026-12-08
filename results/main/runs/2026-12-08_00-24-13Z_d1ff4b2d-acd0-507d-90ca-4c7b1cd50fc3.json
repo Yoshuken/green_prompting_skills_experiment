@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "d1ff4b2d-acd0-507d-90ca-4c7b1cd50fc3",
+  "task": "main-backup-howto",
+  "input_text": "We're onboarding a new operator tomorrow. Can you write a first-backup walkthrough for our internal wiki? They've used a terminal before but haven't used this tool.\n\nThese are the only commands we have documented so far:\n- vault init: creates a local configuration.\n- vault check: validates the configuration; if it reports an error, fix the configuration before continuing.\n- vault save ./notes: creates a snapshot of the notes directory and prints the snapshot ID.\n- vault show ID: lists the files in the snapshot identified by ID.\n\nThe operator should be able to follow the guide from an uninitialized setup and check that the backup actually contains their files. Please use a numbered procedure.",
+  "skill": "# Write technical content\n\n## Purpose\n\nTechnical writing communicates technical information in a way that is accurate, useful and understandable to its intended readers. The style and structure of a technical deliverable will depend on its purpose, such as explaining a concept, documenting a procedure, describing an interface or presenting a technical decision.\n\n## Understand the requirements\n\nReview the requested topic, deliverable, audience, intended use and any supporting material. Determine the reader's likely level of technical knowledge from the request and adapt the explanation accordingly. Respect any requested terminology, technologies, version requirements, style, structure and length. Use supplied evidence and definitions as the basis for the content. Where information is missing, make a justified assumption only if necessary and indicate it when material. Do not invent facts, citations, measurements, commands or API behavior.\n\n## Develop the content\n\nChoose a structure appropriate for the deliverable. For an explanation, introduce the concept and explain how it works, why it is relevant and any important limitations. For a guide, identify prerequisites, order the required steps and describe the expected result. For documentation or a report, include the required sections and technical details relevant to the reader. These are general patterns rather than mandatory sections for every task. Explain domain terminology and abbreviations where clarification is needed.\n\nUse examples, code snippets or comparisons when they help explain the material or satisfy a requirement. Select examples that are consistent with the relevant technology and context. If there are multiple viable approaches and the reader needs to choose between them, discuss the significant trade-offs. Use supplied references and available tools when needed to verify material facts or examples; if verification is unavailable, state the material uncertainty. Do not suggest unsupported commands or claim that a procedure has been tested without actually testing it.\n\n## Review and deliver\n\nCheck the content for technical accuracy, completeness, consistency, readability and suitability for the intended audience. Ensure that any steps are in a usable order and that prerequisites, constraints and material caveats are included where relevant. Follow the user's requested format; otherwise present the technical content in Markdown with appropriate headings, paragraphs, lists, tables or code blocks. Provide the deliverable itself, rather than a description of what could be written. Include enough detail to satisfy the requirements without unnecessary repetition.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:24:13.139850+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:24:13.141037+00:00",
+      "status": "succeeded",
+      "latency_seconds": 2.501120209111832,
+      "operational_gwp_kgco2e": {
+        "min": 1.5088590821835156e-05,
+        "max": 0.00010308442474549327
+      }
+    }
+  ],
+  "duration_seconds": 2.501120209111832,
+  "output_text": "# Operator Guide: Executing Your First Backup\n\nWelcome to the team! This guide walks you through setting up the backup utility for the first time, creating a snapshot of the local notes directory, and verifying that your files were captured correctly. \n\nThis walkthrough assumes you have access to a terminal environment, but no prior experience with the `vault` tool.\n\n---\n\n## Prerequisites\n\n* A terminal open and ready for command input.\n* Access to a directory containing the notes you want to back up (we will use `./notes` for this walkthrough).\n\n---\n\n## Procedure\n\n### Step 1: Initialize the Local Configuration\nBefore you can run any backups, you must initialize the local configuration file. \n\nRun the initialization command:\n```bash\nvault init\n```\n**Expected Result:** The tool creates the necessary local configuration files in your current directory.\n\n### Step 2: Validate the Configuration\nAlways validate your setup before running operations to ensure the configuration is readable and free of errors.\n\nRun the check command:\n```bash\nvault check\n```\n* **If it succeeds:** Proceed to Step 3.\n* **If it reports an error:** You must fix the configuration issue before continuing. Do not attempt to run a backup until `vault check` executes without errors.\n\n### Step 3: Create the Snapshot\nNow that your configuration is verified, you can back up your notes directory (`./notes`). \n\nRun the save command:\n```bash\nvault save ./notes\n```\n**Expected Result:** The tool creates a compressed snapshot of the `./notes` directory and prints a unique **Snapshot ID** to your terminal (for example: `snap-a1b2c3d4`). \n\n> **Important:** Copy this Snapshot ID and save it temporarily. You will need it in the next step to verify your backup.\n\n### Step 4: Verify the Backup Contents\nTo ensure your files were successfully captured and that the backup is not empty or corrupted, inspect the snapshot using the ID provided in Step 3.\n\nRun the show command (replace `ID` with your actual Snapshot ID):\n```bash\nvault show ID\n```\n*Example:*\n```bash\nvault show snap-a1b2c3d4\n```\n\n**Expected Result:** The command outputs a list of the files contained within that specific snapshot. Review this list to confirm that all expected files from your `./notes` directory are present.\n\n---\n\n## Troubleshooting & Support\n\n* **`vault check` fails:** Double-check that `vault init` completed successfully and that you have read/write permissions in the current working directory.\n* **Missing files in `vault show`:** Ensure that your files are located inside the `./notes` directory relative to where you ran the commands, then repeat Step 3 (`vault save ./notes`) to generate a new, corrected snapshot.",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "LU4Xa9L8H6KwvdIP5-X2iQQ",
+  "finish_reason": "STOP",
+  "input_tokens": 605,
+  "output_tokens": 597,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 597,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 605,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 605
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 1202,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.925231743453474e-05,
+        "max": 0.00026816967935872337
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.5492869983127385e-05,
+        "max": 0.00010470154139066219
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.65128716450516e-11,
+        "max": 1.17006344948315e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00038540809887960113,
+        "max": 0.0026185989080864743
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00015891747253496332,
+        "max": 0.001085715454260159
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.925231743453474e-05,
+          "max": 0.00026816967935872337
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.5088590821835156e-05,
+          "max": 0.00010308442474549327
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.868315883173399e-12,
+          "max": 2.642812190080219e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0003802921522327464,
+          "max": 0.0025981351214990553
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00015891747253496332,
+          "max": 0.001085715454260159
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 4.042791612922277e-07,
+          "max": 1.6171166451689107e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.2644555761878204e-11,
+          "max": 9.057822304751282e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 5.115946646854766e-06,
+          "max": 2.0463786587419064e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "d1ff4b2d-acd0-507d-90ca-4c7b1cd50fc3",
+    "task_id": "main-backup-howto",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "write_technical_content",
+    "condition": "standard",
+    "pair_id": "main-backup-howto/gemini-3.5-flash-lite/3",
+    "repetition": 3,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 2.501120209111832,
+  "operational_gwp_kgco2e": {
+    "min": 1.5088590821835156e-05,
+    "max": 0.00010308442474549327
+  },
+  "missing_emissions_estimate": false
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "603712c8-ee34-5da9-b087-3b605d4d5249",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-39-12Z_d359736f-8aa8-52df-b0b3-8275a1f91bce.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully satisfies all requirements: states the default (60), inclusive integer range (15-600), provides a valid example line, clearly explains both causes of ineffective file edits (missing restart and SYNC_SECONDS override), and avoids inventing commands or unspecified behaviors."
+}

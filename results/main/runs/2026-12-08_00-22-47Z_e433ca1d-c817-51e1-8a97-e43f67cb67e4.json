@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "e433ca1d-c817-51e1-8a97-e43f67cb67e4",
+  "task": "main-policy-delta",
+  "input_text": "HR asked me to put together a notice for staff about the room-booking policy update. There are a couple of versions floating around and I don't want to announce anything that hasn't actually been approved.\n\nCurrent policy:\nStaff can book meeting rooms up to 14 days in advance. External guests must have a staff sponsor. Bookings are subject to room capacity.\n\nApproved revision — effective 1 July:\nStaff may book rooms up to 21 days in advance. Guest sponsorship and capacity limits remain unchanged. Bookings already made are not cancelled by this revision.\n\nDraft FAQ from facilities:\nWe're considering extending room availability to weekends and allowing some external guests to book directly. Neither proposal has been approved. The FAQ is for internal discussion only.\n\nCould you write the staff notice with separate sections for what's changing, what's staying the same and what's still under discussion?",
+  "skill": "# Synthesize documents\n\n## Purpose\n\nDocument synthesis involves bringing together information from one or more sources in a way that answers the user's question and makes relationships between findings visible. The aim is to produce a faithful account of the material, not simply to repeat each document or introduce information from unrelated sources.\n\n## Establish the scope\n\nIdentify the question, intended audience, supplied documents and expected deliverable. Review the relevant source material, including definitions, findings, methods, limitations and contextual details that are necessary for the request. Keep track of which source supports each claim. If a requested source is unavailable or incomplete, explain the resulting limitation rather than assuming what it contains. Use external information only when the user requests or authorizes it, and distinguish it from the supplied material.\n\n## Organize and synthesize the evidence\n\nIdentify the main concepts and claims in the documents. Consider how the sources relate to one another and organize the response in a way that addresses the question. A thematic organization is often useful when different documents discuss similar topics, while a source-by-source organization may be preferable when the request calls for individual summaries. When comparing sources, identify meaningful agreements, differences and contradictions, and consider differences in methods, populations, definitions or assumptions when they explain the findings. Do not force agreement when sources conflict.\n\nPreserve important qualifications, units and numerical results. Distinguish findings reported by the sources from interpretations or implications derived from them. Support material claims with source identifiers and locations where available, and do not fabricate citations. Use the level of detail appropriate to the user's question. Available reading or search tools can be used to locate relevant passages. If targeted retrieval does not provide sufficient evidence, inspect the broader relevant source material.\n\n## Present the synthesis\n\nFollow the format requested by the user. In the absence of specific formatting requirements, use clear headings for the main concepts, explain the important findings, and include a concluding synthesis of the relationships between sources when relevant. Tables may be useful for direct comparisons. Ensure that the response addresses every requested topic, reflects significant limitations and preserves the meaning of the underlying material. Do not repeat overlapping findings unnecessarily, although relevant source-specific distinctions should remain visible.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:22:47.333310+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:22:47.334191+00:00",
+      "status": "succeeded",
+      "latency_seconds": 1.3707486250204965,
+      "operational_gwp_kgco2e": {
+        "min": 7.127172136983167e-06,
+        "max": 4.854958839430242e-05
+      }
+    }
+  ],
+  "duration_seconds": 1.3707486250204965,
+  "output_text": "Here is the staff notice structured to clearly distinguish between current rules, the upcoming approved changes, and proposals that are still under discussion.\n\n***\n\n# NOTICE: Room-Booking Policy Update\n\nPlease be advised of an upcoming update to our room-booking policy, effective **1 July**. Below is a summary of what is changing, what remains the same, and what is currently being reviewed for the future.\n\n### What is Changing (Effective 1 July)\n* **Booking Window:** The advance booking window is being extended. Starting July 1, staff may book meeting rooms up to **21 days in advance** (increased from the current 14-day limit).\n* **Existing Bookings:** Any bookings already made prior to this update will **not** be cancelled by this revision.\n\n### What is Staying the Same\n* **Guest Policy:** External guests must still have a staff sponsor. \n* **Capacity Limits:** All bookings remain strictly subject to room capacity limits. \n\n### What is Still Under Discussion\n*Please note that the following items are currently under internal discussion by Facilities and **have not** been approved:*\n* Extending room availability to weekends.\n* Allowing some external guests to book rooms directly.\n\n*Because these proposals are not approved, they will not take effect on July 1 and should not be communicated to external parties.*\n\n***",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "100Xa8eWJbKcvdIPtrqF8Qw",
+  "finish_reason": "STOP",
+  "input_tokens": 631,
+  "output_tokens": 280,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 280,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 631,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 631
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 911,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 1.8541030533254857e-05,
+        "max": 0.00012629965763346103
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 7.34688321023512e-06,
+        "max": 4.942843268731023e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 1.4133713986254495e-11,
+        "max": 6.16728129685865e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00018241325182115155,
+        "max": 0.0012347629294270845
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 7.506547136873193e-05,
+        "max": 0.0005113385319635132
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 1.8541030533254857e-05,
+          "max": 0.00012629965763346103
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 7.127172136983167e-06,
+          "max": 4.854958839430242e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.8272185590522663e-12,
+          "max": 1.2446831259777584e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00017963292021838634,
+          "max": 0.0012236416030160238
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 7.506547136873193e-05,
+          "max": 0.0005113385319635132
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 2.1971107325195286e-07,
+          "max": 8.788442930078115e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 1.2306495427202229e-11,
+          "max": 4.9225981708808916e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 2.7803316027651994e-06,
+          "max": 1.1121326411060797e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "e433ca1d-c817-51e1-8a97-e43f67cb67e4",
+    "task_id": "main-policy-delta",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "synthesize_documents",
+    "condition": "standard",
+    "pair_id": "main-policy-delta/gemini-3.5-flash-lite/2",
+    "repetition": 2,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 1.3707486250204965,
+  "operational_gwp_kgco2e": {
+    "min": 7.127172136983167e-06,
+    "max": 4.854958839430242e-05
+  },
+  "missing_emissions_estimate": false
+}

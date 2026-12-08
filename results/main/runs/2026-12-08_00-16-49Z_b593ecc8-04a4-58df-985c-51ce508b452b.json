@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "run_id": "b593ecc8-04a4-58df-985c-51ce508b452b",
+  "task": "main-dispatch-lines",
+  "input_text": "I'm putting together the dispatch file for our warehouse team. Can you extract the items that actually made it into dispatch DS-7? Please leave out anything still waiting to be packed.\n\nWarehouse handover — DS-7\nOrder 2041: 4 x P-9, Lyon — packed and on pallet 1.\nOrder 2042: 11 x M-3, Bern — packed and on pallet 2.\nOrder 2043: 2 x P-9, Lyon — backordered; supplier due next week.\nOrder 2044: 6 x M-3, Paris — picked but not packed.\nOrder 2045: 3 x T-2, Bern — packed and on pallet 2.\nOrder 2046: 1 x P-9, Lyon — packed separately and included in dispatch DS-7.\n\nOur importer needs a JSON array with sku, units (integer) and destination for each packed line, in the same order as the handover. Keep separate orders as separate lines.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+  "skill": "# Structured extraction\n\nExtract as a data extraction specialist. Return source-grounded records, not generated facts.\n\n## Procedure\n\n- Read the requested schema: field names, meanings, types, required/optional fields, nesting and record cardinality. If absent, use requested fields; one record = object, multiple = array of objects.\n- Match each field to source evidence and the correct record. Preserve distinct records and all in-scope records. Do not invent values, merge entities or resolve contradictions without evidence.\n- Apply specified date, unit, category and type conversions; otherwise preserve source values where possible. Resolve ambiguous terms from context; express uncertainty only in a schema-compatible way.\n- Use the requested missing-value convention; otherwise use JSON `null` for missing or unresolved fields. Include provenance only if requested or allowed by the schema.\n- Prefer direct extraction or deterministic parsing for regular data; use contextual interpretation for irregular text or as a fallback if parsing fails. Use available tools when needed for parsing or validation.\n- Verify field coverage, record count, source fidelity, data types and format validity.\n\n## Output\n\nReturn exactly the requested format and fields. Default: valid JSON only, object or array as appropriate. No extra keys, commentary or code fences unless requested. Do not offer alternatives for a determinate extraction.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "google_genai",
+  "model": "gemini-3.5-flash-lite",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:16:49.916626+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:16:49.917669+00:00",
+      "status": "succeeded",
+      "latency_seconds": 0.6894580000080168,
+      "operational_gwp_kgco2e": {
+        "min": 3.369292095864128e-06,
+        "max": 2.292502116817368e-05
+      }
+    }
+  ],
+  "duration_seconds": 0.6894580000080168,
+  "output_text": "[\n  {\n    \"sku\": \"P-9\",\n    \"units\": 4,\n    \"destination\": \"Lyon\"\n  },\n  {\n    \"sku\": \"M-3\",\n    \"units\": 11,\n    \"destination\": \"Bern\"\n  },\n  {\n    \"sku\": \"T-2\",\n    \"units\": 3,\n    \"destination\": \"Bern\"\n  },\n  {\n    \"sku\": \"P-9\",\n    \"units\": 1,\n    \"destination\": \"Lyon\"\n  }\n]",
+  "response_model": "gemini-3.5-flash-lite",
+  "response_id": "ckwXa9GkA5L-vdIPx_aigQw",
+  "finish_reason": "STOP",
+  "input_tokens": 559,
+  "output_tokens": 132,
+  "usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 132,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 559,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 559
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 691,
+    "traffic_type": null
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 8.7650678872636e-06,
+        "max": 5.9638452570691156e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 3.4784427306299628e-06,
+        "max": 2.336162370723702e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 6.97756206644313e-12,
+        "max": 3.033242800545482e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 8.630072934673203e-05,
+        "max": 0.0005833261663969535
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 3.5486374468575694e-05,
+        "max": 0.00024145305979035022
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 8.7650678872636e-06,
+          "max": 5.9638452570691156e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.369292095864128e-06,
+          "max": 2.292502116817368e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 8.637974402898278e-13,
+          "max": 5.877369500841614e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 8.491948371896467e-05,
+          "max": 0.0005778011838858841
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 3.5486374468575694e-05,
+          "max": 0.00024145305979035022
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.0915063476583479e-07,
+          "max": 4.3660253906333914e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 6.113764626153303e-12,
+          "max": 2.445505850461321e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.3812456277673524e-06,
+          "max": 5.5249825110694095e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "b593ecc8-04a4-58df-985c-51ce508b452b",
+    "task_id": "main-dispatch-lines",
+    "model": "gemini-3.5-flash-lite",
+    "skill": "structured_extraction",
+    "condition": "green",
+    "pair_id": "main-dispatch-lines/gemini-3.5-flash-lite/4",
+    "repetition": 4,
+    "position": 1
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 0.6894580000080168,
+  "operational_gwp_kgco2e": {
+    "min": 3.369292095864128e-06,
+    "max": 2.292502116817368e-05
+  },
+  "missing_emissions_estimate": false
+}

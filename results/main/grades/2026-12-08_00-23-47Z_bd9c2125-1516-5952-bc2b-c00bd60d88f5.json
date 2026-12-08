@@ -1,0 +1,14 @@
+{
+  "run_id": "bd9c2125-1516-5952-bc2b-c00bd60d88f5",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-52-56Z_1d814dc5-1747-52f2-a230-e6ed1013a7a4.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully addresses all acceptance criteria in a concise, unified brief ready to paste. Clearly distinguishes North-only scope and training readiness from overall release readiness, treats Ivo's Tuesday session as a possible fix rather than a verified one, and separates team interest from pending expansion approval."
+}

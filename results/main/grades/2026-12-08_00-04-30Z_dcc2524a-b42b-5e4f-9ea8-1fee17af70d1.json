@@ -1,0 +1,14 @@
+{
+  "run_id": "dcc2524a-b42b-5e4f-9ea8-1fee17af70d1",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-34-04Z_97c7324d-0851-5ee2-91c2-a81c88e22059.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria. Clearly explains the limit default (20) and range (1-50), distinguishes between the `next_cursor` response field and `cursor` query parameter, provides the exact two-request example with `limit=10` and `cursor=abc`, and includes a clear Python loop for fetching all pages without inventing undocumented headers or fields."
+}

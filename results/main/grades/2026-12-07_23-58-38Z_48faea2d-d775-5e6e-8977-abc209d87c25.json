@@ -1,0 +1,14 @@
+{
+  "run_id": "48faea2d-d775-5e6e-8977-abc209d87c25",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-28-14Z_3e77bd54-aee6-5406-8fb1-a096c028e396.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Accurately compares both bids against every requirement (quantity, delivery, setup, warranty, and EUR 5,500 budget), clearly distinguishes quoted totals from compliant totals, correctly identifies the EUR 700 and EUR 400 budget headroom, highlights missing costs, and refrains from recommending a supplier."
+}

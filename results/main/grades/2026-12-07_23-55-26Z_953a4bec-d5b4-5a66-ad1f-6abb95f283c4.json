@@ -1,0 +1,14 @@
+{
+  "run_id": "953a4bec-d5b4-5a66-ad1f-6abb95f283c4",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-25-52Z_c88f28be-8ece-5e8a-9d7b-7f1bc13eab0d.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Compares both bids accurately against all requirements and the EUR 5,500 budget, highlights the EUR 700 and EUR 400 headroom before missing costs, notes both price and availability uncertainty for Pine's warranty extension, distinguishes quoted totals from compliant totals, and makes no recommendation."
+}

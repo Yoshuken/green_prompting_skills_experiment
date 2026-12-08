@@ -1,0 +1,14 @@
+{
+  "run_id": "885ba3ec-3231-52d5-8e61-dbb33971da76",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-30-59Z_d072ed0b-3859-5c9e-8287-8c7f911e2c6a.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Refactors the loop into a clean, readable list comprehension using r.get(\"status\") == \"open\" and \"id\" in r, preserving all edge cases (absent keys, null IDs, duplicates, order) and returning Python source only."
+}

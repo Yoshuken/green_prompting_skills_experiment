@@ -1,0 +1,14 @@
+{
+  "run_id": "3cf732fb-324c-54b8-bcdb-7a9e19532a44",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-46Z_e9359771-8edf-56d6-a7cf-22b5e768abb5.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets the requirements and is ready to paste directly into the brief. It clearly attributes findings to their respective updates, avoids conflating training readiness or a planned demo with release readiness, and explicitly clarifies inside the brief that North cannot yet be confirmed for release without QA sign-off (with only a minor flaw of listing the dropped Friday launch under 'Pending decisions and next steps')."
+}

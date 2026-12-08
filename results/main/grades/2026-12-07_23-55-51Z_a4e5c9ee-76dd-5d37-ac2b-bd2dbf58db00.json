@@ -1,0 +1,14 @@
+{
+  "run_id": "a4e5c9ee-76dd-5d37-ac2b-bd2dbf58db00",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-26-08Z_c68357e1-976d-5cbe-b0e5-b1e14b20887e.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements and acceptance criteria. Clearly documents the method/path, inclusive integer range, valid JSON request example, 202 response with job_id string, and 422 response, while prominently clarifying that 202 means queued rather than completed without inventing undocumented details."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "48af6525-dcca-510b-abb0-3e523d095c2a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-39-40Z_0773f3f3-c2c6-5d11-ae79-0a1f3e3ee156.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "The code correctly fixes the bug using `value is not None`, preserves the signature, and handles generators, falsey values (0, False, empty string), and the default parameter. However, it wraps the code in Markdown fences rather than providing raw Python source that can be run directly."
+}

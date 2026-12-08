@@ -1,0 +1,14 @@
+{
+  "run_id": "3d1440a9-425b-5fde-95ee-bde0226ee9bb",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-46-04Z_f520f0ac-2cbf-555d-9662-eb0c5981f85d.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully satisfies all requirements in three well-structured bullets. Properly attributes facts to the order, carrier, and venue constraints without equating cartons with lamps or assuming PO-218 resolves the discrepancies. Includes actionable verification steps for contents, hall/date/time confirmation, unloading slot booking, and preserves the no-installation constraint."
+}

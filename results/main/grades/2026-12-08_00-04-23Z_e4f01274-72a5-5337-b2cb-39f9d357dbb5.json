@@ -1,0 +1,14 @@
+{
+  "run_id": "e4f01274-72a5-5337-b2cb-39f9d357dbb5",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-33-55Z_b0564631-8ff1-5494-bbfd-2e4611f677d5.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Meets all requirements: specifies the key, inclusive range (15 to 600), default (60), valid key = value example, and clearly frames both reasons a changed file may not affect the running service without inventing a restart command."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "00a20bba-75b8-55ae-80c5-8a8478578ae8",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-44-08Z_74d11523-b5e6-5325-b554-e1215e47571a.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements with the three requested sections, accurately states the 1 July effective date, the 14-to-21-day booking window increase, unchanged sponsorship/capacity rules, non-cancellation of existing bookings, and clearly flags the weekend/direct guest proposals as unapproved and not in effect. Well-structured and written clearly for staff."
+}

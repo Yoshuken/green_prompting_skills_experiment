@@ -1,0 +1,14 @@
+{
+  "run_id": "7deae03a-5290-53aa-8070-ab4d1b403742",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-33-14Z_34aa3d9e-2b57-518c-be1a-dc38135c1bde.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response A preserves both function interfaces, fixes input mutation via sorted(), handles adjacent ranges with <=, prevents nested ranges from shortening the interval using max(), and handles empty inputs properly. The code is clear and has no unnecessary dependencies."
+}

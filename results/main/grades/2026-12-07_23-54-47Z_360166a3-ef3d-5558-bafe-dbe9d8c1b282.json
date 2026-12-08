@@ -1,0 +1,14 @@
+{
+  "run_id": "360166a3-ef3d-5558-bafe-dbe9d8c1b282",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-25-24Z_a0f097d7-1562-57dc-90a2-ec1693210647.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Covers all required information accurately across the three requested sections, clearly distinguishing approved changes from unapproved proposals. However, as a 'staff notice', it lacks a notice header or introductory context and awkwardly retains meta-language from the prompt ('Facilities has drafted an internal FAQ... the FAQ remains for internal discussion only') rather than adapting it cleanly for a general staff audience."
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "35d4205a-d03b-599b-9089-bec19981cf72",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-24-59Z_17bf2313-eb3c-5a93-a9eb-63f9e3232ed6.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Fulfills all requirements and accurately reflects the source notes without overstating progress or inventing dates. However, retaining internal role attributions like '(Lab lead)' and '(Finance / project admin)' makes the bullets read like internal summary notes rather than polished, funder-appropriate communication."
+}

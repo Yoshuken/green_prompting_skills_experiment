@@ -1,0 +1,14 @@
+{
+  "run_id": "dfa3bbd3-b43a-539b-b29f-9d5c127415a2",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-37-09Z_8f19e451-4a98-5261-afe3-4d4ffb0ec4c8.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers the trigger, case-sensitivity, optional extra columns, import state reassurance, and retry steps using clear, accessible language and a direct before-and-after example."
+}

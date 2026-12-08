@@ -1,0 +1,14 @@
+{
+  "run_id": "3304798a-1012-5e1a-88b7-90ca0253e733",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-31-37Z_8822ce80-aeb3-59d5-bd94-d0109a63a336.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all required facts including the failed 90-day exports, successful 7-day test, unretried 90-day request, elevated queue timing with no confirmed cause or link, ongoing customer status, and engineering's request for a request ID. It is concise, scannable, and explicitly warns against treating the queue delay as the confirmed cause."
+}

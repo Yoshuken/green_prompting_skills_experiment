@@ -1,0 +1,14 @@
+{
+  "run_id": "89fbd03c-36b6-5ee3-9604-eb0c3f8388ba",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-37-13Z_8962d427-4f9f-5965-984c-0e167c2cbe63.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Covers all required facts, outstanding tests, engineering's request for a request ID, and ongoing customer/investigation status. Accurately distinguishes observations from causes without claiming recovery or root cause. Clear, scannable layout with prioritized next steps, though the final caveat slightly repeats earlier points."
+}

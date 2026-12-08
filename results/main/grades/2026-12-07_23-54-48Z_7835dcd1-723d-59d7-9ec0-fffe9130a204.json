@@ -1,0 +1,14 @@
+{
+  "run_id": "7835dcd1-723d-59d7-9ec0-fffe9130a204",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-25-31Z_c23a609d-ae61-5ed3-a42d-94a2b25abfb0.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements in three clear bullets covering PO-218, the 40 lamps versus 40 unconfirmed cartons, the Hall B/8 May vs. Hall C/9 May conflict, Hall B's pre-noon window, Hall C's unbooked slot, and the need to verify contents, unloading arrangements, and the lack of installation service. Facts are accurately attributed without equating cartons with lamps."
+}

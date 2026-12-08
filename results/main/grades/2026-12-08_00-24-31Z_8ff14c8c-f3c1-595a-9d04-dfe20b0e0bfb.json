@@ -1,0 +1,14 @@
+{
+  "run_id": "8ff14c8c-f3c1-595a-9d04-dfe20b0e0bfb",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-53-29Z_0be866e0-480e-5e5f-98dc-52cd52f82a3c.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully fulfills all requirements using a clear numbered procedure. Executes the four documented commands in exact dependency order without adding unsupported flags, instructs the operator to stop and fix errors if `vault check` fails, and clearly distinguishes pre-save configuration validation (step 3) from post-save snapshot verification using the printed ID (step 5)."
+}

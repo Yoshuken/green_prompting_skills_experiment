@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "603712c8-ee34-5da9-b087-3b605d4d5249",
+  "task": "main-configuration-guide",
+  "input_text": "A few administrators have contacted support saying they changed the sync interval in the configuration file but nothing happened. I'd like to add a short explanation to our configuration docs.\n\nEngineering notes:\n- Config key: sync_seconds. Whole numbers 15–600 inclusive, default 60.\n- If the environment variable SYNC_SECONDS is set, it overrides the config-file value.\n- Changes only take effect after the service restarts.\n- Config-file syntax is key = value.\n\nCould you write a brief entry for a system administrator, with one example config line, and explain the two reasons a changed file might not affect the running service? We don't have a documented restart command, so don't add one.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:09:21.171658+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:09:21.172949+00:00",
+      "status": "succeeded",
+      "latency_seconds": 2.5512267500162125,
+      "operational_gwp_kgco2e": {
+        "min": 9.33015003769728e-06,
+        "max": 2.5080713096485307e-05
+      }
+    }
+  ],
+  "duration_seconds": 2.5512267500162125,
+  "output_text": "## Sync interval (`sync_seconds`)\n\n`sync_seconds` sets how often the service synchronizes, in seconds. It accepts a whole number from 15 to 600 inclusive. The default is 60.\n\nSet it in the configuration file using `key = value` syntax:\n\n```ini\nsync_seconds = 120\n```\n\nChanges take effect only after the service restarts. Editing the file while the service is running does not change the sync interval.\n\nIf you changed `sync_seconds` and the service still uses the old value, check these two causes:\n\n1. **The service has not been restarted since the change.** Restart the service, then confirm the new value is in use.\n2. **The `SYNC_SECONDS` environment variable is set.** This variable overrides the configuration-file value, so the file setting is ignored while it is present. Unset the variable, or set it to the value you want, and restart the service.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoHbmdA9R2MkaLdfcDEZ",
+  "finish_reason": "end_turn",
+  "input_tokens": 750,
+  "output_tokens": 446,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 750,
+    "output_tokens": 446,
+    "output_tokens_details": {
+      "thinking_tokens": 167
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.42719824081615e-05,
+        "max": 6.524639203039882e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 9.743207112240886e-06,
+        "max": 2.590682724557252e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 2.552822965506818e-11,
+        "max": 5.270248351208353e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0002403837010264823,
+        "max": 0.0006425871978738167
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 7.891709969056684e-05,
+        "max": 0.0002615346680208406
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.42719824081615e-05,
+          "max": 6.524639203039882e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 9.33015003769728e-06,
+          "max": 2.5080713096485307e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.3920038663243158e-12,
+          "max": 6.430031934595804e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00023515667436323185,
+          "max": 0.0006321331445473158
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 7.891709969056684e-05,
+          "max": 0.0002615346680208406
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 4.1305707454360647e-07,
+          "max": 8.261141490872129e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.3136225788743865e-11,
+          "max": 4.627245157748773e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 5.227026663250448e-06,
+          "max": 1.0454053326500896e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "603712c8-ee34-5da9-b087-3b605d4d5249",
+    "task_id": "main-configuration-guide",
+    "model": "claude-haiku-5-5",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-configuration-guide/claude-haiku-5-5/2",
+    "repetition": 2,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 2.5512267500162125,
+  "operational_gwp_kgco2e": {
+    "min": 9.33015003769728e-06,
+    "max": 2.5080713096485307e-05
+  },
+  "missing_emissions_estimate": false
+}

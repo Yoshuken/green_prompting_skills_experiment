@@ -1,0 +1,14 @@
+{
+  "run_id": "be47cbe8-80e0-5964-87d6-a48730b6f7c0",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-28-54Z_84cd0356-e9c7-5bce-9a01-ddd451387a03.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfils all requirements by returning only the corrected Python functions, keeping parameter names and calling conventions intact while fixing the mutable default argument."
+}

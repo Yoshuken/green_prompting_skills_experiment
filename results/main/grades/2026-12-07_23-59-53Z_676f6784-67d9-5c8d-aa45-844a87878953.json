@@ -1,0 +1,14 @@
+{
+  "run_id": "676f6784-67d9-5c8d-aa45-844a87878953",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-29-40Z_f7548c8b-1d7c-58ee-baf5-36de0a01a6f8.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Fulfills all prompt requirements and acceptance criteria, synthesizes by decision relevance, attributes sources clearly, and ends with a brief-ready open question. Minor execution weaknesses: places passed login/password-reset checks under 'What can roll out now' rather than 'Readiness', and states 'Not ready for wider release' when QA has not given release sign-off for any rollout (though it mitigates this in the next bullet and open question)."
+}

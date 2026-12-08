@@ -1,0 +1,14 @@
+{
+  "run_id": "94aa3c63-673b-5b51-90f3-675b3143df79",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-46-44Z_a6898101-e70b-5fad-bb01-905fb3ae4678.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Response A clearly explains cursor-based pagination, distinguishes `next_cursor` from `cursor`, shows both requests with `limit=10` and `cursor=abc`, and includes a working Python loop to fetch all pages until `next_cursor` is `null`. However, it completely omits the default `limit` of 20 and only mentions the valid range (1–50) in a Python code comment rather than explaining it in the guide."
+}

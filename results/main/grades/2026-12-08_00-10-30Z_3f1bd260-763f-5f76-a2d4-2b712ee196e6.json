@@ -1,0 +1,14 @@
+{
+  "run_id": "3f1bd260-763f-5f76-a2d4-2b712ee196e6",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-40-07Z_5cb4ec93-f144-5f2a-8ae3-a32ba6dca5b0.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements with a clear numbered procedure using the four commands in dependency order, explicitly stopping on a failed check and using the printed snapshot ID to verify file contents. Avoids unsupported flags on vault, clearly separates pre-save validation from post-save verification, and puts gaps cleanly in author notes."
+}

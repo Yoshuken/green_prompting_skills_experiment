@@ -1,0 +1,14 @@
+{
+  "run_id": "de1bfc25-0779-53ff-be5e-fbeb1513a9e8",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-34-29Z_592a470f-a04c-509d-bb31-c640531589df.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Correctly replaces the mutable default with None and checks `if ledger is None`, preserving empty dictionary identity and in-place updates. Includes both functions with no extra prose (wrapped in a Python markdown block)."
+}

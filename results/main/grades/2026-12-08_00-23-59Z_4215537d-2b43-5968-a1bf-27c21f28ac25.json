@@ -1,0 +1,14 @@
+{
+  "run_id": "4215537d-2b43-5968-a1bf-27c21f28ac25",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-53-02Z_3605a8af-297b-58a0-b3aa-5ed2e9b893b8.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response B fulfills all requirements: it covers the limit default and valid range, explains items and next_cursor while distinguishing it from the cursor query parameter, demonstrates both requests with limit=10 and cursor=abc, and explains repeating until next_cursor is null along with a Python implementation. It avoids undocumented headers, fabricated totals, and page-number pagination, and includes helpful best-practice notes such as not stopping on short pages."
+}

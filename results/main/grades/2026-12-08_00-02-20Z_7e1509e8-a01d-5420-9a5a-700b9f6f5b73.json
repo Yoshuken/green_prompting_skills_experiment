@@ -1,0 +1,14 @@
+{
+  "run_id": "7e1509e8-a01d-5420-9a5a-700b9f6f5b73",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-32-08Z_61716b3b-7659-5542-b4d9-d76b8c4d7079.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully meets all requirements with three clearly labeled sections and all factual details accurately included (1 July effective date, 14-to-21-day change, existing bookings unaffected, unchanged sponsorship and capacity rules, and unapproved proposals). Well-formatted as a ready-to-send staff notice with appropriate title, intro, and plain, staff-friendly language."
+}

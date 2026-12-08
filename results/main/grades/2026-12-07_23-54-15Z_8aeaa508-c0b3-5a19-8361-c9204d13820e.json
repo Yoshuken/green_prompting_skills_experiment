@@ -1,0 +1,14 @@
+{
+  "run_id": "8aeaa508-c0b3-5a19-8361-c9204d13820e",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-24-56Z_b42f4d9f-6691-5d17-9377-c13ab5c15d9c.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "The response fulfills all requirements: it preserves both function signatures and the standard dict return type, aggregates in a single O(n) pass, preserves first-seen key order, retains teams with negative or zero net totals, leaves the input untouched, and returns only the Python source."
+}

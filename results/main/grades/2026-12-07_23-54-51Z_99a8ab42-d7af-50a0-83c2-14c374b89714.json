@@ -1,0 +1,14 @@
+{
+  "run_id": "99a8ab42-d7af-50a0-83c2-14c374b89714",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-25-31Z_c23a609d-ae61-5ed3-a42d-94a2b25abfb0.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements in three well-structured bullets covering PO-218, the distinction between 40 lamps and 40 unconfirmed cartons, conflicting dates/halls, Hall B's pre-noon receiving window, and Hall C's unbooked slot. Preserves all constraints—including arranging a new venue slot for late delivery or Hall C and noting the lack of installation service—with actionable verification steps."
+}

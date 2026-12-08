@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "run_id": "a93c1dac-fe71-59e2-a521-71bf980df553",
+  "task": "main-policy-delta",
+  "input_text": "HR asked me to put together a notice for staff about the room-booking policy update. There are a couple of versions floating around and I don't want to announce anything that hasn't actually been approved.\n\nCurrent policy:\nStaff can book meeting rooms up to 14 days in advance. External guests must have a staff sponsor. Bookings are subject to room capacity.\n\nApproved revision — effective 1 July:\nStaff may book rooms up to 21 days in advance. Guest sponsorship and capacity limits remain unchanged. Bookings already made are not cancelled by this revision.\n\nDraft FAQ from facilities:\nWe're considering extending room availability to weekends and allowing some external guests to book directly. Neither proposal has been approved. The FAQ is for internal discussion only.\n\nCould you write the staff notice with separate sections for what's changing, what's staying the same and what's still under discussion?",
+  "skill": "# Synthesize documents\n\nWork as an evidence synthesis analyst. Answer the question using the supplied sources.\n\n## Procedure\n\n- Identify scope, audience and deliverable. Retrieve relevant passages, definitions, methods, findings and limitations. Expand reading when targeted retrieval is insufficient.\n- Track source identifiers/locations for material claims. Preserve numerical values, units and qualifications; distinguish reported findings from interpretation. Never invent citations or unseen content. Flag inaccessible or incomplete sources; use external material only if requested or authorized and label it.\n- Group related findings by concept; use source-by-source organization if requested. Merge overlapping claims while retaining attribution and meaningful distinctions.\n- Compare agreements, differences and contradictions. Explain relevant differences in methods, populations, definitions or assumptions; do not force consensus. Define ambiguous terminology where it affects interpretation.\n- Check that every requested topic is covered, claims are traceable and material limitations are retained. Use a comparison table only when useful; present genuine alternative interpretations together if relevant.\n\n## Output\n\nFollow requested format and depth. Otherwise, use Markdown concept headings, concise attributed findings up to 3 sentences per distinct point, and a short integrated conclusion when relevant. Expand for necessary evidence or nuance; avoid repeated summaries.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-07T23:56:41.768042+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-07T23:56:41.769799+00:00",
+      "status": "succeeded",
+      "latency_seconds": 2.031296708039008,
+      "operational_gwp_kgco2e": {
+        "min": 9.758836328107225e-06,
+        "max": 1.0579593914475983e-05
+      }
+    }
+  ],
+  "duration_seconds": 2.031296708039008,
+  "output_text": "# Room-booking policy update\n\nThe approved policy revision takes effect **1 July**.\n\n## What’s changing\nStaff may book meeting rooms up to **21 days in advance**, instead of 14 days.\n\n## What’s staying the same\n- External guests must have a staff sponsor.\n- Bookings remain subject to room capacity.\n- Bookings made before 1 July will not be cancelled because of this revision.\n\n## What’s still under discussion\nWeekend room availability and allowing some external guests to book directly have **not been approved**. These proposals are for internal discussion only and are not part of the policy change taking effect on 1 July.",
+  "response_model": "gpt-6-luna",
+  "response_id": "chatcmpl-EscrSINGAsr2XHSaSXAfbEaEZjNwg",
+  "finish_reason": "stop",
+  "input_tokens": 451,
+  "output_tokens": 217,
+  "usage": {
+    "completion_tokens": 217,
+    "prompt_tokens": 451,
+    "total_tokens": 668,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 77,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    }
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 2.5387191280195692e-05,
+        "max": 2.752235669738809e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.0415638126634566e-05,
+        "max": 1.1236395713003322e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.929080600478218e-11,
+        "max": 3.9501226556646485e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00025427275586047306,
+        "max": 0.0002749590924883999
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 9.155298167406038e-05,
+        "max": 9.925295754590074e-05
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 2.5387191280195692e-05,
+          "max": 2.752235669738809e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 9.758836328107225e-06,
+          "max": 1.0579593914475983e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 2.5019077006632854e-12,
+          "max": 2.7123282525275964e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00024596126399904794,
+          "max": 0.00026664760062697476
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 9.155298167406038e-05,
+          "max": 9.925295754590074e-05
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 6.5680179852734e-07,
+          "max": 6.5680179852734e-07
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.678889830411889e-11,
+          "max": 3.678889830411889e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 8.311491861425122e-06,
+          "max": 8.311491861425122e-06
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      },
+      {
+        "code": "model-arch-multimodal",
+        "message": "The model architecture is multimodal, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "a93c1dac-fe71-59e2-a521-71bf980df553",
+    "task_id": "main-policy-delta",
+    "model": "gpt-6-luna",
+    "skill": "synthesize_documents",
+    "condition": "green",
+    "pair_id": "main-policy-delta/gpt-6-luna/2",
+    "repetition": 2,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 2.031296708039008,
+  "operational_gwp_kgco2e": {
+    "min": 9.758836328107225e-06,
+    "max": 1.0579593914475983e-05
+  },
+  "missing_emissions_estimate": false
+}

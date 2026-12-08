@@ -1,0 +1,14 @@
+{
+  "run_id": "aabd87d5-0f68-5ca6-a98d-246628b51ddd",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-31-04Z_d00020b9-5086-5ae9-b4b2-ac31a043be01.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fully satisfies all requirements and acceptance criteria without choosing a vendor. Clearly attributes all terms, contrasts incomplete quoted totals with compliant totals, states the EUR 700 and EUR 400 headroom accurately, and adds sharp, decision-useful follow-up points for procurement."
+}

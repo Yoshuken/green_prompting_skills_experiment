@@ -1,0 +1,14 @@
+{
+  "run_id": "a9a7a80d-fc17-5ade-bae6-ce47aa81bb76",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-32-08Z_61716b3b-7659-5542-b4d9-d76b8c4d7079.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 0.8333333333333334,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Includes all three requested sections and accurately states every required fact, clearly distinguishing approved changes from unapproved internal proposals. However, it omits a notice title or introductory context, jumping straight into the first subheading, which makes it less complete as a standalone staff notice."
+}

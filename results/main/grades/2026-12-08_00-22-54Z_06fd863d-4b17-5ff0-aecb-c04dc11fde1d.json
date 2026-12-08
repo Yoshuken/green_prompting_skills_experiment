@@ -1,0 +1,14 @@
+{
+  "run_id": "06fd863d-4b17-5ff0-aecb-c04dc11fde1d",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-51-57Z_e5ec4f8f-78bf-5109-bb00-d4619cdebe0b.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 0.6666666666666666,
+  "requirements": 1,
+  "correctness": 2,
+  "quality": 1,
+  "reason": "Response A clearly distinguishes `next_cursor` from the `cursor` query parameter, explains the loop until `next_cursor` is `null`, and shows the two requests with `limit=10` and `cursor=abc`. However, it omits the `limit` parameter's default (`20`) and valid range (`1–50`), failing an explicit acceptance criterion."
+}

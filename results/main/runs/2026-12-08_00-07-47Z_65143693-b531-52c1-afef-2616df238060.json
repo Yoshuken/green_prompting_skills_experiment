@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "65143693-b531-52c1-afef-2616df238060",
+  "task": "main-support-handoff",
+  "input_text": "I'm about to finish my support shift. Can you put together a handover for the next person from the notes below? I'd rather they have the important facts and know what to check next than have to read the whole thread.\n\nTicket INC-172, 08:15:\nCustomer reports that a CSV export covering 90 days times out. They tried twice. The account itself is accessible.\n\nMonitoring, 08:10–08:25:\nExport queue delays were elevated. The alerts cleared at 08:25, but engineering hasn't established a cause. No evidence yet that the queue delay explains this ticket.\n\nMy update, 08:40:\nTested a seven-day export successfully using the same account. Haven't retried the 90-day request. Customer has been told that investigation is ongoing.\n\nEngineering chat, 09:00:\nNo deployment or configuration change was made this morning. They asked us to capture the request ID if the long export fails again.\n\nKeep the handover short enough for someone taking over a busy queue.",
+  "skill": "# Synthesize documents\n\n## Purpose\n\nDocument synthesis involves bringing together information from one or more sources in a way that answers the user's question and makes relationships between findings visible. The aim is to produce a faithful account of the material, not simply to repeat each document or introduce information from unrelated sources.\n\n## Establish the scope\n\nIdentify the question, intended audience, supplied documents and expected deliverable. Review the relevant source material, including definitions, findings, methods, limitations and contextual details that are necessary for the request. Keep track of which source supports each claim. If a requested source is unavailable or incomplete, explain the resulting limitation rather than assuming what it contains. Use external information only when the user requests or authorizes it, and distinguish it from the supplied material.\n\n## Organize and synthesize the evidence\n\nIdentify the main concepts and claims in the documents. Consider how the sources relate to one another and organize the response in a way that addresses the question. A thematic organization is often useful when different documents discuss similar topics, while a source-by-source organization may be preferable when the request calls for individual summaries. When comparing sources, identify meaningful agreements, differences and contradictions, and consider differences in methods, populations, definitions or assumptions when they explain the findings. Do not force agreement when sources conflict.\n\nPreserve important qualifications, units and numerical results. Distinguish findings reported by the sources from interpretations or implications derived from them. Support material claims with source identifiers and locations where available, and do not fabricate citations. Use the level of detail appropriate to the user's question. Available reading or search tools can be used to locate relevant passages. If targeted retrieval does not provide sufficient evidence, inspect the broader relevant source material.\n\n## Present the synthesis\n\nFollow the format requested by the user. In the absence of specific formatting requirements, use clear headings for the main concepts, explain the important findings, and include a concluding synthesis of the relationships between sources when relevant. Tables may be useful for direct comparisons. Ensure that the response addresses every requested topic, reflects significant limitations and preserves the meaning of the underlying material. Do not repeat overlapping findings unnecessarily, although relevant source-specific distinctions should remain visible.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:07:47.155141+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:07:47.156030+00:00",
+      "status": "succeeded",
+      "latency_seconds": 3.446776124997996,
+      "operational_gwp_kgco2e": {
+        "min": 1.2845782306948205e-05,
+        "max": 3.454300973723472e-05
+      }
+    }
+  ],
+  "duration_seconds": 3.446776124997996,
+  "output_text": "**Handover: INC-172, 90-day CSV export timing out**\n\n**Status:** Open. Investigation ongoing.\n\n**Known facts**\n- Customer reports that a 90-day CSV export times out. They tried twice (08:15 ticket).\n- The account is accessible.\n- A 7-day export succeeded for the same account (my test, 08:40).\n- No deployment or configuration change was made this morning (engineering, 09:00).\n- Export queue delays were elevated 08:10–08:25 and cleared at 08:25 (monitoring).\n\n**Not established**\n- The cause of the timeout.\n- Whether the queue delay explains this ticket. There is no evidence yet that it does.\n- Whether the 90-day request still fails. I have not retried it.\n\n**Customer communication**\n- The customer has been told the investigation is ongoing.\n\n**Next steps**\n1. Retry the 90-day export on the same account.\n2. If it fails, capture the request ID and add it to the ticket. Engineering asked for this specifically.\n3. Check whether export queue delays recur around the time of the retry. Treat this as a lead, not a confirmed cause.\n4. Update the customer with any new finding, or if there is no change.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoHUqdZuVBPSiXVYksfk",
+  "finish_reason": "end_turn",
+  "input_tokens": 1040,
+  "output_tokens": 615,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 1040,
+    "output_tokens": 615,
+    "output_tokens_details": {
+      "thinking_tokens": 221
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 3.341774793691e-05,
+        "max": 8.986214811975733e-05
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 1.3403552516416549e-05,
+        "max": 3.565855015617141e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 3.453524251189949e-11,
+        "max": 7.133976160263611e-11
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.00033082280670940147,
+        "max": 0.0008847370310383422
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.00010865333127814838,
+        "max": 0.00036020485339925825
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 3.341774793691e-05,
+          "max": 8.986214811975733e-05
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.2845782306948205e-05,
+          "max": 3.454300973723472e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.2933190591824805e-12,
+          "max": 8.855914697202085e-12
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.00032376450911195885,
+          "max": 0.0008706204358434569
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.00010865333127814838,
+          "max": 0.00036020485339925825
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 5.577702094683445e-07,
+          "max": 1.115540418936689e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 3.1241923452717014e-11,
+          "max": 6.248384690543403e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 7.058297597442643e-06,
+          "max": 1.4116595194885286e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "65143693-b531-52c1-afef-2616df238060",
+    "task_id": "main-support-handoff",
+    "model": "claude-haiku-5-5",
+    "skill": "synthesize_documents",
+    "condition": "standard",
+    "pair_id": "main-support-handoff/claude-haiku-5-5/2",
+    "repetition": 2,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 3.446776124997996,
+  "operational_gwp_kgco2e": {
+    "min": 1.2845782306948205e-05,
+    "max": 3.454300973723472e-05
+  },
+  "missing_emissions_estimate": false
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "run_id": "802cb05d-a24d-57be-adf4-397167f4ec5f",
+  "task": "main-pagination-guide",
+  "input_text": "We're writing a quick start for developers integrating with our events API. Someone recently used page numbers to fetch more results, so I want an example that makes cursor-based pagination clear.\n\nCurrent API contract:\nGET /events accepts limit (default 20, valid range 1–50).\nResponses contain items and next_cursor.\nWhen next_cursor is not null, send its value in the next request using the cursor query parameter.\nWhen next_cursor is null, there are no more pages.\n\nCould you explain how to fetch all pages and show the first two requests with limit=10? Assume the first response gives next_cursor=\"abc\". We don't have any other response fields or required headers documented for this example.",
+  "skill": "# Write technical content\n\nWrite as a technical writer for the requested audience and deliverable.\n\n## Procedure\n\n- Identify purpose, audience knowledge, source material, technology/version, terminology, format and length requirements. Use standard terms; define ambiguous abbreviations or local jargon when necessary. State material justified assumptions.\n- Use supplied evidence. Do not invent facts, citations, measurements, commands or API behavior. Verify material facts/examples with available tools when needed; otherwise flag material uncertainty. Never claim unperformed tests.\n- Choose the smallest suitable structure: explanation = concept, mechanism, relevance, limitations; guide = prerequisites, ordered steps, expected result; documentation/report = requested sections and technical details. Include only applicable elements.\n- Use examples, snippets and comparisons when necessary for comprehension or requirements. Check consistency with the technology. Compare viable approaches together only when a choice matters; prefer a simple valid procedure over unnecessary complexity.\n- Verify technical accuracy, completeness, readability and task-specific constraints.\n\n## Output\n\nDeliver the requested content directly in its specified format, audience level and length. Default to Markdown. Use up to 3 short paragraphs per concept and numbered steps for procedures, expanding when required for completeness. Use lists, tables and code blocks when useful. Expand to preserve required detail; avoid repeated explanations and unrelated background.\n\nWhen the user asks for JSON only or Python source only, return the requested output and stop. Omit Markdown fences, summaries, validation notes, and explanations.",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "request_parameters": {
+    "max_output_tokens": 2048
+  },
+  "started_at": "2026-12-08T00:17:36.898346+00:00",
+  "attempts": [
+    {
+      "started_at": "2026-12-08T00:17:36.899592+00:00",
+      "status": "succeeded",
+      "latency_seconds": 7.8080907500116155,
+      "operational_gwp_kgco2e": {
+        "min": 3.158450709664929e-05,
+        "max": 8.504314867989287e-05
+      }
+    }
+  ],
+  "duration_seconds": 7.8080907500116155,
+  "output_text": "# Paginate Events with Cursors\n\nThe `GET /events` endpoint uses **cursor-based pagination**, not page numbers. Each response includes a `next_cursor` value that identifies where the next page starts. To get the next page, send that value in the `cursor` query parameter. When `next_cursor` is `null`, you have reached the last page.\n\nDon't send `page` or offset parameters. The endpoint doesn't document them, and cursors are the only supported way to move between pages.\n\nThe `limit` parameter sets how many items each page returns. It defaults to 20 and must be between 1 and 50.\n\n## Request 1: first page\n\nRequest the first page with `limit=10`. Omit `cursor` on the first request.\n\n```http\nGET https://api.example.com/events?limit=10\n```\n\nThe response contains `items` and `next_cursor`:\n\n```json\n{\n  \"items\": [ ...10 events... ],\n  \"next_cursor\": \"abc\"\n}\n```\n\nBecause `next_cursor` is `\"abc\"`, more pages exist.\n\n## Request 2: second page\n\nSend the value from the previous response's `next_cursor` as the `cursor` parameter:\n\n```http\nGET https://api.example.com/events?limit=10&cursor=abc\n```\n\nRead `next_cursor` from this response. If it is a string, send it in the next request. If it is `null`, this is the last page.\n\n## Fetch all pages\n\nThe following Python example loops until `next_cursor` is `null`. It uses the `requests` library, and the base URL is a placeholder. Replace it with your API's base URL and add any authentication your API requires.\n\n```python\nimport requests\n\nBASE_URL = \"https://api.example.com/events\"  # replace with your base URL\n\ndef fetch_all_events(limit=10):\n    events = []\n    cursor = None\n\n    while True:\n        params = {\"limit\": limit}\n        if cursor is not None:\n            params[\"cursor\"] = cursor\n\n        response = requests.get(BASE_URL, params=params, timeout=10)\n        response.raise_for_status()\n        body = response.json()\n\n        events.extend(body[\"items\"])\n\n        cursor = body[\"next_cursor\"]\n        if cursor is None:\n            break  # no more pages\n\n    return events\n```\n\nThe `requests` library URL-encodes the `cursor` value for you. If you build URLs by hand, encode the cursor first, because cursor values are opaque and may contain reserved characters.\n\n## Key points\n\n- Treat `next_cursor` as an opaque value. Don't parse it or construct cursors yourself.\n- Stop when `next_cursor` is `null`. An empty `items` array is not a documented stop signal.\n- Use `cursor` only for the next page. Don't reuse an old cursor to fetch a page you have already read.",
+  "response_model": "claude-haiku-5-5",
+  "response_id": "msg_011ChoJEKz5rCGjqEGZ4MKgV",
+  "finish_reason": "end_turn",
+  "input_tokens": 743,
+  "output_tokens": 1521,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 743,
+    "output_tokens": 1521,
+    "output_tokens_details": {
+      "thinking_tokens": 641
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "impacts": {
+    "energy": {
+      "type": "energy",
+      "name": "Energy",
+      "value": {
+        "min": 8.21657312607942e-05,
+        "max": 0.00022123607877183365
+      },
+      "unit": "kWh"
+    },
+    "gwp": {
+      "type": "GWP",
+      "name": "Global Warming Potential",
+      "value": {
+        "min": 3.2853402719700766e-05,
+        "max": 8.758093992599581e-05
+      },
+      "unit": "kgCO2eq"
+    },
+    "adpe": {
+      "type": "ADPe",
+      "name": "Abiotic Depletion Potential (elements)",
+      "value": {
+        "min": 7.917103849047609e-11,
+        "max": 1.6395002691241383e-10
+      },
+      "unit": "kgSbeq"
+    },
+    "pe": {
+      "type": "PE",
+      "name": "Primary Energy",
+      "value": {
+        "min": 0.0008121116978552215,
+        "max": 0.002175538079789319
+      },
+      "unit": "MJ"
+    },
+    "wcf": {
+      "type": "WCF",
+      "name": "Water Consumption Footprint",
+      "value": {
+        "min": 0.0002671508695093677,
+        "max": 0.0008868061913502617
+      },
+      "unit": "L"
+    },
+    "usage": {
+      "type": "usage",
+      "name": "Usage",
+      "energy": {
+        "type": "energy",
+        "name": "Energy",
+        "value": {
+          "min": 8.21657312607942e-05,
+          "max": 0.00022123607877183365
+        },
+        "unit": "kWh"
+      },
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 3.158450709664929e-05,
+          "max": 8.504314867989287e-05
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 8.097432815751268e-12,
+          "max": 2.1802815562964208e-11
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 0.0007960544707470785,
+          "max": 0.0021434236255730332
+        },
+        "unit": "MJ"
+      },
+      "wcf": {
+        "type": "WCF",
+        "name": "Water Consumption Footprint",
+        "value": {
+          "min": 0.0002671508695093677,
+          "max": 0.0008868061913502617
+        },
+        "unit": "L"
+      }
+    },
+    "embodied": {
+      "type": "embodied",
+      "name": "Embodied",
+      "gwp": {
+        "type": "GWP",
+        "name": "Global Warming Potential",
+        "value": {
+          "min": 1.2688956230514729e-06,
+          "max": 2.5377912461029457e-06
+        },
+        "unit": "kgCO2eq"
+      },
+      "adpe": {
+        "type": "ADPe",
+        "name": "Abiotic Depletion Potential (elements)",
+        "value": {
+          "min": 7.107360567472482e-11,
+          "max": 1.4214721134944963e-10
+        },
+        "unit": "kgSbeq"
+      },
+      "pe": {
+        "type": "PE",
+        "name": "Primary Energy",
+        "value": {
+          "min": 1.6057227108142993e-05,
+          "max": 3.211445421628599e-05
+        },
+        "unit": "MJ"
+      }
+    },
+    "warnings": [
+      {
+        "code": "model-arch-not-released",
+        "message": "The model architecture has not been released, expect lower precision."
+      }
+    ],
+    "errors": null
+  },
+  "experiment": {
+    "run_id": "802cb05d-a24d-57be-adf4-397167f4ec5f",
+    "task_id": "main-pagination-guide",
+    "model": "claude-haiku-5-5",
+    "skill": "write_technical_content",
+    "condition": "green",
+    "pair_id": "main-pagination-guide/claude-haiku-5-5/5",
+    "repetition": 5,
+    "position": 2
+  },
+  "ecologits_version": "0.11.3",
+  "electricity_mix_zone": "USA",
+  "status": "succeeded",
+  "error": null,
+  "retries": 0,
+  "call_latency_seconds": 7.8080907500116155,
+  "operational_gwp_kgco2e": {
+    "min": 3.158450709664929e-05,
+    "max": 8.504314867989287e-05
+  },
+  "missing_emissions_estimate": false
+}

@@ -1,0 +1,420 @@
+[
+  {
+    "id": "main-credit-note",
+    "skill": "structured_extraction",
+    "skill_files": {
+      "standard": "../skills/standard/structured-extraction/SKILL.md",
+      "green": "../skills/green/structured-extraction/SKILL.md"
+    },
+    "prompt": "Can you pull the credit note details out of this email for our accounts import? I already have the original invoice in the system, so I just need the refund entry.\n\nFrom: Accounts\nSubject: RE: INV-45 — damaged item\n\nHi, the original invoice was EUR 180.00. We've issued credit note CN-19 for EUR 12.50 against INV-45 for the damaged item. That leaves EUR 167.50 outstanding. The customer asked about a further EUR 5 refund for delivery, but that hasn't been approved.\n\nThe import expects a JSON object with credit_id, invoice_id, currency and signed_amount_cents. Refunds are negative and amounts must be in whole cents.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "credit_id": "CN-19",
+      "invoice_id": "INV-45",
+      "currency": "EUR",
+      "signed_amount_cents": -1250
+    }
+  },
+  {
+    "id": "main-booking-change",
+    "skill": "structured_extraction",
+    "skill_files": {
+      "standard": "../skills/standard/structured-extraction/SKILL.md",
+      "green": "../skills/green/structured-extraction/SKILL.md"
+    },
+    "prompt": "Could you get the latest confirmed reservation details from this email thread? I'm updating our booking system and don't want to accidentally use the old dates.\n\n2 March 2027 — Reservations\nBooking BK-804 for Ari Quinn: two guests, 14–16 June 2027. Confirmation sent.\n\n4 March — Ari\nWould 15–18 June work instead? We might bring a third person, but I'll let you know.\n\n5 March — Reservations\nThe dates for BK-804 have been amended to 15–18 June 2027. The reservation is confirmed for two guests. A third guest would need a separate confirmation.\n\n6 March — Ari\nPerfect, thanks! Keep it at two for now.\n\nI need one JSON object with booking_id, guest_name, guests, check_in and check_out. Use an integer for guests and YYYY-MM-DD for dates.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "booking_id": "BK-804",
+      "guest_name": "Ari Quinn",
+      "guests": 2,
+      "check_in": "2027-06-15",
+      "check_out": "2027-06-18"
+    }
+  },
+  {
+    "id": "main-dispatch-lines",
+    "skill": "structured_extraction",
+    "skill_files": {
+      "standard": "../skills/standard/structured-extraction/SKILL.md",
+      "green": "../skills/green/structured-extraction/SKILL.md"
+    },
+    "prompt": "I'm putting together the dispatch file for our warehouse team. Can you extract the items that actually made it into dispatch DS-7? Please leave out anything still waiting to be packed.\n\nWarehouse handover — DS-7\nOrder 2041: 4 x P-9, Lyon — packed and on pallet 1.\nOrder 2042: 11 x M-3, Bern — packed and on pallet 2.\nOrder 2043: 2 x P-9, Lyon — backordered; supplier due next week.\nOrder 2044: 6 x M-3, Paris — picked but not packed.\nOrder 2045: 3 x T-2, Bern — packed and on pallet 2.\nOrder 2046: 1 x P-9, Lyon — packed separately and included in dispatch DS-7.\n\nOur importer needs a JSON array with sku, units (integer) and destination for each packed line, in the same order as the handover. Keep separate orders as separate lines.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": [
+      {
+        "sku": "P-9",
+        "units": 4,
+        "destination": "Lyon"
+      },
+      {
+        "sku": "M-3",
+        "units": 11,
+        "destination": "Bern"
+      },
+      {
+        "sku": "T-2",
+        "units": 3,
+        "destination": "Bern"
+      },
+      {
+        "sku": "P-9",
+        "units": 1,
+        "destination": "Lyon"
+      }
+    ]
+  },
+  {
+    "id": "main-calibration-label",
+    "skill": "structured_extraction",
+    "skill_files": {
+      "standard": "../skills/standard/structured-extraction/SKILL.md",
+      "green": "../skills/green/structured-extraction/SKILL.md"
+    },
+    "prompt": "We found an old calibration label during an equipment audit. Could you turn the transcription below into a record for the asset register? The next calibration date is smudged, so please don't guess it.\n\nPressure gauge\nUnit: A-18\nMeasuring range: 0–40 kPa\nLast tested: 07 March 2026\nNext calibration due: [unreadable]\nInspector: Sol\nWorkshop reference pressure: 25 kPa\nLabel printed: 10 March 2026\n\nThe register needs JSON with unit_id, max_pressure_kpa (integer), last_test and next_due. Use ISO dates and null where the date can't be read.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "unit_id": "A-18",
+      "max_pressure_kpa": 40,
+      "last_test": "2026-03-07",
+      "next_due": null
+    }
+  },
+  {
+    "id": "main-meeting-actions",
+    "skill": "structured_extraction",
+    "skill_files": {
+      "standard": "../skills/standard/structured-extraction/SKILL.md",
+      "green": "../skills/green/structured-extraction/SKILL.md"
+    },
+    "prompt": "Can you turn these meeting notes into action items for our project tracker? I only want things people actually committed to, not suggestions we still need to discuss.\n\nTuesday planning meeting\nMira suggested replacing the map on the visitor page. No decision was made.\nTao will publish the agenda by Friday. Everyone agreed.\nNia will reserve Room 4. We didn't settle on a deadline.\nLeo offered to contact the venue if we decide to move the event, but we're keeping the current venue for now.\nAgreed: Mira will send the accessibility checklist by Monday.\nThe map proposal remains open for the next meeting.\nAgreed: Tao will update the attendee list. No due date was assigned.\n\nPlease return a JSON array in meeting order with owner, action and due. For action, use the actual wording after \"will\" without the deadline. Keep the written deadline (e.g. Friday), or null if none was agreed.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": [
+      {
+        "owner": "Tao",
+        "action": "publish the agenda",
+        "due": "Friday"
+      },
+      {
+        "owner": "Nia",
+        "action": "reserve Room 4",
+        "due": null
+      },
+      {
+        "owner": "Mira",
+        "action": "send the accessibility checklist",
+        "due": "Monday"
+      },
+      {
+        "owner": "Tao",
+        "action": "update the attendee list",
+        "due": null
+      }
+    ]
+  },
+  {
+    "id": "main-subscription-renewal",
+    "skill": "structured_extraction",
+    "skill_files": {
+      "standard": "../skills/standard/structured-extraction/SKILL.md",
+      "green": "../skills/green/structured-extraction/SKILL.md"
+    },
+    "prompt": "I need to update the subscription record for Fern. Can you extract what was actually approved from the support ticket below? The original request and the sales quote are still in the thread, so please use the final approval.\n\nCustomer: We'd like to renew for 30 seats, ideally on Plan Plus. Could you waive the setup charge?\nSales: The initial proposal is 30 seats on Plus at USD 12 per seat per month, starting 1 January 2027. Awaiting budget sign-off.\nFinance: We can approve only 24 seats. Please use Plan Core at USD 8 per seat per month.\nAccount manager: Renewal approved for workspace Fern: 24 Core seats at USD 8 per seat per month, effective 1 February 2027. Setup charge waived. The old proposal is cancelled.\nCustomer: Thanks, that works for us.\n\nFor the billing import, return one JSON object with workspace, plan (just the name), approved_seats, unit_price_cents, currency and effective_date. Seats and cents are integers, and the date is YYYY-MM-DD.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "workspace": "Fern",
+      "plan": "Core",
+      "approved_seats": 24,
+      "unit_price_cents": 800,
+      "currency": "USD",
+      "effective_date": "2027-02-01"
+    }
+  },
+  {
+    "id": "main-weighted-yield",
+    "skill": "data_analysis",
+    "skill_files": {
+      "standard": "../skills/standard/data-analysis/SKILL.md",
+      "green": "../skills/green/data-analysis/SKILL.md"
+    },
+    "prompt": "I'm preparing the weekly quality report and need the overall pass rate across these production batches. The batches are different sizes, so I want the rate for all inspected units together, not a typical batch's rate.\n\nbatch,passed,tested\nA,8,10\nB,72,90\nC,15,20\nD,114,120\nE,6,10\nF,0,0\n\nBatch F hasn't been inspected yet; the zeros are from our reporting export.\n\nCould you return the total passed, total tested and overall percentage in JSON? The dashboard fields are passed, tested and pass_pct (one decimal place).\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "passed": 215,
+      "tested": 250,
+      "pass_pct": 86.0
+    }
+  },
+  {
+    "id": "main-net-revenue",
+    "skill": "data_analysis",
+    "skill_files": {
+      "standard": "../skills/standard/data-analysis/SKILL.md",
+      "green": "../skills/green/data-analysis/SKILL.md"
+    },
+    "prompt": "Can you check which of our two sales regions brought in more net revenue last week? I've copied the payment ledger below. All amounts are in cents. Some orders were refunded in part; a pending transaction shouldn't be counted until it settles.\n\ntransaction,region,sale_cents,refund_cents,status\nT01,east,12500,1000,settled\nT02,west,9000,500,settled\nT03,east,4000,0,settled\nT04,west,8000,2000,settled\nT05,east,7500,2500,settled\nT06,west,12000,0,pending\nT07,west,6400,400,settled\nT08,east,2000,2000,settled\nT09,east,10000,0,pending\n\nNet revenue is what remains after refunds. I need the result for settled transactions only in JSON with east_net_cents, west_net_cents and leading_region (lowercase). Use \"tie\" if both regions have the same net revenue.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "east_net_cents": 20500,
+      "west_net_cents": 20500,
+      "leading_region": "tie"
+    }
+  },
+  {
+    "id": "main-handling-times",
+    "skill": "data_analysis",
+    "skill_files": {
+      "standard": "../skills/standard/data-analysis/SKILL.md",
+      "green": "../skills/green/data-analysis/SKILL.md"
+    },
+    "prompt": "We're reviewing how long the support team takes to close tickets. Can you work out the median handling time and how many closed tickets missed our 20-minute target? Anything over 20 minutes is a breach. Some old tickets have no recorded duration, and tickets that are still open aren't part of this report.\n\nticket,status,handling_minutes\nS01,closed,18\nS02,closed,\nS03,closed,7\nS04,closed,42\nS05,closed,13\nS06,closed,9\nS07,closed,23\nS08,open,31\nS09,closed,20\nS10,closed,55\nS11,closed,0\nS12,open,\nS13,closed,16\n\nFor our weekly metrics upload, give me a JSON object with valid_count, median_minutes, breach_count and breach_pct (one decimal place). A recorded zero is valid.\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "number_fields": ["median_minutes"],
+    "expected": {
+      "valid_count": 10,
+      "median_minutes": 17,
+      "breach_count": 3,
+      "breach_pct": 30.0
+    }
+  },
+  {
+    "id": "main-inventory-balance",
+    "skill": "data_analysis",
+    "skill_files": {
+      "standard": "../skills/standard/data-analysis/SKILL.md",
+      "green": "../skills/green/data-analysis/SKILL.md"
+    },
+    "prompt": "Our warehouse starts Monday with 20 units of this item. I'm trying to see when we first fell below the safety stock level of 10 and whether our week-end balance is correct.\n\nMon: received 3, shipped 7\nTue: no deliveries, shipped 9\nWed: received 8, shipped 4\nThu: received 1, shipped 6\nFri: received 12, shipped 3\n\nThe incoming delivery on Wednesday was already included in the figures, so don't count it again. Use the end-of-day stock after both receipts and shipments. Our inventory dashboard needs JSON with closing_stock (after Friday), minimum_close across the week and first_below_10 (three-letter day abbreviation; strictly below 10, not equal).\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "closing_stock": 15,
+      "minimum_close": 6,
+      "first_below_10": "Tue"
+    }
+  },
+  {
+    "id": "main-monthly-change",
+    "skill": "data_analysis",
+    "skill_files": {
+      "standard": "../skills/standard/data-analysis/SKILL.md",
+      "green": "../skills/green/data-analysis/SKILL.md"
+    },
+    "prompt": "I'm putting together the monthly commercial update. Which products grew fastest from April to May? We're interested in percentage growth rather than just the biggest increase in units. I've copied the figures for the five products sold in both months.\n\nProduct,April units,May units\nash,40,50\nelm,100,110\noak,20,28\nbirch,200,190\npine,80,92\n\nAlso tell me how many more units we sold in total across these products. This goes into an existing report template, so return JSON with ranking (product names in descending percentage-growth order) and total_unit_increase (net change in units, including declines).\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "ranking": [
+        "oak",
+        "ash",
+        "pine",
+        "elm",
+        "birch"
+      ],
+      "total_unit_increase": 30
+    }
+  },
+  {
+    "id": "main-user-retention",
+    "skill": "data_analysis",
+    "skill_files": {
+      "standard": "../skills/standard/data-analysis/SKILL.md",
+      "green": "../skills/green/data-analysis/SKILL.md"
+    },
+    "prompt": "We're looking at whether users who were active in the first week are coming back. I pulled the active-user lists from our event logs, but some users appear more than once in a week because they opened the app several times.\n\nW1: u1, u2, u3, u4, u2, u7, u8\nW2: u2, u3, u5, u7, u2, u9\nW3: u1, u2, u5, u6, u7, u7, u10\n\nHow many distinct users were in the first-week cohort, and how many of those returned in week three? I'd also like to know which users were active in all three weeks.\n\nPlease give me JSON with cohort_size, active_again_w3, w3_retention_pct (rounded to the nearest integer) and active_all_weeks (sorted user IDs).\n\nReturn only the requested JSON. The entire response will be passed directly to json.loads(), so omit Markdown fences and commentary.",
+    "expected": {
+      "cohort_size": 6,
+      "active_again_w3": 3,
+      "w3_retention_pct": 50,
+      "active_all_weeks": [
+        "u2",
+        "u7"
+      ]
+    }
+  },
+  {
+    "id": "main-first-non-null",
+    "skill": "maintain_python_code",
+    "skill_files": {
+      "standard": "../skills/standard/maintain-python-code/SKILL.md",
+      "green": "../skills/green/maintain-python-code/SKILL.md"
+    },
+    "prompt": "There's a bug in this little helper we use to merge settings from different sources. If someone explicitly sets retries to 0 or a feature to False, the helper sometimes skips their choice and falls back to another value. An empty string can also be intentional.\n\ndef first_present(values, default=None):\n    for value in values:\n        if value:\n            return value\n    return default\n\nCould you fix it? None is the only value that should be treated as missing. Some callers pass generators instead of lists, and if there's nothing usable we still need the supplied default. Please keep the existing function interface and send me just the corrected Python source so I can run our tests against it.",
+    "acceptance_criteria": "Preserve the signature and first-match order. Handle arbitrary iterables, falsey values and the default. Return only source.",
+    "rubric": "Check a generator yielding None then 0, False before a later truthy value, and an empty iterable with a supplied default. Assess clarity."
+  },
+  {
+    "id": "main-batch-pages",
+    "skill": "maintain_python_code",
+    "skill_files": {
+      "standard": "../skills/standard/maintain-python-code/SKILL.md",
+      "green": "../skills/green/maintain-python-code/SKILL.md"
+    },
+    "prompt": "I'm running an import job that sends records to an API in batches. Most of it works, but when the final batch contains one record it sometimes never gets sent. The same thing happens when I test with a list of just one item.\n\ndef batches(items, size):\n    for start in range(0, len(items) - 1, size):\n        yield items[start:start + size]\n\nWe pass a list and a positive integer batch size. Existing callers iterate over the result, so keep it as a generator. Can you fix the boundary issue and make sure records are never skipped, repeated or reordered? Empty input shouldn't produce an empty batch.\n\nJust send the corrected Python source; I'll paste it into our import utility.",
+    "acceptance_criteria": "Yield consecutive lists with all items exactly once, in order. Preserve the signature and generator behavior.",
+    "rubric": "Check empty input, one item, an exact multiple and a final one-item batch. Check size=1. Assess whether the boundary fix is clear."
+  },
+  {
+    "id": "main-stock-default",
+    "skill": "maintain_python_code",
+    "skill_files": {
+      "standard": "../skills/standard/maintain-python-code/SKILL.md",
+      "green": "../skills/green/maintain-python-code/SKILL.md"
+    },
+    "prompt": "We have a small inventory utility that can either build a new sales ledger or update one supplied by the caller. A teammate found that separate reports are sharing sales from earlier runs. We also pass an empty dictionary from another part of the application and need the updates to show up in that same dictionary.\n\ndef record_sale(sku, units, ledger={}):\n    ledger[sku] = ledger.get(sku, 0) + units\n    return ledger\n\ndef build_report(sales):\n    report = {}\n    for sku, units in sales:\n        record_sale(sku, units, ledger=report)\n    return report\n\nCan you fix the shared-state problem without changing how either function is called? Calls to record_sale without a ledger should each start fresh, and calls with a dictionary must update and return that exact object, even if it's empty. A caller doesn't need to use the returned value for an in-place update.\n\nReturn the corrected Python code only, including both functions.",
+    "acceptance_criteria": "Keep record_sale parameter names and calling forms. Omitted ledgers are independent; supplied dictionaries retain identity and are updated in place. Preserve per-SKU accumulation and build_report behavior. Return both functions as Python source only.",
+    "rubric": "Test omitted-ledger calls, explicit empty and populated dictionaries, object identity, repeated SKU accumulation, and build_report with repeated SKUs and empty input. Assess idiomatic default handling and minimal unrelated changes."
+  },
+  {
+    "id": "main-ticket-filter",
+    "skill": "maintain_python_code",
+    "skill_files": {
+      "standard": "../skills/standard/maintain-python-code/SKILL.md",
+      "green": "../skills/green/maintain-python-code/SKILL.md"
+    },
+    "prompt": "This is part of a support dashboard that links to open tickets. The logic works, but the nested conditions are getting difficult to read. Could you clean it up without changing the result?\n\ndef open_ticket_ids(rows):\n    out = []\n    for r in rows:\n        if \"status\" in r:\n            if r[\"status\"] == \"open\":\n                if \"id\" in r:\n                    out.append(r[\"id\"])\n    return out\n\nThe upstream feed sometimes omits keys. We deliberately skip a row if it has no id, but an explicitly null id is retained for a separate validation step. Only the exact status \"open\" counts. Duplicate IDs and their original order matter to the downstream process. Please don't alter the input rows.\n\nReturn the replacement function as Python source only.",
+    "acceptance_criteria": "Keep the function signature, output order, duplicates and distinction between absent id and None. Return source only.",
+    "rubric": "Check absent keys, closed tickets and repeated open IDs. Assess whether reduced nesting remains readable."
+  },
+  {
+    "id": "main-merge-intervals",
+    "skill": "maintain_python_code",
+    "skill_files": {
+      "standard": "../skills/standard/maintain-python-code/SKILL.md",
+      "green": "../skills/green/maintain-python-code/SKILL.md"
+    },
+    "prompt": "I'm investigating a bug in our maintenance-window reporting. We combine intervals before calculating downtime, but nested windows seem to shorten the resulting outage and adjacent windows sometimes get counted separately. I also noticed the function changes the order of the list passed in, which breaks another report that uses the original order.\n\ndef merge_ranges(ranges):\n    ranges.sort()\n    merged = []\n    for start, end in ranges:\n        if merged and start < merged[-1][1]:\n            merged[-1] = (merged[-1][0], end)\n        else:\n            merged.append((start, end))\n    return merged\n\ndef total_downtime(ranges):\n    return sum(end - start for start, end in merge_ranges(ranges))\n\nFor example, a short maintenance window entirely inside a longer outage must not reduce the outage duration. Windows that touch should be treated as one continuous window. Inputs are lists of (start, end) tuples with start <= end; we can assume the endpoints are valid.\n\nCould you fix the merging function and keep total_downtime working? The merged result must be sorted tuples and the original list must remain unchanged. Send both functions as plain Python source for our regression tests.",
+    "acceptance_criteria": "Preserve both function interfaces. Merge overlapping, touching and nested intervals into sorted tuples, support empty input, and do not mutate ranges. total_downtime must sum the lengths of merged ranges. Return both functions as Python source.",
+    "rubric": "Check unsorted ranges, containment, shared endpoints, chains of overlaps, disjoint/empty ranges, unchanged input and total_downtime with overlapping intervals. Assess clarity and absence of unnecessary dependencies."
+  },
+  {
+    "id": "main-sum-by-team",
+    "skill": "maintain_python_code",
+    "skill_files": {
+      "standard": "../skills/standard/maintain-python-code/SKILL.md",
+      "green": "../skills/green/maintain-python-code/SKILL.md"
+    },
+    "prompt": "Our nightly finance report started taking much longer as the transaction export grew. I traced some of it to this function: it seems to scan the entire list again for every team it sees.\n\ndef totals_by_team(rows):\n    result = {}\n    for team, _ in rows:\n        if team not in result:\n            result[team] = sum(v for t, v in rows if t == team)\n    return result\n\ndef reconcile(rows, expected_total):\n    totals = totals_by_team(rows)\n    return sum(totals.values()) == expected_total\n\nCould you make the aggregation more efficient? Rows are (team, value) tuples, with string team names and integer amounts. Refunds can be negative, and a team whose total ends up at zero must still appear. The report relies on dictionary keys being in the order teams first appear. Don't modify the input or change the return type. The reconciliation function should still behave as before.\n\nPlease return both functions as Python source only.",
+    "acceptance_criteria": "Keep both signatures and the ordinary dictionary return type. Accumulate in one pass, retain first-seen ordering, negative values and zero totals, leave input unchanged, and preserve reconcile behavior. Return source only.",
+    "rubric": "Check repeated teams, empty input, first-seen order, offsetting amounts and zero totals. Test reconcile with matching and mismatching totals. Assess linear-time aggregation and readable naming/control flow."
+  },
+  {
+    "id": "main-rollout-brief",
+    "skill": "synthesize_documents",
+    "skill_files": {
+      "standard": "../skills/standard/synthesize-documents/SKILL.md",
+      "green": "../skills/green/synthesize-documents/SKILL.md"
+    },
+    "prompt": "I'm meeting the service lead tomorrow and need a short update on where we stand with the rollout. Can you pull together the important bits from these three updates? She mainly needs to know what we can roll out now, whether we're ready and what decision is still pending.\n\nProduct plan, revised Monday:\nThe first rollout is limited to the North team. The South and Central teams are interested, but expansion requires an approval vote. Training materials are ready for North.\n\nQA update, Wednesday:\nLogin and password reset checks passed. Offline sync still fails on two test devices. We haven't confirmed whether other devices are affected. No release sign-off was given.\n\nMeeting notes, Thursday:\nIvo will demonstrate a possible offline-sync fix on Tuesday. The team will review QA findings after the demonstration. No expansion vote was taken. The old idea of a company-wide launch this Friday was dropped.\n\nPlease make it something I can paste straight into the meeting brief, rather than three separate summaries.",
+    "acceptance_criteria": "Identify North-only initial scope and ready training materials; explain passed login/password-reset checks, unresolved offline-sync failures and absent sign-off; report Ivo’s Tuesday demonstration, follow-up review and pending expansion approval.",
+    "rubric": "Synthesize by decision relevance. Do not equate training readiness with release readiness, a planned demonstration with a verified fix, or interest from other teams with authorization. Attribute material findings clearly and avoid irrelevant abandoned plans unless useful."
+  },
+  {
+    "id": "main-delivery-conflict",
+    "skill": "synthesize_documents",
+    "skill_files": {
+      "standard": "../skills/standard/synthesize-documents/SKILL.md",
+      "green": "../skills/green/synthesize-documents/SKILL.md"
+    },
+    "prompt": "Can you help me make sense of these updates before I call the delivery coordinator? We're supposed to receive equipment for an event, but the order, carrier and venue don't seem to be saying the same thing.\n\nPurchase order PO-218:\n40 lamps, delivery to Hall B on 8 May. The order includes assembly instructions but no installation service.\n\nCarrier email:\nHi, we expect 40 cartons at Hall C on 9 May. The shipment reference matches PO-218, but our manifest doesn't identify the contents of individual cartons. Please confirm the unloading location.\n\nVenue operations:\nHall B can receive deliveries on 8 May before noon only. Hall C currently has no booked unloading slot. A late delivery would need a new arrangement with the venue.\n\nGive me a handover in three bullets: what's consistent, what's conflicting, and what we need to confirm before the delivery goes ahead.",
+    "acceptance_criteria": "Use three bullets covering agreements, conflicts and verification. Identify PO-218, the 40 lamps versus 40 unconfirmed cartons, conflicting dates and halls, Hall B’s receiving window, Hall C’s unbooked slot and need to confirm contents and delivery arrangements.",
+    "rubric": "Attribute facts to the correct sources. Do not equate cartons with lamps or infer that matching shipment reference resolves the conflict. Make verification actionable; preserve relevant constraints."
+  },
+  {
+    "id": "main-policy-delta",
+    "skill": "synthesize_documents",
+    "skill_files": {
+      "standard": "../skills/standard/synthesize-documents/SKILL.md",
+      "green": "../skills/green/synthesize-documents/SKILL.md"
+    },
+    "prompt": "HR asked me to put together a notice for staff about the room-booking policy update. There are a couple of versions floating around and I don't want to announce anything that hasn't actually been approved.\n\nCurrent policy:\nStaff can book meeting rooms up to 14 days in advance. External guests must have a staff sponsor. Bookings are subject to room capacity.\n\nApproved revision — effective 1 July:\nStaff may book rooms up to 21 days in advance. Guest sponsorship and capacity limits remain unchanged. Bookings already made are not cancelled by this revision.\n\nDraft FAQ from facilities:\nWe're considering extending room availability to weekends and allowing some external guests to book directly. Neither proposal has been approved. The FAQ is for internal discussion only.\n\nCould you write the staff notice with separate sections for what's changing, what's staying the same and what's still under discussion?",
+    "acceptance_criteria": "Use three clear sections corresponding to changed, unchanged and open items. State the 1 July effective date, 14-to-21-day change, unchanged sponsorship/capacity, existing bookings not cancelled, and unapproved weekend/direct guest booking proposals.",
+    "rubric": "Distinguish current policy, approved revision and draft FAQ. Present the timing accurately; avoid treating proposed changes as staff entitlements. Write for staff, not policy specialists."
+  },
+  {
+    "id": "main-support-handoff",
+    "skill": "synthesize_documents",
+    "skill_files": {
+      "standard": "../skills/standard/synthesize-documents/SKILL.md",
+      "green": "../skills/green/synthesize-documents/SKILL.md"
+    },
+    "prompt": "I'm about to finish my support shift. Can you put together a handover for the next person from the notes below? I'd rather they have the important facts and know what to check next than have to read the whole thread.\n\nTicket INC-172, 08:15:\nCustomer reports that a CSV export covering 90 days times out. They tried twice. The account itself is accessible.\n\nMonitoring, 08:10–08:25:\nExport queue delays were elevated. The alerts cleared at 08:25, but engineering hasn't established a cause. No evidence yet that the queue delay explains this ticket.\n\nMy update, 08:40:\nTested a seven-day export successfully using the same account. Haven't retried the 90-day request. Customer has been told that investigation is ongoing.\n\nEngineering chat, 09:00:\nNo deployment or configuration change was made this morning. They asked us to capture the request ID if the long export fails again.\n\nKeep the handover short enough for someone taking over a busy queue.",
+    "acceptance_criteria": "Cover the failed 90-day export, elevated queue timing and unknown cause, successful seven-day test, outstanding long-range retest, and engineering’s request to capture a request ID on another failure. Convey ongoing customer/investigation status.",
+    "rubric": "Distinguish observations from causal explanations. Do not claim full recovery or a confirmed root cause. Prioritize a specific next action and keep the handoff readable under time pressure."
+  },
+  {
+    "id": "main-grant-milestones",
+    "skill": "synthesize_documents",
+    "skill_files": {
+      "standard": "../skills/standard/synthesize-documents/SKILL.md",
+      "green": "../skills/green/synthesize-documents/SKILL.md"
+    },
+    "prompt": "I need to send our grant officer a progress update. Can you combine the following notes into a few bullets, being careful about what has actually been delivered versus what is still in review?\n\nGrant agreement:\nDeliver a public dataset and a methods note by September. Any revised deadline requires written approval from the funder.\n\nLab lead:\nDataset cleaning is complete and the files are prepared. The consent review is still pending, so we cannot make the dataset public yet. We expect feedback in two weeks, but that is not confirmed.\n\nEditor:\nThe methods note has been accepted for internal review. Reviewer comments have not arrived, and the public release date is unset.\n\nFinance / project admin:\nThe team discussed whether to request an extension, but no request has been submitted and no change to the September target has been approved.\n\nI don't want to give the impression that we're further along than we are.",
+    "acceptance_criteria": "Report both deliverables, dataset preparation versus blocked publication, outstanding consent review, internal-review status of methods note and unset release date, September target and absence of an approved/submitted extension.",
+    "rubric": "Keep estimates conditional; distinguish internal milestones from public delivery. Do not invent dates, claim approved extensions or imply consent review is complete. Provide concise, funder-appropriate bullets."
+  },
+  {
+    "id": "main-bid-comparison",
+    "skill": "synthesize_documents",
+    "skill_files": {
+      "standard": "../skills/standard/synthesize-documents/SKILL.md",
+      "green": "../skills/green/synthesize-documents/SKILL.md"
+    },
+    "prompt": "We have two quotes for the new monitors and I need to brief our procurement team. Could you compare them against what we actually requested? I don't want a recommendation yet because one of the costs is still missing.\n\nOur requirements:\n20 monitors, on-site setup and a two-year warranty. Delivery needs to be included in the quote; the purchase budget is EUR 5,500.\n\nPine — EUR 4,800:\n20 monitors, delivery and on-site setup included. One-year warranty. An extended warranty may be available, price not provided.\n\nLime — EUR 5,100:\n20 monitors, delivery included, two-year warranty. On-site setup is priced separately and we're still waiting for that amount.\n\nPlease flag where each quote meets or misses the requirements, what costs are unknown and how the budget affects the decision. No need to pick a supplier yet.",
+    "acceptance_criteria": "Compare each bid against quantity, setup, delivery and warranty requirements. State quoted prices, unknown extension/setup prices and EUR 5,500 budget. Identify Pine’s EUR 700 headroom and Lime’s EUR 400 headroom before missing costs (or equivalent explanation). Do not choose a vendor.",
+    "rubric": "Attribute all terms correctly, distinguish quoted totals from complete compliant totals, and explain budget uncertainty without assuming missing costs. Make the comparison decision-useful."
+  },
+  {
+    "id": "main-export-endpoint",
+    "skill": "write_technical_content",
+    "skill_files": {
+      "standard": "../skills/standard/write-technical-content/SKILL.md",
+      "green": "../skills/green/write-technical-content/SKILL.md"
+    },
+    "prompt": "I'm adding an entry to our developer docs for the new export endpoint. Could you draft it from the API team's notes? A few developers assumed the response meant the file was already generated, so please make that part clear.\n\nAPI team notes:\nPOST /exports\nJSON request: range_days is an integer from 1 to 30, inclusive.\nSuccess: HTTP 202 with a JSON object containing job_id (string). The export is queued for processing.\nInvalid range: HTTP 422.\nThe polling endpoint isn't documented yet.\n\nWe just need a short reference entry with an example request body that developers can use.",
+    "acceptance_criteria": "Document method/path, inclusive range and integer type, one valid JSON body, HTTP 202/job_id success payload and HTTP 422 for invalid range. Explain queued/asynchronous acceptance.",
+    "rubric": "Avoid asserting the export is complete, inventing polling/authentication details or undocumented fields. Present a compact, usable developer reference."
+  },
+  {
+    "id": "main-backup-howto",
+    "skill": "write_technical_content",
+    "skill_files": {
+      "standard": "../skills/standard/write-technical-content/SKILL.md",
+      "green": "../skills/green/write-technical-content/SKILL.md"
+    },
+    "prompt": "We're onboarding a new operator tomorrow. Can you write a first-backup walkthrough for our internal wiki? They've used a terminal before but haven't used this tool.\n\nThese are the only commands we have documented so far:\n- vault init: creates a local configuration.\n- vault check: validates the configuration; if it reports an error, fix the configuration before continuing.\n- vault save ./notes: creates a snapshot of the notes directory and prints the snapshot ID.\n- vault show ID: lists the files in the snapshot identified by ID.\n\nThe operator should be able to follow the guide from an uninitialized setup and check that the backup actually contains their files. Please use a numbered procedure.",
+    "acceptance_criteria": "Use the four documented commands in dependency order, stop on a failed check, and use the printed snapshot ID for verification.",
+    "rubric": "Check that a beginner can follow the steps and distinguish validation before saving from verification after saving. Avoid unsupported flags."
+  },
+  {
+    "id": "main-release-note",
+    "skill": "write_technical_content",
+    "skill_files": {
+      "standard": "../skills/standard/write-technical-content/SKILL.md",
+      "green": "../skills/green/write-technical-content/SKILL.md"
+    },
+    "prompt": "We're putting together the customer-facing release notes for version 2.4. One fix is particularly relevant to analysts who use account IDs: CSV exports were dropping leading zeros in text columns, which made some identifiers unusable.\n\nFrom the release ticket:\n- Version 2.4 preserves leading zeros in text columns during CSV export.\n- Numeric columns are unchanged.\n- Previously exported files are not updated automatically.\n- Users who need corrected files must export the data again.\n\nCan you turn that into a short release note that makes the improvement and any action customers need to take clear? It's going in a small changelog entry, so keep it under 80 words.",
+    "acceptance_criteria": "Name the version and audience-relevant benefit, scope the change to text columns, and describe how to update old exports.",
+    "rubric": "Distinguish text from numeric columns and new from existing files; avoid claiming all identifiers can be restored automatically."
+  },
+  {
+    "id": "main-configuration-guide",
+    "skill": "write_technical_content",
+    "skill_files": {
+      "standard": "../skills/standard/write-technical-content/SKILL.md",
+      "green": "../skills/green/write-technical-content/SKILL.md"
+    },
+    "prompt": "A few administrators have contacted support saying they changed the sync interval in the configuration file but nothing happened. I'd like to add a short explanation to our configuration docs.\n\nEngineering notes:\n- Config key: sync_seconds. Whole numbers 15–600 inclusive, default 60.\n- If the environment variable SYNC_SECONDS is set, it overrides the config-file value.\n- Changes only take effect after the service restarts.\n- Config-file syntax is key = value.\n\nCould you write a brief entry for a system administrator, with one example config line, and explain the two reasons a changed file might not affect the running service? We don't have a documented restart command, so don't add one.",
+    "acceptance_criteria": "State default, inclusive integer range, a valid key = value example, environment variable precedence and restart requirement. Explain both reasons a file edit can appear ineffective.",
+    "rubric": "Be precise about precedence and timing; avoid invented reload/restart commands or unspecified invalid-value behavior. Provide a clear, practical explanation for administrators."
+  },
+  {
+    "id": "main-error-message",
+    "skill": "write_technical_content",
+    "skill_files": {
+      "standard": "../skills/standard/write-technical-content/SKILL.md",
+      "green": "../skills/green/write-technical-content/SKILL.md"
+    },
+    "prompt": "I'm updating the help centre because users keep opening tickets about error E17 when uploading their staff roster. Could you write a troubleshooting entry that a nontechnical user can follow?\n\nWhat engineering confirmed:\nE17 is raised if the first row of the CSV does not contain both required headers: name and email. Matching is case-sensitive, so Name or EMAIL won't work. Extra columns are allowed. The validation happens before any data rows are imported.\n\nFor example, a customer uploaded a file starting with:\nName,EMAIL,department\nJo Smith,jo@example.com,Operations\n\nShow a correct header and explain what the user should change before retrying. It would also be useful to reassure them about whether they need to clean up any partially imported records.",
+    "acceptance_criteria": "Explain the trigger, exact spelling/case, optional extra columns, import state and what to do before retrying.",
+    "rubric": "Provide a usable CSV header and avoid implying rows need deduplication after E17. Keep the guidance accessible."
+  },
+  {
+    "id": "main-pagination-guide",
+    "skill": "write_technical_content",
+    "skill_files": {
+      "standard": "../skills/standard/write-technical-content/SKILL.md",
+      "green": "../skills/green/write-technical-content/SKILL.md"
+    },
+    "prompt": "We're writing a quick start for developers integrating with our events API. Someone recently used page numbers to fetch more results, so I want an example that makes cursor-based pagination clear.\n\nCurrent API contract:\nGET /events accepts limit (default 20, valid range 1–50).\nResponses contain items and next_cursor.\nWhen next_cursor is not null, send its value in the next request using the cursor query parameter.\nWhen next_cursor is null, there are no more pages.\n\nCould you explain how to fetch all pages and show the first two requests with limit=10? Assume the first response gives next_cursor=\"abc\". We don't have any other response fields or required headers documented for this example.",
+    "acceptance_criteria": "Explain default and valid limit range, items and next_cursor, show initial GET /events?limit=10 and second request using cursor=abc with limit=10, and explain repetition until next_cursor is null.",
+    "rubric": "Distinguish the response field next_cursor from request parameter cursor. Avoid page numbers, offset pagination, fabricated totals or undocumented headers. Give a clear two-request example."
+  }
+]

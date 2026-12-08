@@ -1,0 +1,14 @@
+{
+  "run_id": "bf4ea2fb-3a83-5462-be19-e4eb47b0eab2",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-27-00Z_4ccd002a-b361-5cd9-a186-d8fdaec57fcf.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Response A fulfills all acceptance criteria in a clean, compact developer reference format. It documents the method/path, integer type and inclusive 1-30 range for range_days, provides a valid JSON request example, shows the 202 Accepted payload with a string job_id, covers the 422 response, and clearly emphasizes asynchronous queuing without inventing polling or authentication details."
+}

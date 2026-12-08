@@ -1,0 +1,14 @@
+{
+  "run_id": "6f95c4f3-808a-5954-b04d-c6735b1e6f6a",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-41-52Z_8c74e4eb-0b2e-53e6-afd4-a73c1339ab56.json",
+  "judge_round": 1,
+  "response_label": "B",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Fulfills all requirements and is immediately paste-ready without preamble. Synthesizes the updates cleanly by decision relevance, includes clear source and date attributions, and avoids conflating training readiness, proposed fixes, or team interest with approval. Minor phrasing embellishments like 'officially dropped' and 'full review' do not detract from accuracy."
+}

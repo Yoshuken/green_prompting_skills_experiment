@@ -1,0 +1,14 @@
+{
+  "run_id": "31b47f0f-dbbc-587e-a6ad-b0db37a765eb",
+  "method": "blinded_judge",
+  "model": "gemini-4-hydrogen",
+  "judge_call": "calls/2026-12-08_00-49-54Z_edca10fa-20aa-5fe9-9cca-6763c05e663c.json",
+  "judge_round": 1,
+  "response_label": "A",
+  "status": "graded",
+  "score": 1.0,
+  "requirements": 2,
+  "correctness": 2,
+  "quality": 2,
+  "reason": "Preserves the function signature, handles generators and falsy values (0, False, empty string) by checking `is not None`, returns the default on exhausted iterables, and outputs only raw, valid Python source without extra formatting."
+}
