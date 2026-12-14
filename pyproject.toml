@@ -11,6 +11,9 @@ dependencies = [
     "ecologits[anthropic,google-genai,openai]>=0.11.3",
     "google-genai>=1.75.0",
     "python-dotenv>=1.2.4",
+    "seaborn>=0.13.2",
+    "spicy>=0.16.0",
+    "tiktoken>=0.14.0",
 ]
 
 [tool.uv]
