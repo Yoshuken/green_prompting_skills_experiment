@@ -6,6 +6,12 @@ The main study covers structured extraction, data analysis, Python maintenance, 
 
 EcoLogits estimates task emissions using the US electricity mix. Extraction and data analysis are graded against expected JSON. Gemini 4 Hydrogen grades the other answers without seeing their condition labels.
 
+## Experimental Workflow
+
+![Overview of the experimental workflow](docs/tfm_experiment_diagram.png)
+
+[PDF version](docs/tfm_experiment_diagram.pdf) | [Editable diagram](docs/tfm_experiment_diagram.drawio.png)
+
 ## Run the experiment
 
 From the project root, run `uv sync` to install the Python 3.14 environment. For live runs, set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, and `GEMINI_API_KEY` in `.env` or your shell.
